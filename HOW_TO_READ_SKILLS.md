@@ -77,6 +77,14 @@ from 0:42 to 1:07. Use the obsidian_crimson theme, map the chorus peak to echo_t
 + bokeh_orb, render preview stills first for inspection, and run full motion + audio QA.
 ```
 
+```text
+/gainmotion:vscode-oled-lyric
+
+Create a 35-second 1080x1920 60fps authentic macro-OLED VS Code coding lyric video in Rust
+using ./my_song.wav. Include red squiggly underlines on the tension line, a 3-item IntelliSense
+dropdown at the chorus pivot, a stanza pull-back, and an Integrated Terminal outro.
+```
+
 ### Claude Code / Codex / Cursor / Gemini (Working Inside a Cloned Repo)
 ```text
 Read HOW_TO_READ_SKILLS.md and skills/motion-text/SKILL.md.

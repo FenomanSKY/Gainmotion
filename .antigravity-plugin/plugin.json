@@ -1,10 +1,11 @@
 {
   "name": "gainmotion",
   "displayName": "Gainmotion",
-  "version": "1.0.0",
-  "description": "Numbered collection of code-driven motion graphics skills, portable video engines, and visual QA tools.",
+  "version": "1.1.0",
+  "description": "Numbered collection of code-driven motion graphics skills, portable rendering engines, and visual QA tools.",
   "suggestedPrompts": [
     "Use the motion-text skill to create a 3D VSCode kinetic lyric video.",
+    "Use the vscode-oled-lyric skill to create an authentic macro-OLED VS Code lyric video with mirror reflection and terminal outro.",
     "Audit my rendered motion video with the Gainmotion QA tools."
   ],
   "category": "Creative Tools",
@@ -13,6 +14,7 @@
     "motion-graphics",
     "kinetic-typography",
     "lyric-video",
+    "vscode-oled",
     "ffmpeg",
     "python"
   ],

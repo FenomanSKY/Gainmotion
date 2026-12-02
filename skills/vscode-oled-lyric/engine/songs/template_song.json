@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "title": "Artist - Song Title (Starter Template)",
+    "workspace": "SONG WORKSPACE",
+    "folder": "src",
+    "filename": "my_song.rs",
+    "secondary_tab": "memories.rs",
+    "breadcrumb_fn": "fn my_song",
+    "language": "rust",
+    "theme": "vscode_neon_dark",
+    "duration_sec": 12.0,
+    "fade_out_sec": 0.55,
+    "audio_path": "./my_song_clip.wav",
+    "rms_path": "./my_song_rms_60fps.json",
+    "indent_spaces": 4
+  },
+  "lines": [
+    {
+      "line_no": 1,
+      "indent": 0,
+      "preset": true,
+      "git_added": true,
+      "tokens": [
+        { "text": "fn ", "kind": "keyword" },
+        { "text": "my_song", "kind": "function" },
+        { "text": "() -> ", "kind": "operator" },
+        { "text": "Signal", "kind": "type" },
+        { "text": " {", "kind": "bracket_0" }
+      ]
+    },
+    {
+      "line_no": 2,
+      "indent": 1,
+      "git_added": true,
+      "tokens": [
+        { "text": "night", "kind": "property", "s": 0.60, "e": 1.25 },
+        { "text": ".", "kind": "operator", "s": 1.25, "e": 1.32 },
+        { "text": "keeps_calling", "kind": "method", "s": 1.32, "e": 2.35 },
+        { "text": "(", "kind": "bracket_0", "s": 2.35, "e": 2.42 },
+        { "text": "\"your_name\"", "kind": "string", "s": 2.42, "e": 3.45 },
+        { "text": ");", "kind": "punctuation", "s": 3.45, "e": 3.60 }
+      ]
+    },
+    {
+      "line_no": 3,
+      "indent": 1,
+      "git_added": true,
+      "tokens": [
+        { "text": "if ", "kind": "keyword", "s": 3.90, "e": 4.20 },
+        { "text": "silence", "kind": "property", "s": 4.20, "e": 4.85 },
+        { "text": ".", "kind": "operator", "s": 4.85, "e": 4.92 },
+        { "text": "breaks_me", "kind": "error", "s": 4.92, "e": 5.95, "caret_mood": "error" },
+        { "text": ";", "kind": "punctuation", "s": 5.95, "e": 6.10 }
+      ],
+      "squiggles": [
+        { "token_range": [3, 3], "style": "error" }
+      ]
+    },
+    {
+      "line_no": 4,
+      "indent": 1,
+      "git_added": true,
+      "tokens": [
+        { "text": "heart", "kind": "property", "s": 6.75, "e": 7.35 },
+        { "text": ".", "kind": "operator", "s": 7.35, "e": 7.45 },
+        { "text": "remember", "kind": "method", "s": 7.45, "e": 8.45 },
+        { "text": "(", "kind": "bracket_0", "s": 8.45, "e": 8.52 },
+        { "text": "you", "kind": "type", "s": 8.52, "e": 9.15 },
+        { "text": ");", "kind": "punctuation", "s": 9.15, "e": 9.30 }
+      ],
+      "inlay_hint": {
+        "text": "still listening",
+        "show_at": 9.35
+      }
+    },
+    {
+      "line_no": 5,
+      "indent": 0,
+      "git_added": true,
+      "tokens": [
+        { "text": "}", "kind": "bracket_0", "s": 9.95, "e": 10.25 }
+      ]
+    }
+  ],
+  "symbol_highlights": [
+    {
+      "symbol": "remember",
+      "active_from": 8.30,
+      "active_until": 12.0
+    }
+  ],
+  "intellisense": [
+    {
+      "line_no": 4,
+      "anchor_col": 10,
+      "start": 7.35,
+      "end": 8.20,
+      "hover_switch_at": 7.72,
+      "initial_index": 1,
+      "final_index": 0,
+      "items": [
+        { "icon": "box", "icon_color": "#58B4FF", "label": "remember", "detail": "-> Truth" },
+        { "icon": "err", "icon_color": "#F2384C", "label": "forget", "detail": "-> Void" },
+        { "icon": "fn", "icon_color": "#8E9CB2", "label": "pretend", "detail": "Result<(), Mask>" }
+      ]
+    }
+  ],
+  "camera_events": [
+    {
+      "type": "stanza_pullback",
+      "start": 6.10,
+      "peak": 6.45,
+      "end": 6.85,
+      "zoom_mult": 2.25,
+      "yaw": -10.0,
+      "pitch": 6.0,
+      "roll": -5.5,
+      "target_line_offset": -0.6,
+      "target_col_offset": -4.0
+    },
+    {
+      "type": "terminal_outro",
+      "start": 9.65,
+      "peak": 10.45,
+      "end": 12.0,
+      "zoom_mult": 2.55,
+      "yaw": -8.0,
+      "pitch": 7.0,
+      "roll": 4.2
+    }
+  ],
+  "terminal": {
+    "active_tab": "TERMINAL",
+    "prompt_user": "dev@vscode",
+    "prompt_path": "~/song-workspace (main*)",
+    "command": "cargo run --release",
+    "reveal_start": 9.5,
+    "logs": [
+      { "level": "info", "prefix": "info", "text": "compiling my_song.rs v1.0.0", "at": 9.7 },
+      { "level": "warn", "prefix": "warn", "text": "silence.breaks_me triggered at line 3", "at": 10.1 },
+      { "level": "ok", "prefix": "ok", "text": "return Signal::Remember(you) -> exit 0", "at": 10.6 }
+    ]
+  }
+}

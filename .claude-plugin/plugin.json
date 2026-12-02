@@ -1,7 +1,7 @@
 {
   "name": "gainmotion",
   "description": "Numbered collection of code-driven motion graphics skills, portable rendering engines, camera physics playbooks, and visual QA tools for Claude Code and multi-agent workflows.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "FenomanSKY",
     "url": "https://github.com/FenomanSKY"

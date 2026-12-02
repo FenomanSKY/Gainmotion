@@ -1,6 +1,6 @@
 {
   "name": "gainmotion",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Numbered collection of code-driven motion graphics skills, portable video engines, and visual QA playbooks for AI coding agents.",
   "author": {
     "name": "FenomanSKY",
@@ -13,6 +13,7 @@
     "skills",
     "motion-graphics",
     "kinetic-typography",
+    "vscode-oled",
     "video-generation",
     "ffmpeg",
     "python"
@@ -22,7 +23,7 @@
   "interface": {
     "displayName": "Gainmotion",
     "shortDescription": "Code-driven motion graphics skills, engines, and QA workflows for AI agents",
-    "longDescription": "Install Gainmotion to unlock numbered, portable motion-graphics skills—starting with Skill #01 (motion-text) for 60 fps 3D VSCode-style kinetic lyric videos—complete with camera physics playbooks and automated visual QA.",
+    "longDescription": "Install Gainmotion to unlock numbered, portable motion-graphics skills—including Skill #01 (motion-text) and Skill #02 (vscode-oled-lyric) for 60/120 fps 3D VS Code kinetic lyric videos—complete with camera physics playbooks and automated visual QA.",
     "developerName": "FenomanSKY",
     "category": "Creative Tools",
     "capabilities": [
@@ -32,7 +33,7 @@
     ],
     "defaultPrompt": [
       "Use the motion-text skill to create a 3D VSCode-style kinetic lyric video from my audio file.",
-      "Read HOW_TO_READ_SKILLS.md and explain how Gainmotion Skill #01 works."
+      "Use the vscode-oled-lyric skill to create an authentic macro-OLED VS Code coding lyric video with IntelliSense and Integrated Terminal outro."
     ],
     "websiteURL": "https://github.com/FenomanSKY/Gainmotion"
   }
