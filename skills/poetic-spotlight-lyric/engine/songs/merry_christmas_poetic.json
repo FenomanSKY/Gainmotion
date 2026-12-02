@@ -1,0 +1,278 @@
+{
+  "title": "Merry Christmas, Please Don't Call",
+  "artist": "Bleachers",
+  "duration": 33.5,
+  "fps": 60,
+  "width": 1080,
+  "height": 1920,
+  "audio_path": "../../showcase/merry_christmas_poetic_sample.mp4",
+  "rms_path": "merry_christmas_rms_60fps.json",
+  "audio_gain_db": -0.6,
+  "epigraph": "Two Worlds  ·  One Winter Midnight",
+  "epigraph_end": 4.4,
+  "fade_out_start": 32.72,
+  "fade_out_end": 33.48,
+  "layout": {
+    "font_size": 86,
+    "supersample": 2.6,
+    "bloom_intensity": 1.06,
+    "grain_amount": 1.65,
+    "perspective_focal": 1220.0
+  },
+  "lines": [
+    {
+      "start": 0.00,
+      "end": 3.66,
+      "hold_until": 3.72,
+      "tilt_polarity": 1.0,
+      "y_offset": -8.0,
+      "words": [
+        { "text": "But", "start": 0.00, "end": 0.56, "role": "base", "italic": false },
+        { "text": "you", "start": 0.56, "end": 1.64, "role": "emphasis", "italic": true },
+        { "text": "should", "start": 1.64, "end": 2.36, "role": "base", "italic": false },
+        { "text": "know", "start": 2.36, "end": 3.16, "role": "emphasis", "italic": true },
+        { "text": "that", "start": 3.16, "end": 3.66, "role": "base", "italic": false }
+      ]
+    },
+    {
+      "start": 3.66,
+      "end": 5.36,
+      "hold_until": 5.78,
+      "tilt_polarity": -1.0,
+      "y_offset": 12.0,
+      "words": [
+        { "text": "I", "start": 3.66, "end": 4.16, "role": "base", "italic": false },
+        { "text": "died", "start": 4.16, "end": 4.54, "role": "heartache", "italic": true },
+        { "text": "slow.", "start": 4.54, "end": 5.36, "role": "heartache", "italic": true }
+      ]
+    },
+    {
+      "start": 5.84,
+      "end": 7.60,
+      "hold_until": 7.72,
+      "tilt_polarity": 1.0,
+      "y_offset": -14.0,
+      "words": [
+        { "text": "Running", "start": 5.84, "end": 6.42, "role": "emphasis", "italic": true },
+        { "text": "through", "start": 6.42, "end": 6.84, "role": "base", "italic": false },
+        { "text": "the", "start": 6.84, "end": 7.10, "role": "base", "italic": false },
+        { "text": "halls", "start": 7.10, "end": 7.60, "role": "whisper", "italic": true }
+      ]
+    },
+    {
+      "start": 7.60,
+      "end": 9.64,
+      "hold_until": 9.96,
+      "tilt_polarity": -1.0,
+      "y_offset": 10.0,
+      "words": [
+        { "text": "of", "start": 7.60, "end": 7.92, "role": "base", "italic": false },
+        { "text": "your", "start": 7.92, "end": 8.16, "role": "base", "italic": false },
+        { "text": "haunted", "start": 8.16, "end": 8.74, "role": "heartache", "italic": true },
+        { "text": "home.", "start": 8.74, "end": 9.64, "role": "whisper", "italic": true }
+      ]
+    },
+    {
+      "start": 10.02,
+      "end": 13.56,
+      "hold_until": 13.92,
+      "reflection": true,
+      "tilt_polarity": 1.0,
+      "y_offset": -6.0,
+      "words": [
+        { "text": "And", "start": 10.02, "end": 10.22, "role": "base", "italic": false },
+        { "text": "the", "start": 10.22, "end": 10.38, "role": "base", "italic": false },
+        { "text": "toughest", "start": 10.38, "end": 10.92, "role": "heartache", "italic": true },
+        { "text": "part", "start": 10.92, "end": 11.74, "role": "heartache", "italic": true },
+        { "text": "is", "start": 11.74, "end": 12.22, "role": "base", "italic": false },
+        { "text": "that", "start": 12.22, "end": 12.48, "role": "base", "italic": false },
+        { "text": "we", "start": 12.48, "end": 12.74, "role": "emphasis", "italic": true },
+        { "text": "both", "start": 12.74, "end": 13.08, "role": "emphasis", "italic": true },
+        { "text": "know.", "start": 13.08, "end": 13.56, "role": "whisper", "italic": true }
+      ]
+    },
+    {
+      "start": 14.00,
+      "end": 15.74,
+      "hold_until": 16.00,
+      "tilt_polarity": -1.0,
+      "y_offset": 12.0,
+      "words": [
+        { "text": "What", "start": 14.00, "end": 14.62, "role": "base", "italic": false },
+        { "text": "happened", "start": 14.62, "end": 15.02, "role": "whisper", "italic": true },
+        { "text": "to", "start": 15.02, "end": 15.44, "role": "base", "italic": false },
+        { "text": "you,", "start": 15.44, "end": 15.74, "role": "emphasis", "italic": true }
+      ]
+    },
+    {
+      "start": 16.08,
+      "end": 18.22,
+      "hold_until": 18.96,
+      "tilt_polarity": 1.0,
+      "y_offset": -10.0,
+      "words": [
+        { "text": "why", "start": 16.08, "end": 16.60, "role": "base", "italic": false },
+        { "text": "you're", "start": 16.60, "end": 16.88, "role": "base", "italic": false },
+        { "text": "out", "start": 16.88, "end": 17.10, "role": "whisper", "italic": true },
+        { "text": "on", "start": 17.10, "end": 17.34, "role": "base", "italic": false },
+        { "text": "your", "start": 17.34, "end": 17.52, "role": "base", "italic": false },
+        { "text": "own.", "start": 17.52, "end": 18.22, "role": "heartache", "italic": true }
+      ]
+    },
+    {
+      "start": 19.16,
+      "end": 22.42,
+      "hold_until": 23.16,
+      "tilt_polarity": -1.0,
+      "y_offset": 4.0,
+      "words": [
+        { "text": "Merry", "start": 19.16, "end": 19.48, "role": "emphasis", "italic": true },
+        { "text": "Christmas,", "start": 19.48, "end": 20.08, "role": "emphasis", "italic": true },
+        { "text": "please", "start": 20.88, "end": 21.34, "role": "whisper", "italic": true },
+        { "text": "don't", "start": 21.34, "end": 21.90, "role": "heartache", "italic": true },
+        { "text": "call.", "start": 21.90, "end": 22.42, "role": "heartache", "italic": true }
+      ]
+    },
+    {
+      "start": 23.34,
+      "end": 26.88,
+      "hold_until": 26.96,
+      "reflection": true,
+      "tilt_polarity": 1.0,
+      "y_offset": -8.0,
+      "words": [
+        { "text": "Merry", "start": 23.34, "end": 23.84, "role": "emphasis", "italic": true },
+        { "text": "Christmas,", "start": 23.84, "end": 24.50, "role": "emphasis", "italic": true },
+        { "text": "I'm", "start": 24.80, "end": 25.16, "role": "base", "italic": false },
+        { "text": "not", "start": 25.16, "end": 25.40, "role": "heartache", "italic": true },
+        { "text": "yours", "start": 25.40, "end": 25.80, "role": "heartache", "italic": true },
+        { "text": "at", "start": 25.80, "end": 26.30, "role": "base", "italic": false },
+        { "text": "all.", "start": 26.30, "end": 26.88, "role": "heartache", "italic": true }
+      ]
+    },
+    {
+      "start": 26.88,
+      "end": 30.98,
+      "hold_until": 33.50,
+      "reflection": true,
+      "echo_text": "please don't call",
+      "echo_start": 28.45,
+      "echo_end": 31.30,
+      "tilt_polarity": -1.0,
+      "y_offset": 0.0,
+      "is_finale": true,
+      "words": [
+        { "text": "Merry", "start": 26.88, "end": 28.02, "role": "emphasis", "italic": true },
+        { "text": "Christmas,", "start": 28.02, "end": 28.78, "role": "emphasis", "italic": true },
+        { "text": "please", "start": 29.56, "end": 29.96, "role": "whisper", "italic": true },
+        { "text": "don't", "start": 29.96, "end": 30.64, "role": "heartache", "italic": true },
+        { "text": "call.", "start": 30.64, "end": 30.98, "role": "heartache", "italic": true }
+      ]
+    }
+  ],
+  "bg_scenes": [
+    {
+      "type": "gilded_divide_embers",
+      "start": 0.0,
+      "end": 6.4,
+      "fade_in": 0.45,
+      "fade_out": 1.20,
+      "intensity": 1.0
+    },
+    {
+      "type": "palace_ballroom_halls",
+      "start": 5.2,
+      "end": 10.6,
+      "fade_in": 0.95,
+      "fade_out": 1.15,
+      "intensity": 1.0,
+      "params": { "run_speed": 1.05 }
+    },
+    {
+      "type": "iron_gate_lovers",
+      "start": 9.4,
+      "end": 14.6,
+      "fade_in": 0.95,
+      "fade_out": 1.10,
+      "intensity": 1.0
+    },
+    {
+      "type": "lonely_streetlamp_snow",
+      "start": 13.5,
+      "end": 19.6,
+      "fade_in": 1.00,
+      "fade_out": 1.15,
+      "intensity": 1.0
+    },
+    {
+      "type": "estate_christmas_courtyard",
+      "start": 18.2,
+      "end": 33.50,
+      "fade_in": 1.05,
+      "fade_out": 0.15,
+      "intensity": 1.0,
+      "params": {
+        "climax_curve": [
+          [18.2, 0.50],
+          [20.2, 0.78],
+          [23.3, 0.84],
+          [26.9, 1.00],
+          [30.9, 1.00],
+          [32.4, 0.82]
+        ]
+      }
+    },
+    {
+      "type": "winter_aurora_parting",
+      "start": 22.8,
+      "end": 28.0,
+      "fade_in": 1.00,
+      "fade_out": 1.10,
+      "intensity": 0.95
+    },
+    {
+      "type": "longing_ring_pulse",
+      "start": 19.2,
+      "end": 23.0,
+      "fade_in": 0.75,
+      "fade_out": 0.85,
+      "intensity": 0.85,
+      "params": { "period": 1.75 }
+    },
+    {
+      "type": "longing_ring_pulse",
+      "start": 26.85,
+      "end": 31.4,
+      "fade_in": 0.65,
+      "fade_out": 0.85,
+      "intensity": 1.0,
+      "params": { "period": 1.45 }
+    },
+    {
+      "type": "winter_snowfall",
+      "start": 13.8,
+      "end": 33.50,
+      "fade_in": 1.15,
+      "fade_out": 0.15,
+      "intensity": 1.0,
+      "params": {
+        "density_curve": [
+          [13.8, 0.12],
+          [16.8, 0.34],
+          [19.2, 0.72],
+          [23.3, 0.88],
+          [27.0, 1.00],
+          [31.0, 1.00],
+          [32.4, 0.55]
+        ],
+        "wind_curve": [
+          [13.8, 0.65],
+          [19.2, 1.05],
+          [24.5, 1.32],
+          [28.5, 1.50],
+          [32.0, 0.75]
+        ]
+      }
+    }
+  ]
+}

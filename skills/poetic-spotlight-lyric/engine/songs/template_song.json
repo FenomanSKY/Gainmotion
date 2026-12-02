@@ -1,0 +1,106 @@
+{
+  "title": "Midnight Letters",
+  "artist": "Your Artist",
+  "duration": 12.0,
+  "fps": 60,
+  "width": 1080,
+  "height": 1920,
+  "audio_path": "",
+  "rms_path": "",
+  "audio_gain_db": -0.5,
+  "epigraph": "Two Worlds  ·  One Quiet Night",
+  "epigraph_end": 3.4,
+  "fade_out_start": 11.2,
+  "fade_out_end": 11.98,
+  "layout": {
+    "font_size": 86,
+    "supersample": 2.6,
+    "bloom_intensity": 1.06,
+    "grain_amount": 1.65,
+    "perspective_focal": 1220.0
+  },
+  "lines": [
+    {
+      "start": 0.20,
+      "end": 3.40,
+      "hold_until": 3.60,
+      "tilt_polarity": 1.0,
+      "y_offset": -8.0,
+      "words": [
+        { "text": "Across", "start": 0.20, "end": 0.90, "role": "base", "italic": false },
+        { "text": "the", "start": 0.90, "end": 1.25, "role": "base", "italic": false },
+        { "text": "gilded", "start": 1.25, "end": 2.15, "role": "emphasis", "italic": true },
+        { "text": "hall,", "start": 2.15, "end": 3.40, "role": "whisper", "italic": true }
+      ]
+    },
+    {
+      "start": 3.65,
+      "end": 7.10,
+      "hold_until": 7.35,
+      "reflection": true,
+      "tilt_polarity": -1.0,
+      "y_offset": 8.0,
+      "words": [
+        { "text": "our", "start": 3.65, "end": 4.10, "role": "base", "italic": false },
+        { "text": "names", "start": 4.10, "end": 4.95, "role": "emphasis", "italic": true },
+        { "text": "were", "start": 4.95, "end": 5.45, "role": "base", "italic": false },
+        { "text": "never", "start": 5.45, "end": 6.25, "role": "heartache", "italic": true },
+        { "text": "meant.", "start": 6.25, "end": 7.10, "role": "heartache", "italic": true }
+      ]
+    },
+    {
+      "start": 7.40,
+      "end": 10.10,
+      "hold_until": 12.00,
+      "reflection": true,
+      "echo_text": "still remember me",
+      "echo_start": 8.20,
+      "echo_end": 10.40,
+      "tilt_polarity": 1.0,
+      "y_offset": 0.0,
+      "is_finale": true,
+      "words": [
+        { "text": "Still", "start": 7.40, "end": 8.15, "role": "emphasis", "italic": true },
+        { "text": "remember", "start": 8.15, "end": 9.20, "role": "whisper", "italic": true },
+        { "text": "me.", "start": 9.20, "end": 10.10, "role": "heartache", "italic": true }
+      ]
+    }
+  ],
+  "bg_scenes": [
+    {
+      "type": "gilded_divide_embers",
+      "start": 0.0,
+      "end": 4.2,
+      "fade_in": 0.45,
+      "fade_out": 1.0,
+      "intensity": 1.0
+    },
+    {
+      "type": "iron_gate_lovers",
+      "start": 3.2,
+      "end": 7.9,
+      "fade_in": 0.9,
+      "fade_out": 1.0,
+      "intensity": 1.0
+    },
+    {
+      "type": "estate_christmas_courtyard",
+      "start": 6.9,
+      "end": 12.0,
+      "fade_in": 0.95,
+      "fade_out": 0.15,
+      "intensity": 1.0,
+      "params": {
+        "climax_curve": [[6.9, 0.55], [9.5, 1.0], [11.4, 0.85]]
+      }
+    },
+    {
+      "type": "winter_snowfall",
+      "start": 3.0,
+      "end": 12.0,
+      "fade_in": 1.0,
+      "fade_out": 0.15,
+      "intensity": 0.95
+    }
+  ]
+}

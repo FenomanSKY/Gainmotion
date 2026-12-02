@@ -85,6 +85,15 @@ using ./my_song.wav. Include red squiggly underlines on the tension line, a 3-it
 dropdown at the chorus pivot, a stanza pull-back, and an Integrated Terminal outro.
 ```
 
+```text
+/gainmotion:poetic-spotlight-lyric
+
+Create a 33-second 1080x1920 60fps one-take poetic spotlight lyric video (zero coding UI) using
+./my_ballad.wav. Use Garamond serif/italic typography with a sweeping golden spotlight, layer
+gilded_divide_embers -> iron_gate_lovers -> estate_christmas_courtyard + winter_snowfall across
+the story arc, render preview stills first, and run full visual + numeric QA.
+```
+
 ### Claude Code / Codex / Cursor / Gemini (Working Inside a Cloned Repo)
 ```text
 Read HOW_TO_READ_SKILLS.md and skills/motion-text/SKILL.md.

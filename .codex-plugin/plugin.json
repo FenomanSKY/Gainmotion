@@ -1,6 +1,6 @@
 {
   "name": "gainmotion",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Numbered collection of code-driven motion graphics skills, portable video engines, and visual QA playbooks for AI coding agents.",
   "author": {
     "name": "FenomanSKY",
@@ -14,6 +14,7 @@
     "motion-graphics",
     "kinetic-typography",
     "vscode-oled",
+    "poetic-lyric",
     "video-generation",
     "ffmpeg",
     "python"
@@ -23,7 +24,7 @@
   "interface": {
     "displayName": "Gainmotion",
     "shortDescription": "Code-driven motion graphics skills, engines, and QA workflows for AI agents",
-    "longDescription": "Install Gainmotion to unlock numbered, portable motion-graphics skills—including Skill #01 (motion-text) and Skill #02 (vscode-oled-lyric) for 60/120 fps 3D VS Code kinetic lyric videos—complete with camera physics playbooks and automated visual QA.",
+    "longDescription": "Install Gainmotion to unlock numbered, portable motion-graphics skills - including Skill #01 (motion-text), Skill #02 (vscode-oled-lyric), and Skill #03 (poetic-spotlight-lyric) for 60/120 fps kinetic and poetic one-take lyric videos - complete with camera physics playbooks and automated visual QA.",
     "developerName": "FenomanSKY",
     "category": "Creative Tools",
     "capabilities": [
@@ -33,7 +34,8 @@
     ],
     "defaultPrompt": [
       "Use the motion-text skill to create a 3D VSCode-style kinetic lyric video from my audio file.",
-      "Use the vscode-oled-lyric skill to create an authentic macro-OLED VS Code coding lyric video with IntelliSense and Integrated Terminal outro."
+      "Use the vscode-oled-lyric skill to create an authentic macro-OLED VS Code coding lyric video with IntelliSense and Integrated Terminal outro.",
+      "Use the poetic-spotlight-lyric skill to create a one-take poetic serif lyric video with a sweeping golden spotlight and atmospheric A24 bokeh worlds."
     ],
     "websiteURL": "https://github.com/FenomanSKY/Gainmotion"
   }

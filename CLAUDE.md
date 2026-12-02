@@ -1,4 +1,4 @@
-<!-- [Modified by Gemini - 2026-12-03] Root Claude Code Instructions for Gainmotion (Skill #01 & #02) -->
+<!-- [Modified by Gemini - 2026-12-03] Root Claude Code Instructions for Gainmotion (Skill #01, #02 & #03) -->
 # CLAUDE.md — Gainmotion Repository Guide
 
 This file is automatically loaded by **Claude Code** when working inside the `Gainmotion` repository.
@@ -18,6 +18,7 @@ All first-class skills live under `skills/<skill-slug>/` following the [Agent Sk
 | :-: | :--- | :--- | :--- | :--- |
 | **`01`** | `motion-text` | `/gainmotion:motion-text` | `skills/motion-text/SKILL.md` | 60 fps 3D VSCode-style kinetic lyric video engine (Python + OpenCV + NumPy Float32 + Pillow + FFmpeg) |
 | **`02`** | `vscode-oled-lyric` | `/gainmotion:vscode-oled-lyric` | `skills/vscode-oled-lyric/SKILL.md` | 60/120 fps authentic 3D macro-OLED VS Code lyric engine with RGB sub-pixels, mirror reflection, IntelliSense & Integrated Terminal outro |
+| **`03`** | `poetic-spotlight-lyric` | `/gainmotion:poetic-spotlight-lyric` | `skills/poetic-spotlight-lyric/SKILL.md` | 60 fps one-take literary serif poetic spotlight lyric engine (zero coding UI, moving golden spotlight, filigree + ember, 8 A24 dark-luxury atmospheric worlds) |
 
 Supporting cross-skill playbooks and utilities live in `shared/`:
 - `shared/reference-skills/READING_GUIDE.md` — Reading map for shared reference skills.
@@ -36,13 +37,15 @@ Before generating a video or modifying a skill:
 ## Essential Commands
 
 ```bash
-# Install Python dependencies for Skill #01 or Skill #02
+# Install Python dependencies for Skill #01, #02, or #03
 pip install -r skills/motion-text/engine/requirements.txt
 pip install -r skills/vscode-oled-lyric/engine/requirements.txt
+pip install -r skills/poetic-spotlight-lyric/engine/requirements.txt
 
 # Run the self-contained unit & genericity test suites
 python skills/motion-text/engine/test_engine.py
 python skills/vscode-oled-lyric/engine/test_engine.py
+python skills/poetic-spotlight-lyric/engine/test_engine.py
 
 # Render quick preview stills for Skill #01 (motion-text)
 python skills/motion-text/engine/render.py \
@@ -56,13 +59,22 @@ python skills/vscode-oled-lyric/engine/renderer.py \
   --preview-times 2.4,14.8,17.95,20.88,40.5 \
   --preview-dir ./tmp_previews_oled
 
-# Render a full 1080x1920 60 fps BT.709 MP4 (Skill #01 or #02)
+# Render quick preview stills for Skill #03 (poetic-spotlight-lyric)
+python skills/poetic-spotlight-lyric/engine/render.py \
+  --song skills/poetic-spotlight-lyric/engine/songs/merry_christmas_poetic.json \
+  --preview 2.4 8.4 11.8 17.2 25.6 32.1 \
+  --preview-dir ./tmp_previews_poetic
+
+# Render a full 1080x1920 60 fps BT.709 MP4 (Skill #01, #02, or #03)
 python skills/motion-text/engine/render.py \
   --song skills/motion-text/engine/songs/about_you.json \
   --out ./output.mp4
 python skills/vscode-oled-lyric/engine/renderer.py \
   --config skills/vscode-oled-lyric/engine/songs/shape_of_my_heart.json \
   --output ./output_oled.mp4 --fps 60 --workers 4
+python skills/poetic-spotlight-lyric/engine/render.py \
+  --song skills/poetic-spotlight-lyric/engine/songs/merry_christmas_poetic.json \
+  --out ./output_poetic.mp4 --workers 6
 
 # Run visual + motion smoothness QA
 python skills/motion-text/engine/qa_tools.py ./output.mp4 --outdir ./qa_out
