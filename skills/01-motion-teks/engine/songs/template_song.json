@@ -1,0 +1,147 @@
+{
+  "title": "Your Song Title",
+  "artist": "Artist Name",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "duration": 15.0
+  },
+  "audio_path": "./your_audio.wav",
+  "rms_path": "./your_audio_rms_60fps.json",
+  "theme": "obsidian_crimson",
+  "token_roles": {
+    "memory": "property",
+    "break": "danger",
+    "remember": "function"
+  },
+  "layout": {
+    "base_font_size": 31,
+    "supersample": 3.5,
+    "line_height_ratio": 2.02,
+    "indent_spaces": 4,
+    "gutter_ratio": 0.38,
+    "gutter_gap": 28,
+    "overview_margin_x": 115,
+    "cursor_width_ratio": 0.52,
+    "cursor_height_ratio": 1.10,
+    "bloom_intensity": 1.02,
+    "grain_amount": 1.65
+  },
+  "camera": {
+    "fov_deg": 42.0,
+    "macro_zoom": 3.18,
+    "overview_zoom": 1.0,
+    "cursor_screen_x": 0.62,
+    "cursor_screen_y": 0.485,
+    "spring_stiffness": 58.0,
+    "spring_damping": 13.6,
+    "base_pitch": 4.2,
+    "base_yaw": 5.5,
+    "base_roll": 3.6,
+    "drift_amp_x": 10.0,
+    "drift_amp_y": 7.0,
+    "drift_amp_roll": 1.5,
+    "drift_amp_zoom": 0.058,
+    "swoop_zoom_dip": 0.74,
+    "motion_blur_strength": 1.0
+  },
+  "lines": [
+    {
+      "line_num": 1,
+      "indent": 0,
+      "camera_mood": { "zoom": 3.18, "rx": 4.0, "ry": 5.2, "rz": 3.4 },
+      "segments": [
+        { "text": "if (", "start": 0.3, "end": 0.8 },
+        { "text": "memory.holds(", "start": 0.8, "end": 1.8 },
+        { "text": "you)) {", "start": 1.8, "end": 2.8 }
+      ]
+    },
+    {
+      "line_num": 2,
+      "indent": 1,
+      "camera_mood": { "zoom": 3.22, "rx": 4.6, "ry": -5.4, "rz": -3.6 },
+      "segments": [
+        { "text": "never.", "start": 3.2, "end": 4.0 },
+        { "text": "letGo();", "start": 4.0, "end": 5.4 }
+      ]
+    },
+    {
+      "line_num": 3,
+      "indent": 0,
+      "breath_after": 0.4,
+      "breath_zoom": 0.6,
+      "segments": [
+        { "text": "}", "start": 5.5, "end": 5.8 }
+      ]
+    },
+    { "line_num": 4, "blank": true },
+    {
+      "line_num": 5,
+      "indent": 0,
+      "camera_mood": { "zoom": 3.20, "rx": 5.0, "ry": 5.0, "rz": 3.0 },
+      "segments": [
+        { "text": "// ", "start": 6.4, "end": 6.8 },
+        { "text": "still echoes in the dark", "start": 6.8, "end": 9.2 }
+      ]
+    },
+    { "line_num": 6, "blank": true },
+    {
+      "line_num": 7,
+      "indent": 0,
+      "camera_mood": { "zoom": 3.28, "rx": 3.5, "ry": -4.2, "rz": -2.6 },
+      "segments": [
+        { "text": "return ", "start": 11.4, "end": 12.0 },
+        { "text": "\"always\";", "start": 12.0, "end": 13.2 }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "kind": "autocomplete",
+      "start": 3.9,
+      "end": 4.9,
+      "line_num": 2,
+      "anchor_col": 6,
+      "items": ["letGo", "forget"],
+      "selected": 0
+    },
+    {
+      "kind": "echo_tunnel",
+      "start": 9.0,
+      "end": 11.2,
+      "line_num": 5,
+      "echo_lines": [5],
+      "layers": 22,
+      "step_z": 42.0,
+      "step_y": 34.0,
+      "cascade_duration": 0.7,
+      "camera_zoom": 2.2,
+      "pitch": 26.0
+    },
+    {
+      "kind": "bokeh_orb",
+      "start": 9.1,
+      "end": 11.2,
+      "cx": 0.5,
+      "cy": 0.38,
+      "radius": 62.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "dramatic_snap",
+      "start": 11.1,
+      "end": 11.4
+    },
+    {
+      "kind": "overview_outro",
+      "start": 13.3,
+      "end": 15.0,
+      "pull_duration": 0.75,
+      "overview_zoom": 1.0,
+      "ease": "amTail",
+      "fade_out_start": 14.5,
+      "fade_out_end": 14.98
+    }
+  ]
+}

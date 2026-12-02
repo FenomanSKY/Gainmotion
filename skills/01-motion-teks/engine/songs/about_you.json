@@ -1,0 +1,255 @@
+{
+  "title": "About You",
+  "artist": "The 1975",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "duration": 29.0
+  },
+  "audio_path": "../../showcase/about_you_sample.mp4",
+  "rms_path": "./about_you_rms_60fps.json",
+  "theme": "obsidian_crimson",
+  "token_roles": {
+    "something": "property",
+    "cantRemember": "danger",
+    "surrender": "danger",
+    "heart": "property",
+    "about": "function",
+    "miss": "function",
+    "think": "function"
+  },
+  "layout": {
+    "base_font_size": 31,
+    "supersample": 3.5,
+    "line_height_ratio": 2.02,
+    "indent_spaces": 4,
+    "gutter_ratio": 0.38,
+    "gutter_gap": 28,
+    "overview_margin_x": 115,
+    "cursor_width_ratio": 0.52,
+    "cursor_height_ratio": 1.10,
+    "bloom_intensity": 1.02,
+    "grain_amount": 1.65
+  },
+  "camera": {
+    "fov_deg": 42.0,
+    "macro_zoom": 3.18,
+    "overview_zoom": 1.0,
+    "cursor_screen_x": 0.62,
+    "cursor_screen_y": 0.485,
+    "spring_stiffness": 58.0,
+    "spring_damping": 13.6,
+    "base_pitch": 4.2,
+    "base_yaw": 5.5,
+    "base_roll": 3.6,
+    "drift_amp_x": 10.0,
+    "drift_amp_y": 7.0,
+    "drift_amp_roll": 1.5,
+    "drift_amp_zoom": 0.058,
+    "swoop_zoom_dip": 0.74,
+    "motion_blur_strength": 1.0
+  },
+  "lines": [
+    {
+      "line_num": 1,
+      "indent": 0,
+      "camera_mood": { "zoom": 3.16, "rx": 3.8, "ry": 5.2, "rz": 3.4 },
+      "segments": [
+        { "text": "if (", "start": 0.24, "end": 1.58 },
+        { "text": "something", "start": 1.64, "end": 2.12 },
+        { "text": ".about(", "start": 2.12, "end": 2.66 },
+        { "text": "you)) {", "start": 2.66, "end": 3.26 }
+      ]
+    },
+    {
+      "line_num": 2,
+      "indent": 1,
+      "camera_mood": { "zoom": 3.22, "rx": 4.5, "ry": -5.6, "rz": -3.8 },
+      "segments": [
+        { "text": "now", "start": 3.76, "end": 4.18 },
+        { "text": ".I.", "start": 4.18, "end": 4.62 },
+        { "text": "cant", "start": 4.64, "end": 5.08 },
+        { "text": "Remember();", "start": 5.08, "end": 5.62 }
+      ]
+    },
+    {
+      "line_num": 3,
+      "indent": 0,
+      "breath_after": 0.48,
+      "breath_zoom": 0.60,
+      "camera_mood": { "zoom": 2.45, "rx": 2.8, "ry": 2.0, "rz": 1.6 },
+      "segments": [
+        { "text": "}", "start": 5.66, "end": 5.88 }
+      ]
+    },
+    { "line_num": 4, "blank": true },
+    {
+      "line_num": 5,
+      "indent": 0,
+      "camera_mood": { "zoom": 3.16, "rx": 4.4, "ry": 5.8, "rz": 3.8 },
+      "segments": [
+        { "text": "if (it === ", "start": 6.20, "end": 6.68 },
+        { "text": "\"same ", "start": 6.68, "end": 7.00 },
+        { "text": "damn ", "start": 7.00, "end": 7.70 },
+        { "text": "thing\") {", "start": 7.70, "end": 8.32 }
+      ]
+    },
+    {
+      "line_num": 6,
+      "indent": 1,
+      "camera_mood": { "zoom": 3.24, "rx": 5.0, "ry": -5.8, "rz": -4.0 },
+      "segments": [
+        { "text": "made(", "start": 8.80, "end": 9.18 },
+        { "text": "my.", "start": 9.18, "end": 9.70 },
+        { "text": "heart.", "start": 9.72, "end": 10.02 },
+        { "text": "surrender);", "start": 10.02, "end": 10.68 }
+      ]
+    },
+    {
+      "line_num": 7,
+      "indent": 0,
+      "breath_after": 0.36,
+      "breath_zoom": 0.65,
+      "camera_mood": { "zoom": 2.50, "rx": 2.6, "ry": 1.8, "rz": 1.4 },
+      "segments": [
+        { "text": "}", "start": 10.70, "end": 10.88 }
+      ]
+    },
+    { "line_num": 8, "blank": true },
+    {
+      "line_num": 9,
+      "indent": 0,
+      "token_roles": { "you": "property" },
+      "camera_mood": { "zoom": 3.20, "rx": 5.6, "ry": -6.2, "rz": -4.2 },
+      "segments": [
+        { "text": "I.", "start": 11.24, "end": 11.64 },
+        { "text": "miss(", "start": 11.66, "end": 11.98 },
+        { "text": "you, ", "start": 11.98, "end": 12.34 },
+        { "text": "\"on a ", "start": 12.34, "end": 12.86 },
+        { "text": "train\");", "start": 12.86, "end": 13.32 }
+      ]
+    },
+    {
+      "line_num": 10,
+      "indent": 0,
+      "token_roles": { "you": "property" },
+      "breath_after": 0.36,
+      "breath_zoom": 0.72,
+      "camera_mood": { "zoom": 3.16, "rx": 4.8, "ry": 5.5, "rz": 3.6 },
+      "segments": [
+        { "text": "I.", "start": 13.44, "end": 13.84 },
+        { "text": "miss(", "start": 13.84, "end": 14.22 },
+        { "text": "you, ", "start": 14.22, "end": 14.84 },
+        { "text": "\"in the ", "start": 14.86, "end": 15.40 },
+        { "text": "morning\");", "start": 15.40, "end": 15.86 }
+      ]
+    },
+    { "line_num": 11, "blank": true },
+    {
+      "line_num": 12,
+      "indent": 0,
+      "camera_mood": { "zoom": 3.24, "rx": 4.2, "ry": -5.0, "rz": -3.2 },
+      "segments": [
+        { "text": "// ", "start": 16.18, "end": 16.80 },
+        { "text": "I ", "start": 16.84, "end": 17.52 },
+        { "text": "never ", "start": 17.58, "end": 17.78 },
+        { "text": "know ", "start": 17.78, "end": 18.30 },
+        { "text": "what ", "start": 18.30, "end": 18.56 },
+        { "text": "to ", "start": 18.56, "end": 18.78 },
+        { "text": "think ", "start": 18.78, "end": 19.18 },
+        { "text": "about", "start": 19.18, "end": 19.76 }
+      ]
+    },
+    { "line_num": 13, "blank": true },
+    {
+      "line_num": 14,
+      "indent": 0,
+      "token_roles": { "about": "property", "you": "warm" },
+      "camera_mood": { "zoom": 3.20, "rx": 5.2, "ry": 5.2, "rz": 3.2 },
+      "segments": [
+        { "text": "I.", "start": 19.84, "end": 20.36 },
+        { "text": "think(", "start": 20.36, "end": 20.82 },
+        { "text": "about, ", "start": 20.82, "end": 21.46 },
+        { "text": "you);", "start": 21.46, "end": 22.80 }
+      ]
+    },
+    { "line_num": 15, "blank": true },
+    {
+      "line_num": 16,
+      "indent": 0,
+      "camera_mood": { "zoom": 3.30, "rx": 3.4, "ry": -4.6, "rz": -2.8 },
+      "segments": [
+        { "text": "return ", "start": 25.49, "end": 25.95 },
+        { "text": "\"about ", "start": 25.95, "end": 26.86 },
+        { "text": "you\";", "start": 26.88, "end": 27.45 }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "kind": "autocomplete",
+      "start": 4.58,
+      "end": 5.28,
+      "line_num": 2,
+      "anchor_col": 6,
+      "items": ["cantRemember", "cantLetGo"],
+      "selected": 0
+    },
+    {
+      "kind": "reflection",
+      "start": 11.72,
+      "end": 13.50,
+      "line_num": 9,
+      "opacity": 0.44,
+      "tint": "#84A9CF",
+      "gap_ratio": 2.08
+    },
+    {
+      "kind": "reflection",
+      "start": 13.95,
+      "end": 15.95,
+      "line_num": 10,
+      "opacity": 0.36,
+      "tint": "#C9A276",
+      "gap_ratio": 2.08
+    },
+    {
+      "kind": "echo_tunnel",
+      "start": 21.46,
+      "end": 25.26,
+      "line_num": 14,
+      "echo_lines": [12, 14],
+      "layers": 26,
+      "step_z": 42.0,
+      "step_y": 34.0,
+      "cascade_duration": 0.90,
+      "camera_zoom": 2.15,
+      "pitch": 26.0
+    },
+    {
+      "kind": "bokeh_orb",
+      "start": 21.62,
+      "end": 25.24,
+      "cx": 0.50,
+      "cy": 0.38,
+      "radius": 64.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "dramatic_snap",
+      "start": 25.14,
+      "end": 25.50
+    },
+    {
+      "kind": "overview_outro",
+      "start": 27.45,
+      "end": 29.0,
+      "pull_duration": 0.78,
+      "overview_zoom": 0.96,
+      "ease": "amTail",
+      "fade_out_start": 28.56,
+      "fade_out_end": 28.98
+    }
+  ]
+}

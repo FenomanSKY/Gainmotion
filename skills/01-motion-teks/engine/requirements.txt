@@ -1,0 +1,5 @@
+numpy>=1.26.0
+opencv-python>=4.9.0
+Pillow>=10.0.0
+# Optional (for automatic word-level lyric timestamps):
+# faster-whisper>=1.0.0
