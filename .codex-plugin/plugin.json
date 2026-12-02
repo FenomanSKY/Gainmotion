@@ -1,0 +1,39 @@
+{
+  "name": "gainmotion",
+  "version": "1.0.0",
+  "description": "Numbered collection of code-driven motion graphics skills, portable video engines, and visual QA playbooks for AI coding agents.",
+  "author": {
+    "name": "FenomanSKY",
+    "url": "https://github.com/FenomanSKY"
+  },
+  "homepage": "https://github.com/FenomanSKY/Gainmotion",
+  "repository": "https://github.com/FenomanSKY/Gainmotion",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "motion-graphics",
+    "kinetic-typography",
+    "video-generation",
+    "ffmpeg",
+    "python"
+  ],
+  "skills": "./skills/",
+  "hooks": {},
+  "interface": {
+    "displayName": "Gainmotion",
+    "shortDescription": "Code-driven motion graphics skills, engines, and QA workflows for AI agents",
+    "longDescription": "Install Gainmotion to unlock numbered, portable motion-graphics skills—starting with Skill #01 (motion-text) for 60 fps 3D VSCode-style kinetic lyric videos—complete with camera physics playbooks and automated visual QA.",
+    "developerName": "FenomanSKY",
+    "category": "Creative Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use the motion-text skill to create a 3D VSCode-style kinetic lyric video from my audio file.",
+      "Read HOW_TO_READ_SKILLS.md and explain how Gainmotion Skill #01 works."
+    ],
+    "websiteURL": "https://github.com/FenomanSKY/Gainmotion"
+  }
+}

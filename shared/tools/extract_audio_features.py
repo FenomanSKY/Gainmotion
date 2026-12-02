@@ -1,4 +1,4 @@
-# [Diubah oleh Gemini - 2026-12-02] Helper generik ekstraksi envelope RMS 60fps & (opsional) word-level timestamps Whisper dari audio lagu apa pun
+# [Modified by Gemini - 2026-12-02] Portable 60 fps RMS envelope and optional Faster-Whisper word timestamp extractor.
 """Extract 60fps RMS amplitude envelope and optional faster-whisper word timestamps for any song clip.
 
 Usage:

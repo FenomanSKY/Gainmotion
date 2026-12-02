@@ -1,4 +1,4 @@
-# [Diubah oleh Gemini - 2026-12-02] Utilitas QA visual (contact sheet 2fps, micro-strip 10fps berlabel timestamp via Pillow, & ffprobe).
+# [Modified by Gemini - 2026-12-02] Visual QA contact sheet (2 fps), Pillow-labeled micro-strip (10 fps), and ffprobe utility.
 """Visual QA contact sheet and micro-strip generator (Windows-safe Pillow timestamp labels)."""
 import argparse
 import json

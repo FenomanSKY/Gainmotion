@@ -1,4 +1,4 @@
-# [Diubah oleh Gemini - 2026-12-02] Sistem Kamera 3D Pinhole dengan Additive Keyframe Overlapping, Spring Tracking, Carriage-Return Swoop Arc, dan Living Drift.
+# [Modified by Gemini - 2026-12-02] 3D Pinhole Camera Rig with Additive Keyframe Overlapping, Spring Tracking, Carriage-Return Swoop Arc, and Living Drift.
 """3D Pinhole Camera Rig with Additive Keyframe Overlapping & organic inertia arcs."""
 import math
 from dataclasses import dataclass

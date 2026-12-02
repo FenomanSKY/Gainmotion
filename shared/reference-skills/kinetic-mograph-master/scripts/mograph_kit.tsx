@@ -1,3 +1,4 @@
+// [Modified by Gemini - 2026-12-02] Global English Kinetic Motion Graphics Reference Kit (Remotion/TypeScript)
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
 
@@ -7,19 +8,19 @@ export const CLAMP = {
 };
 
 /**
- * Kurva cubicBezier standar Alight Motion (hasil bedah New Project 22 & 23.xml)
+ * Standard Alight Motion cubicBezier presets (derived from multi-Null camera rig analysis)
  */
 export const EZ = {
-  amTail: Easing.bezier(0.42, 0.0, 0.356, 1.0), // Masuk tegas, ekor pengereman panjang
-  amMid: Easing.bezier(0.42, 0.0, 0.439, 1.0), // Standar kamera estafet (Move 2 & 4)
-  amSym: Easing.bezier(0.42, 0.0, 0.58, 1.0), // S-curve ease-in-out seimbang
-  amSmooth: Easing.bezier(0.42, 0.0, 0.498, 1.0), // Settle & drift halus
-  amOut: Easing.bezier(0.42, 0.0, 0.0, 1.0), // Pop elemen cepat lalu melambat panjang
-  whip: Easing.bezier(0.68, 0.0, 0.28, 1.0), // Whip-pan antar scene
+  amTail: Easing.bezier(0.42, 0.0, 0.356, 1.0), // Assertive launch, long braking tail
+  amMid: Easing.bezier(0.42, 0.0, 0.439, 1.0), // Default relay camera tracking (Move 2 & 4)
+  amSym: Easing.bezier(0.42, 0.0, 0.58, 1.0), // Balanced S-curve ease-in-out
+  amSmooth: Easing.bezier(0.42, 0.0, 0.498, 1.0), // Smooth settle & continuous drift
+  amOut: Easing.bezier(0.42, 0.0, 0.0, 1.0), // Snappy element pop with long deceleration
+  whip: Easing.bezier(0.68, 0.0, 0.28, 1.0), // High-velocity whip-pan transition
 };
 
 /**
- * Additive Keyframe Overlapping (equivalen parenting Null estafet di Alight Motion)
+ * Additive Keyframe Overlapping helper (mathematical equivalent of stacked relay Null layers)
  */
 export const add = (
   f: number,
@@ -30,7 +31,7 @@ export const add = (
 ): number => interpolate(f, [start, end], [0, delta], {easing, ...CLAMP});
 
 export type CamMove = {
-  s: number; // start frame (mulai di 65%–84% segmen sebelumnya!)
+  s: number; // start frame (begin at 65%-84% progress of prior segment)
   e: number; // end frame
   dx?: number;
   dy?: number;
@@ -40,9 +41,9 @@ export type CamMove = {
 };
 
 /**
- * Evaluator Rantai Kamera Estafet (Ping-Pong Null Camera Rig).
- * Menjumlahkan seluruh vektor perpindahan sehingga V_total = sum(V_i)
- * -> momentum kontinu (tidak pernah 0) & belokan melengkung organik (inertia arc).
+ * Relay Camera Chain Evaluator (Ping-Pong Null Camera Rig).
+ * Sums independent displacement vectors so V_total = sum(V_i):
+ * -> continuous momentum (never hits zero) & organic curved turns (inertia arcs).
  */
 export const evalCamChain = (
   f: number,
@@ -63,15 +64,15 @@ export const evalCamChain = (
   return {x, y, s, r};
 };
 
-/** Hook frame lokal per scene agar tiap scene bisa ditulis mulai dari frame 0 */
+/** Scene-local frame hook so every scene can be authored cleanly from frame 0 */
 export const useF = (sceneStartFrame: number): number => {
   const globalFrame = useCurrentFrame();
   return globalFrame - sceneStartFrame;
 };
 
 /**
- * Mengukur lebar teks presisi lewat HTML5 Canvas 2D (bukan menebak!)
- * agar animasi re-center pada Row selalu akurat.
+ * Measure exact text width via HTML5 Canvas 2D (never guess widths)
+ * so Row auto-recentering remains pixel-accurate.
  */
 let _measureCtx: CanvasRenderingContext2D | null = null;
 export const measureTextWidth = (text: string, font: string): number => {
@@ -87,8 +88,8 @@ export const measureTextWidth = (text: string, font: string): number => {
 };
 
 /**
- * Row: Baris kata kinetic typography dengan blur-in per kata dan re-center otomatis.
- * Saat kata baru muncul, posisi seluruh baris bergeser halus ke tengah kanvas.
+ * Row: Kinetic typography word row with per-word blur-in and live auto-recentering.
+ * As each word enters, the entire row glides smoothly to stay centered.
  */
 export const Row: React.FC<{
   words: string[];
@@ -126,7 +127,7 @@ export const Row: React.FC<{
     })
   );
 
-  // Hitung lebar total efektif berdasarkan progres tiap kata yang sudah masuk
+  // Compute effective row width weighted by each active word's reveal progress
   let totalW = 0;
   words.forEach((_, i) => {
     const p = progs[i];
@@ -174,7 +175,7 @@ export const Row: React.FC<{
 };
 
 /**
- * Tile: Kartu/ikon reusable dengan bayangan berlapis (layered depth shadow).
+ * Tile: Reusable card/icon container with layered depth shadow.
  */
 export const Tile: React.FC<{
   width?: number;
@@ -205,10 +206,10 @@ export const Tile: React.FC<{
 };
 
 /**
- * Trans: Pembungkus transisi tumpang tindih (±8 frame) dengan blur-crossfade.
- * PENTING: Scene lama TETAP opaque (opacity = inP, BUKAN inP * (1 - outP)) agar di tengah
- * crossfade tidak ada tembus latar belakang / black flash! Scene lama cukup blur + sedikit membesar
- * sementara scene baru di atasnya melakukan fade-in dari blur.
+ * Trans: Overlapping scene transition wrapper (~8 frames) with blur-crossfade.
+ * IMPORTANT: The outgoing scene MUST stay opaque (opacity = inP, NOT inP * (1 - outP))
+ * to prevent midpoint background bleed / black flash. Outgoing scene blurs and scales slightly
+ * while the incoming scene fades in cleanly on top.
  */
 export const Trans: React.FC<{
   f: number;
@@ -219,7 +220,7 @@ export const Trans: React.FC<{
   if (f < -2 || f > dur + overlap + 2) return null;
   const inP = interpolate(f, [0, overlap], [0, 1], {easing: EZ.amOut, ...CLAMP});
   const outP = interpolate(f, [dur - overlap, dur], [0, 1], {easing: EZ.amMid, ...CLAMP});
-  const opacity = inP; // Scene lama tetap opaque saat keluar!
+  const opacity = inP; // Keep outgoing scene opaque to prevent black flashes
   const blur = (1 - inP) * 10 + outP * 10;
   const scale = 1 + outP * 0.04;
   return (
@@ -235,7 +236,7 @@ export const Trans: React.FC<{
   );
 };
 
-/** Komponen Live SVG Audio Waveform sinkron array RMS 30 fps */
+/** Live SVG Audio Waveform synced to a per-frame normalized RMS array */
 export const LiveWaveform: React.FC<{
   f: number;
   rms: number[];

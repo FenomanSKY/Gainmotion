@@ -1,4 +1,4 @@
-# [Diubah oleh Gemini - 2026-12-02] Unit test verifikasi generisitas engine (auto-tokenizer, tema, easing, dan manifest lagu baru sintetis).
+# [Modified by Gemini - 2026-12-02] Self-contained unit test suite verifying engine genericity, themes, easing, and synthetic song rendering.
 """Verification tests proving the code-lyric engine is generic and data-driven for any song."""
 import json
 import os

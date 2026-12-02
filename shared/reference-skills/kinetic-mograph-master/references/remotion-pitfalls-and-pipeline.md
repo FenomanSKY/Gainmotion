@@ -1,42 +1,43 @@
-# Remotion Production Pipeline, Pitfalls & QA Standards
+<!-- [Modified by Gemini - 2026-12-02] Global English Translation of Production Pitfalls & QA Standards -->
+# Remotion Production Pipeline, Pitfalls & Honest QA Standards
 
-Catatan teknis yang sudah teruji langsung saat merender video mograph di Remotion + VM sandbox.
+Battle-tested engineering notes for rendering code-driven motion graphics cleanly and verifying motion without metric loopholes.
 
 ---
 
-## 1. Jebakan Teknis Remotion yang Wajib Dihindari
+## 1. Critical Technical Pitfalls to Avoid
 
-1. **Black Flash di Tengah Transisi Crossfade (`Trans` Opacity Bug)**:
-   - **Penyebab utama**: Jika pembungkus transisi memakai `opacity = inP * (1 - outP)` pada scene lama DAN scene baru, maka di titik tengah crossfade (`50%`) keduanya sama-sama semi-transparan (`0.5`), sehingga latar belakang di bawahnya (biasanya hitam/putih) tembus dan menimbulkan kedipan (*black flash*).
-   - **Perbaikan wajib**: Scene lama **tetap opaque** (`const opacity = inP;` bukan `inP * (1 - outP)`). Saat keluar, scene lama cukup diberi `blur` + sedikit `scale` sementara scene baru di atasnya melakukan fade-in dari blur.
-   - **Penyebab tambahan**: Menaruh `backgroundColor` gelap opaque pada wrapper terluar scene baru yang sedang slide-in dari samping di atas scene terang. Jadikan wrapper luar `transparent` sampai kartunya menutupi layar.
-2. **Error `<Audio>` `ECONNREFUSED ::1:3000` di Linux/Sandbox**:
-   - Komponen `<Audio src={staticFile(...)} />` sering gagal terhubung ke localhost IPv6 saat headless Chromium merender di container.
-   - **Solusi paling stabil**: Render video H.264 tanpa komponen `<Audio>` terlebih dulu, lalu gabungkan audio asli dengan `ffmpeg`:
+1. **Crossfade Midpoint Black Flash (`Trans` Opacity Bug):**
+   - **Root cause:** Multiplying `opacity = inP * (1 - outP)` on both outgoing and incoming scenes leaves both at `0.5` alpha at midpoint, allowing the underlying root background (black/white) to bleed through as a flash.
+   - **Mandatory fix:** Keep the outgoing scene **fully opaque** (`const opacity = inP;` — never `inP * (1 - outP)`). Blur and subtly scale the outgoing scene while the incoming scene fades in cleanly on top.
+   - **Secondary cause:** Putting an opaque dark `backgroundColor` on the outer wrapper of a sliding incoming scene over a bright scene. Keep the outer wrapper transparent until the card itself fills the viewport.
+2. **Headless `<Audio>` `ECONNREFUSED ::1:3000` in Containers/VMs:**
+   - Localhost IPv6 media serving inside headless Chromium containers often fails intermittently.
+   - **Reliable pattern:** Render silent H.264 first, then mux audio deterministically with FFmpeg:
      ```bash
      ffmpeg -y -i raw_video.mp4 -i audio.mp3 \
        -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest final_output.mp4
      ```
-3. **Jangan pakai `<AbsoluteFill style={{inset: -80}}>` untuk efek shake/overscan**:
-   - `<AbsoluteFill>` memaksa `width: 100%; height: 100%`, sehingga `inset: -80` malah menggeser seluruh isi ke kiri-atas (off-center), bukan memperbesar kanvas.
-   - **Solusi**: Gunakan `transform: scale(1.06)` + `transformOrigin: '50% 50%'` pada wrapper di dalam `<AbsoluteFill>`, dan set `backgroundColor` dinamis di root agar tepi tidak pernah bocor.
-4. **Batas `--concurrency`**:
-   - Selalu sesuaikan `--concurrency` dengan jumlah core VM (misal `--concurrency=2`), karena melebihi jumlah core akan langsung ditolak Remotion CLI.
-5. **Sinkronisasi Audio Waveform Tanpa `<Audio>`**:
-   - Ekstrak envelope RMS per frame (30 fps) menjadi file JSON menggunakan `scripts/qa_and_audio_tools.py audio`, lalu aktifkan `resolveJsonModule: true` di `tsconfig.json` agar komponen `<LiveWaveform>` bisa langsung mengimpor data amplitudo akurat per frame.
-6. **Aset Visual / Meme Spesifik**:
-   - Jika pencarian gambar web hanya mengembalikan foto stok generik yang tidak cocok dengan meme/referensi spesifik, ekstrak dan potong bersih dari frame referensi (pastikan area teks/UI lama di tepi dibersihkan agar tidak muncul *ghost text*).
+3. **Never Use `<AbsoluteFill style={{inset: -80}}>` for Camera Shake / Overscan:**
+   - `<AbsoluteFill>` enforces `width: 100%; height: 100%`, so negative `inset` shifts content off-center to the top-left instead of expanding the canvas symmetrically.
+   - **Fix:** Apply `transform: scale(1.06)` + `transformOrigin: '50% 50%'` on an inner wrapper and match the root `backgroundColor`.
+4. **Match `--concurrency` to Available CPU Cores:**
+   - Exceeding physical/allocated cores causes Remotion CLI to reject or thrash headless browser workers.
+5. **Frame-Accurate Audio Waveforms Without `<Audio>`:**
+   - Pre-extract a per-frame RMS JSON array via `scripts/qa_and_audio_tools.py audio` (or `shared/tools/extract_audio_features.py`) and import it directly into your renderer.
+6. **Cropped Reference Assets & Ghost Text:**
+   - Always inspect cropped visual assets at 1:1 scale so leftover caption pixels or edge UI borders never appear as ghost text.
 
 ---
 
-## 2. Standar QA yang Jujur (Anti-Curang & Setara Sampling FPS)
+## 2. Honest Anti-Cheat QA Standards
 
-Jalankan audit visual + kuantitatif sebelum menganggap render selesai:
+Run both visual and quantitative audits before declaring any render complete:
 
-1. **Contact Sheet 2 fps** (`qa_and_audio_tools.py sheet`):
-   - Bandingkan berdampingan dengan contact sheet 2 fps milik video referensi.
-   - Periksa: black frame, teks terpotong di tepi, double header, ghost text, dan kesesuaian ritme scene.
-2. **Jangan Bandingkan Beda Sampling FPS & Waspadai "Curang Gradien"**:
-   - Angka `near_static %` pada **10 fps** dan **30 fps** **TIDAK setara** (selisih antar frame di 10 fps 3× lebih besar daripada 30 fps). Selalu bandingkan video referensi vs hasil render pada **sampling FPS yang sama persis** (misal sama-sama `--fps 10` atau sama-sama `--fps 30`).
-   - **Celah manipulasi metrik**: Latar gradien yang bergeser pelan atau waveform kecil di bawah bisa membuat `near_static` full-frame terlihat 0% padahal **elemen utama di tengah layar sedang diam mati**.
-   - **Solusi wajib di `qa_and_audio_tools.py metrics`**: Tool otomatis mengukur **dua area sekaligus** — `full_frame` DAN **`center_crop` (50%×50% area tengah tempat subjek/teks utama berada)** — agar elemen utama yang diam langsung ketahuan!
+1. **2 fps Contact Sheet (`qa_and_audio_tools.py sheet`):**
+   - Compare side-by-side against the reference video's 2 fps contact sheet.
+   - Inspect for black frames, edge text clipping, overlapping headers, ghost text, and rhythmic pacing.
+2. **Never Compare Mismatched Sampling FPS & Guard Against "Gradient Cheating":**
+   - `near_static %` at **`10 fps`** and **`30 fps`** are **NOT comparable** (frame deltas at 10 fps span 3× more motion than at 30 fps). Always evaluate reference vs. rendered video at the **exact same sampling FPS** (`--fps 10` and `--fps 30`).
+   - **Metric loophole:** A gently drifting background gradient or small bottom waveform can drive full-frame `near_static` to `0%` even while **the primary subject in the center of the frame sits completely frozen**.
+   - **Mandatory safeguard in `qa_and_audio_tools.py metrics`:** Always inspect BOTH `FULL FRAME` AND **`CENTER (50%×50%)`** so stalled focal elements are caught immediately.

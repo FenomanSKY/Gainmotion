@@ -1,19 +1,43 @@
-# Third-Party Notices & Attributions
+<!-- [Modified by Gemini - 2026-12-02] Third-Party Licenses and Open-Source Readiness Checklist -->
+# Third-Party Notices & Media Copyright Checklist
 
-Gainmotion dirancang agar bersih secara lisensi dan siap dibuka sebagai proyek open-source. Berikut daftar komponen, konsep, dan lisensi pihak ketiga yang dirujuk atau digunakan selama pengembangan skill di repositori ini:
+All original code, engines, scripts, and documentation authored in **Gainmotion** are licensed under the **[MIT License](LICENSE)**.
 
-## 1. Library Runtime (Installed via Package Manager, Tidak Dibundel)
-- **NumPy** — BSD-3-Clause License
-- **OpenCV (`opencv-python`)** — Apache-2.0 License
-- **Pillow (PIL Fork)** — MIT-CMU License
-- **FFmpeg / FFprobe** — LGPL v2.1+ / GPL (digunakan sebagai executable CLI eksternal)
-- **faster-whisper** *(opsional, untuk ekstraksi word-level timestamp)* — MIT License
+This file tracks external libraries, referenced methodologies, and showcase media notes to keep Gainmotion legally clean when transitioning from a **private** repository to a **public** open-source release.
 
-## 2. Skill Referensi & Metodologi yang Digunakan Saat R&D
-- **`kinetic-mograph-master`** *(dibundel di `shared/reference-skills/kinetic-mograph-master/`)* — Playbook internal dan skrip metrik gerak (`qa_and_audio_tools.py`, `mograph_kit.tsx`), menerapkan konsep *Additive Keyframe Overlapping* yang dianalisis dari struktur kurva *cubic-bezier* Alight Motion.
-- **`rea-video`** *(dirujuk saja, tidak dibundel binary/venv)* — Apache-2.0 License. Digunakan dalam mode lokal offline (`--no-vlm --no-stems --no-asr --no-speakers --no-ocr`) untuk klasifikasi shot dan pemetaan ritme video referensi.
-- **`reverse-any-video` (HyperFrames Skill)** *(dirujuk saja)* — Apache-2.0 License. Digunakan sebagai acuan metodologi inspeksi frame-by-frame dan verifikasi visual.
+---
 
-## 3. Catatan Penting Hak Cipta Audio Showcase (Sebelum Rilis Publik)
-- Berkas showcase `skills/01-motion-teks/showcase/about_you_sample.mp4` di repositori **privat** ini memakai potongan audio lagu komersial (*The 1975 — About You*, 29 detik segmen *Most Replayed*) khusus untuk demonstrasi riset internal & perbandingan kualitas gerak.
-- **Sebelum repositori ini diubah dari `private` menjadi `public` (open-source):** ganti audio pada showcase publik dengan trek **bebas royalti / CC0 / komposisi orisinal** atau render ulang sample menggunakan `songs/template_song.json` + audio berlisensi bebas agar bebas klaim hak cipta musik.
+## 1. Runtime Dependencies (Not Vendored — Installed via Package Managers)
+
+| Dependency | License | Usage |
+| :--- | :--- | :--- |
+| **Python 3** | PSF License | Core runtime for Skill `#01` (`motion-text`) engine, installer, and QA scripts |
+| **NumPy** | BSD-3-Clause | Float32 optical bloom, affine/homography transforms, and audio RMS envelopes |
+| **OpenCV (`opencv-python`)** | Apache-2.0 | 3D perspective warping (`warpPerspective`), Gaussian blur, directional motion blur, and image I/O |
+| **Pillow (`PIL`)** | HPND (MIT-style) | High-DPI FreeType monospace glyph rendering and labeled QA contact sheets |
+| **FFmpeg** | LGPL / GPL (invoked as external CLI binary only) | Video encoding (`libx264` BT.709), audio muxing, and frame extraction |
+| **Faster-Whisper** *(optional)* | MIT | Optional local word-level vocal timestamp extraction in `shared/tools/extract_audio_features.py` |
+
+---
+
+## 2. Shared Reference Skills & Methodologies
+
+| Component | Location / Status | License / Attribution |
+| :--- | :--- | :--- |
+| **Kinetic Mograph Master** | Bundled in `shared/reference-skills/kinetic-mograph-master/` | MIT (authored internally for Gainmotion; Alight Motion cubic-bezier curve analysis derived from original user XML study) |
+| **Video QA & Audio Feature Tools** | Bundled in `shared/tools/` | MIT (authored internally for Gainmotion) |
+| **Reference Dissection Workflows (`rea-video`, `reverse-any-video`)** | **Referenced only** (documented in `shared/reference-skills/READING_GUIDE.md`; no source code vendored) | Apache-2.0 — compatible reference methodologies for frame-by-frame motion dissection |
+
+*Hard License Policy:* No GPL or AGPL source code is copied into this MIT repository.
+
+---
+
+## 3. Mandatory Pre-Public Media Copyright Notice
+
+> **IMPORTANT — Showcase Audio Notice (Before Switching Repo from `PRIVATE` to `PUBLIC`)**
+>
+> The showcase video [`skills/motion-text/showcase/about_you_sample.mp4`](skills/motion-text/showcase/about_you_sample.mp4) currently contains a 29-second excerpt of commercial copyrighted music (*The 1975 — About You*) used strictly for private R&D benchmarking and reference fidelity testing.
+>
+> **Before changing this repository's GitHub visibility from `PRIVATE` to `PUBLIC`:**
+> 1. Replace `skills/motion-text/showcase/about_you_sample.mp4` with a new showcase rendered using **100% royalty-free / CC0 / original audio** (update `skills/motion-text/engine/songs/about_you.json` or replace it with a CC0 showcase manifest).
+> 2. Rewrite Git history (e.g., fresh orphan commit or `git filter-repo`) if you want to ensure no copyrighted audio binary remains in public Git history.

@@ -1,4 +1,4 @@
-# [Diubah oleh Gemini - 2026-12-02] Renderer utama 3D Perspective Code-Lyric: FreeType Supersampled Mipmap, Per-Line DOF, Crimson Cursor Trail, Autocomplete Popup, Mirror Reflection, dan 3D Infinite Echo Tunnel.
+# [Modified by Gemini - 2026-12-02] Core 3D Perspective Code-Lyric Renderer: FreeType Supersampled Mipmap, Per-Line DOF, Crimson Cursor Trail, Autocomplete Popup, Glass Reflection, and 3D Infinite Echo Tunnel.
 """Core 3D Code-Lyric Frame Renderer with dual-level mipmapping and modular effects."""
 import math
 from dataclasses import dataclass

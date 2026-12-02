@@ -1,60 +1,96 @@
-<!-- [Diubah oleh Gemini - 2026-12-02] Panduan Referensi Pembacaan Skill untuk Manusia & AI Agent di Gainmotion -->
-# Panduan Referensi Pembacaan Skill (`HOW_TO_READ_SKILLS.md`)
+<!-- [Modified by Gemini - 2026-12-02] Skill Reading Reference Guide for Humans and AI Agents -->
+# How to Read Gainmotion Skills (`HOW_TO_READ_SKILLS.md`)
 
-Repositori **Gainmotion** dirancang agar setiap skill **tidak hanya berisi kode mentah**, tetapi juga menyimpan **cara berpikir editor motion, referensi fisika gerak, inventaris platform/tools, dan bukti hasil visualnya**. Panduan ini menjelaskan cara membaca skill di sini — baik untuk **manusia** yang ingin belajar/memodifikasi, maupun untuk **AI Agent** (Claude Code, Codex, Antigravity/Gemini, OpenCode) yang diminta mengeksekusi skill secara otomatis.
+This guide explains **how to read, combine, and execute** every skill inside **Gainmotion** so both human creators and AI agents (**Claude Code**, **Codex**, **Cursor**, **Gemini**, **OpenCode**, **Hermes**) consistently produce studio-grade motion graphics rather than stiff, slide-like animations.
 
 ---
 
-## 1. Anatomi Standar Setiap Skill (`skills/NN-<nama-skill>/`)
+## 1. Anatomy of a Gainmotion Skill
 
-Setiap skill bernomor selalu mengikuti 6 komponen baku berikut:
+Every numbered skill in `skills/<slug>/` separates **creative grammar**, **motion physics**, **code execution**, and **measurable visual proof** into predictable files:
 
-| File / Folder | Untuk Siapa? | Apa yang Kamu Dapat Jika Membacanya? |
+| File | Primary Reader | What It Gives You |
 | :--- | :--- | :--- |
-| **`README.md`** | Manusia & Pengunjung GitHub | Gambaran cepat: **nomor skill, isi, hasil nyata, tujuan**, preview gambar/video, dan perintah cepat 3 langkah untuk langsung mencoba. |
-| **`SKILL.md`** | **AI Agent** *(dan pengguna)* | **Otak & SOP eksekusi.** Memiliki YAML frontmatter (`name`, `description`) agar otomatis terdeteksi AI Agent, dilengkapi **urutan bacaan wajib**, alur produksi langkah demi langkah, aturan keras anti-gagal, dan checklist gerbang QA. |
-| **`DEPENDENCIES_AND_STACK.md`** | Manusia & DevOps/Agent | Daftar transparan **platform editor/render apa yang dipakai**, kenapa stack tersebut dipilih, library/CLI apa yang wajib terpasang, font apa yang digunakan, serta **skill-skill lain yang ikut dipakai** saat membangun skill ini. |
-| **`ANALISIS_FRAME_BY_FRAME.md`** | Motion Editor & AI Agent | Bukti riset visual: bagaimana video referensi dibedah pada 2 fps & 10–12 fps, kode warna HEX piksel nyata, fisika kamera, timing kursor/teks, dan efek spesial yang kemudian diterjemahkan ke parameter kode. |
-| **`engine/`** | Engineer & AI Agent | Kode sumber **generik & data-driven** (bukan hardcode 1 proyek) + `songs/template_song.json` + `test_engine.py` untuk verifikasi otomatis. |
-| **`showcase/`** | Reviewer & QA | Bukti visual nyata hasil eksekusi skill: video MP4 final, `preview_hero.jpg`, contact sheet 2 fps, micro-strip 10 fps, dan `QA_REPORT.md` berisi angka metrik terukur + daftar perbaikan iteratif v1 → final. |
+| **`README.md`** | Human | High-level summary: Skill ID (`#01`), Contents, Output specs, Purpose, Showcase gallery, and Quick Start. |
+| **`SKILL.md`** | AI Agent | The executable contract (`agentskills.io` standard): trigger description, step-by-step workflow, parameter rules, and hard QA gates. |
+| **`references/MOTION_PHYSICS_CHEATSHEET.md`** | AI Agent (standalone) | Concise camera overlapping & anti-static rules bundled directly inside the skill folder so `npx skills add` installs work self-contained. |
+| **`DEPENDENCIES_AND_STACK.md`** | Human & Agent | Exact rendering platform/editor, Python/CLI dependencies, font discovery rules, and supporting skills used to build the skill. |
+| **`FRAME_BY_FRAME_ANALYSIS.md`** | Motion Designer & Agent | Measured ground truth from reference dissection: exact HEX palettes, typographic ratios, camera kinematics, and optical bloom specs. |
+| **`engine/`** | Agent & Runtime | Generic, data-driven code engine + starter template JSON + `requirements.txt` + self-contained unit test (`test_engine.py`). |
+| **`showcase/`** | Human & Reviewer | Real rendered output (`.mp4`), labeled `preview_hero.jpg`, 2 fps contact sheet, 10 fps micro-strips, and `QA_REPORT.md`. |
 
 ---
 
-## 2. Urutan Pembacaan yang Disarankan (*Reading Order*)
+## 2. Recommended Reading Order
 
-### A. Jalur Pembacaan untuk **Manusia** (Ingin Paham & Replikasi Hasil)
-1. **Lihat Hasilnya Dulu**: Buka `skills/NN-<nama>/showcase/preview_hero.jpg` dan putar `showcase/*.mp4` agar otak punya patokan visual konkret.
-2. **Pahami Apa & Mengapa**: Baca `skills/NN-<nama>/README.md` (Isi, Hasil, Tujuan) dan `DEPENDENCIES_AND_STACK.md` (tahu bahwa ini dibangun dengan Python + OpenCV + NumPy + Pillow + FFmpeg, tanpa After Effects).
-3. **Pelajari Rahasia Geraknya**: Baca `skills/NN-<nama>/ANALISIS_FRAME_BY_FRAME.md` + [`shared/reference-skills/kinetic-mograph-master/references/keyframe-overlapping-physics.md`](shared/reference-skills/kinetic-mograph-master/references/keyframe-overlapping-physics.md).
-   - *Mengapa bagian ini krusial?* Karena 80% perbedaan antara "animasi kode kaku mirip PowerPoint" dan "motion sinematik 60 fps" berasal dari **Additive Keyframe Overlapping** (kecepatan kamera tidak pernah jatuh ke nol di sambungan gerak) dan **per-line optical hierarchy** (bloom + halation + DOF).
-4. **Cek Proses Perbaikan di `QA_REPORT.md`**: Bagian *"Perbaikan Iteratif"* menunjukkan bug nyata yang sempat muncul di render v1 (mis. blur teks, posisi popup, celah refleksi, halo bokeh meluap) dan parameter persis yang menyelesaikannya — ini menghemat berjam-jam trial-and-error ke depan.
-5. **Praktekkan**: Jalankan `python test_engine.py`, salin `songs/template_song.json`, lalu render preview still 5 frame dulu (`--preview-dir`) sebelum render penuh 60 fps.
+### For Humans (Understanding & Customizing a Skill in 5 Minutes)
+1. Start with the **Numbered Skill Catalog** in root [`README.md`](README.md).
+2. Open the skill's [`README.md`](skills/motion-text/README.md) and inspect [`showcase/preview_hero.jpg`](skills/motion-text/showcase/preview_hero.jpg) + [`showcase/about_you_sample.mp4`](skills/motion-text/showcase/about_you_sample.mp4).
+3. Skim [`DEPENDENCIES_AND_STACK.md`](skills/motion-text/DEPENDENCIES_AND_STACK.md) to see what platform/runtime is required (for Skill `#01`: zero paid editors — Python + FFmpeg only).
+4. Read [`FRAME_BY_FRAME_ANALYSIS.md`](skills/motion-text/FRAME_BY_FRAME_ANALYSIS.md) if you want to understand *why* the lighting, color palette, cursor trail, and camera arcs feel cinematic.
+5. Copy [`engine/songs/template_song.json`](skills/motion-text/engine/songs/template_song.json) to build your own video.
 
-### B. Jalur Pembacaan untuk **AI Agent** (Saat Diminta Membuat Video Baru)
-Ketika AI Agent mengaktifkan sebuah skill (misal `01-motion-teks`), agen wajib membaca secara berurutan:
-1. `skills/NN-<nama>/SKILL.md` *(kontrak utama & gerbang QA).*
-2. `shared/reference-skills/READING_GUIDE.md` → lalu baca file referensi spesifik yang ditunjuk (misal `kinetic-mograph-master/SKILL.md` untuk aturan metrik `CENTER near_static` dan `mean_jerk`).
-3. `skills/NN-<nama>/engine/songs/template_song.json` & contoh manifest jadi (`about_you.json`) agar 100% patuh skema JSON.
-4. `skills/NN-<nama>/showcase/QA_REPORT.md` bagian *Perbaikan Iteratif* agar **tidak mengulangi jebakan visual lama** (seperti `motion_blur` terlalu rendah atau `gap_ratio` refleksi menyentuh huruf `y/g/p`).
-
----
-
-## 3. Peta Keterkaitan: Skill Pendukung → Dampak ke Hasil Akhir
-
-| Bahan / Skill Pendukung di `shared/` | Di Mana Dibaca? | Dampak Langsung ke Hasil Visual |
-| :--- | :--- | :--- |
-| **Kinetic Mograph Master** *(Alight Motion Physics)* | `shared/reference-skills/kinetic-mograph-master/SKILL.md` & `references/keyframe-overlapping-physics.md` | Menghasilkan kamera 3D yang selalu mengalir melengkung (*inertia arc*) dengan **`CENTER near_static = 0,00%`** dan `30fps mean_jerk = 0,704` (tanpa berhenti patah per baris). |
-| **Claude Thought Playbook** | `shared/reference-skills/kinetic-mograph-master/references/claude-thought-playbook.md` | Memaksa bedah referensi pada **2 fps (struktur)** + **10–12 fps (fisika transisi)** dan menerjemahkannya ke aturan berkode konkret sebelum menulis 1 baris kode. |
-| **Motion Metrics QA (`qa_and_audio_tools.py`)** | `shared/reference-skills/kinetic-mograph-master/scripts/qa_and_audio_tools.py` | Mengukur kejujuran gerak pada area tengah **`CENTER 50%×50%`** pada FPS yang setara (10 fps & 30 fps) — mencegah ilusi "terlihat bergerak padahal subjek tengah diam". |
-| **Video QA (`video_qa.py`)** | `shared/tools/video_qa.py` | Memverifikasi tidak ada *dead silence*, tidak ada frame beku, dan *audio peak* aman tanpa clipping (`<= -0,5 dB`). |
-| **Audio Feature Extractor (`extract_audio_features.py`)** | `shared/tools/extract_audio_features.py` | Menghasilkan kurva RMS 60 fps (untuk membuat bokeh orb & glow berdenyut mengikuti bass/vokal) + word-level timestamps Whisper untuk sinkronisasi ketikan karakter. |
-| **Reverse-Engineering Refs (`rea-video` & `reverse-any-video`)** | `shared/reference-skills/READING_GUIDE.md` | Memberi metodologi klasifikasi shot, ekstraksi ritme, dan verifikasi frame-by-frame bila nanti kamu ingin membuat skill **#02, #03, dst** dari video referensi baru. |
+### For AI Agents (Claude Code, Codex, Cursor, Gemini, Hermes)
+1. **Load the Skill Contract First:** Read `skills/<slug>/SKILL.md` completely before touching any JSON or code.
+2. **Load the Physics & Anti-Static Rules:** Read `skills/<slug>/references/MOTION_PHYSICS_CHEATSHEET.md` (and if working inside the full repo or Claude Code plugin, read `shared/reference-skills/kinetic-mograph-master/SKILL.md` + `references/keyframe-overlapping-physics.md`).
+3. **Inspect Reference Ground Truth:** Read `FRAME_BY_FRAME_ANALYSIS.md` when tuning typography, colors, glow intensity, or camera angles.
+4. **Verify Runtime Portability:** Run `python skills/motion-text/engine/test_engine.py` before generating a new song manifest.
+5. **Follow the Preview → Full Render → QA Loop:** Always render preview stills first (`--preview`), inspect them visually, then render the full 60 fps MP4, then run `qa_tools.py` + `shared/tools/video_qa.py` and inspect the 2 fps contact sheet & 10 fps transition strips.
 
 ---
 
-## 4. Cara Memasang Skill Gainmotion ke AI Agent-mu
+## 3. How Supporting Skills Shape the Final Visual Output
 
-- **Claude Code / Codex / OpenCode / Antigravity**:
-  Salin (atau buat symlink/junction) folder `skills/01-motion-teks/` ke direktori skill agenmu (misalnya `~/.agents/skills/motion-teks/` atau `~/.claude/skills/motion-teks/`).
-- **Contoh Prompt Siap Pakai ke AI Agent**:
-  > *"Baca `skills/01-motion-teks/SKILL.md` beserta referensi bacaannya di `HOW_TO_READ_SKILLS.md`. Buatkan video motion teks 9:16 60 fps dari lagu `<file_audio.wav>` (detik `X–Y`), terjemahkan liriknya jadi pseudocode JS/TS puitis bertema `obsidian_crimson`, pasang efek autocomplete/reflection/echo_tunnel yang cocok dengan makna lirik, lalu render preview still dulu sebelum render final + QA."*
+Each skill in Gainmotion combines specialized reference playbooks in `shared/reference-skills/`. Understanding which playbook governs which visual layer prevents accidental quality regressions:
+
+```text
+Reference Video / Creative Concept
+   │
+   ├─► [Reference Dissection]  rea-video / reverse-any-video (documented in READING_GUIDE.md)
+   │        └─ Produces: FRAME_BY_FRAME_ANALYSIS.md (measured HEX palette, timing, effects map)
+   │
+   ├─► [Motion & Camera Physics]  shared/reference-skills/kinetic-mograph-master/
+   │        └─ Enforces: Additive Keyframe Overlapping (65%–84% overlap, zero V=0 dead stops,
+   │                     organic inertia arcs, CENTER near_static < 1.0%)
+   │
+   ├─► [Code Engine Execution]  skills/motion-text/engine/
+   │        └─ Renders: 3D Pinhole camera + 3.5x supersampled FreeType + Float32 optical bloom
+   │                    + 6 lyric-reactive effects → 1080×1920 60 fps BT.709 MP4
+   │
+   └─► [Automated & Visual QA]  engine/qa_tools.py + shared/tools/video_qa.py
+            └─ Verifies: Contact sheet (2 fps), micro-strips (10 fps), CENTER near_static,
+                         30 fps jerk, audio peak headroom, and zero unintended black flashes
+```
+
+See [`shared/reference-skills/READING_GUIDE.md`](shared/reference-skills/READING_GUIDE.md) for section-by-section reading pointers into each supporting skill.
+
+---
+
+## 4. Effective Prompt Patterns (Claude Code & Other Agents)
+
+### Claude Code (Plugin Installed)
+```text
+/gainmotion:motion-text
+
+Create a 25-second 1080x1920 60fps VSCode 3D kinetic lyric video using ./my_song.mp3
+from 0:42 to 1:07. Use the obsidian_crimson theme, map the chorus peak to echo_tunnel
++ bokeh_orb, render preview stills first for inspection, and run full motion + audio QA.
+```
+
+### Claude Code / Codex / Cursor / Gemini (Working Inside a Cloned Repo)
+```text
+Read HOW_TO_READ_SKILLS.md and skills/motion-text/SKILL.md.
+1. Extract 60 fps RMS and word timestamps from ./track.wav using shared/tools/extract_audio_features.py.
+2. Convert the lyrics into poetic JavaScript/TypeScript code following Section 2 of SKILL.md.
+3. Render preview stills first, check framing, then render the full 60 fps MP4 and run QA.
+```
+
+---
+
+## 5. Common Mistakes That Ruin Motion Quality
+
+- **Skipping `SKILL.md` and writing raw animation code from scratch:** Leads to linear or disconnected stops (`V = 0`) that feel like a slideshow.
+- **Skipping preview stills (`--preview`):** Rendering 1,700+ frames at 60 fps before checking popup margins or reflection spacing wastes minutes per fix.
+- **Checking only full-frame `near_static`:** Subtle background grain or ambient gradients can hide a frozen focal subject. Always inspect **`CENTER (50%×50%) near_static`** at the same sampling FPS (`10 fps` and `30 fps`).
+- **Comparing metrics across mismatched sampling FPS:** Never compare a 10 fps metric against a 30 fps metric.
+- **Claiming audio sounds good without listening:** AI agents cannot hear audio — always report exact numeric metrics (`peak_db`, `mean_db`, `longest_silence_s`) and clearly note that human listening verification is recommended.

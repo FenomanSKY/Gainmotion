@@ -1,4 +1,4 @@
-# [Diubah oleh Gemini - 2026-12-02] Tema warna syntax VSCode gelap sinematik (berdasarkan kalibrasi HEX piksel referensi) + auto-tokenizer JS/TS.
+# [Modified by Gemini - 2026-12-02] Dark cinematic VSCode syntax themes (calibrated to reference HEX) and automatic JS/TS tokenizer.
 """VSCode dark cinematic syntax themes & automatic JS/TS code tokenizer."""
 import re
 from typing import Dict, List, Tuple

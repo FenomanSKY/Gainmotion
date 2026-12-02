@@ -1,54 +1,40 @@
-<!-- [Diubah oleh Gemini - 2026-12-02] Peta Referensi Pembacaan Skill Pendukung di shared/reference-skills/ -->
-# Panduan Bacaan Skill Pendukung (`shared/reference-skills/`)
+<!-- [Modified by Gemini - 2026-12-02] Reading Map for Shared Supporting Skills & Tools -->
+# Supporting Skills & Tools Reading Guide (`READING_GUIDE.md`)
 
-Folder ini mengumpulkan seluruh **skill referensi, playbook motion, dan metodologi reverse-engineering** yang dipakai oleh AI Agent (Gemini 4 Neon) saat membedah video referensi dan membangun engine di Gainmotion.
-
----
-
-## 1. `kinetic-mograph-master/` *(Dibundel Penuh — Fondasi Fisika Gerak)*
-
-Skill ini adalah fondasi matematis dan estetika yang membuat motion graphics terprogram **tidak kaku seperti slide PowerPoint**.
-
-### Urutan Membaca:
-1. **[`kinetic-mograph-master/SKILL.md`](kinetic-mograph-master/SKILL.md)** *(Baca Wajib Pertama)*
-   - Ringkasan 4 fase produksi: Bedah 2 fps & 6–12 fps → Desain Kamera Estafet (*Continuous Keyframe Overlapping*) → Arsitektur Anti-PowerPoint → QA Anti-Curang (`CENTER 50%×50%`).
-   - Daftar 6 kurva *cubic-bezier* standar (`amTail`, `amMid`, `amSym`, `amSmooth`, `amOut`, `whip`) yang diimplementasikan langsung di `skills/01-motion-teks/engine/engine/easing.py`.
-2. **[`kinetic-mograph-master/references/keyframe-overlapping-physics.md`](kinetic-mograph-master/references/keyframe-overlapping-physics.md)** *(Baca Wajib untuk Pahami Kamera)*
-   - Menjelaskan secara fisika mengapa keyframe kamera sekuensial yang berhenti ke `V = 0` terasa robotik, sedangkan **Additive Keyframe Overlapping** (mulai gerak berikutnya di 65%–84% ekor gerak sebelumnya) otomatis menciptakan **belokan melengkung organik (*inertia arc*)** dan momentum kontinu.
-3. **[`kinetic-mograph-master/references/claude-thought-playbook.md`](kinetic-mograph-master/references/claude-thought-playbook.md)** *(Untuk Riset & Standar Kualitas)*
-   - Playbook menerjemahkan video referensi menjadi 8–12 aturan gerak berkode konkret dan daftar kesalahan klasik motion AI.
-4. **[`kinetic-mograph-master/references/remotion-pitfalls-and-pipeline.md`](kinetic-mograph-master/references/remotion-pitfalls-and-pipeline.md)** *(Opsional — Jika Membangun Engine Berbasis Remotion/React)*
-   - Tips menghindari *black flash*, *audio muxing* via FFmpeg, dan standar pengukuran metrik pada FPS yang setara.
-5. **[`kinetic-mograph-master/scripts/qa_and_audio_tools.py`](kinetic-mograph-master/scripts/qa_and_audio_tools.py)** *(Tool Eksekusi QA)*
-   - Jalankan untuk mengukur `mean_diff`, `near_static %`, dan `mean_jerk` pada Full Frame & Center Crop 50%×50%:
-     ```bash
-     python shared/reference-skills/kinetic-mograph-master/scripts/qa_and_audio_tools.py metrics <video.mp4> --fps 10 --center 0.5
-     python shared/reference-skills/kinetic-mograph-master/scripts/qa_and_audio_tools.py metrics <video.mp4> --fps 30 --center 0.5
-     ```
+Gainmotion skills share a common foundation of motion-physics playbooks, reference-dissection methodologies, and automated QA scripts under `shared/`. This map explains **what to read, when to read it, and how each piece affects final render quality**.
 
 ---
 
-## 2. Metodologi Reverse-Engineering Video *(Rujukan Eksternal Apache-2.0)*
+## 1. Bundled Shared Reference Skills
 
-Saat membedah video referensi `01-motion-teks` dari nol, Gemini 4 Neon juga memadukan 2 metodologi reverse-engineering berikut (dirujuk secara konseptual & CLI eksternal tanpa membundel binary/venv):
+### A. `kinetic-mograph-master` (`shared/reference-skills/kinetic-mograph-master/`)
+**Purpose:** Prevents stiff, slideshow-like motion graphics by encoding Alight Motion-style **Additive Keyframe Overlapping** physics, organic inertia arcs, reusable component design, and anti-cheat visual QA.
 
-### A. `rea-video` *(Apache-2.0)*
-- **Fungsi**: Klasifikasi otomatis apakah setiap shot berasal dari `code_render`, rekaman kamera, 3D, atau AI, sekaligus mendeteksi titik potong (*shot boundaries*), tempo BPM, dan peta ritme (`video/rhythm.md`, `video/sound.md`).
-- **Cara pakai lokal offline** *(tanpa mengirim video ke API luar)*:
-  ```bash
-  rea-video decompose <referensi.mp4> -o out/ref --no-vlm --no-stems --no-asr --no-speakers --no-ocr --lang en
-  ```
-- **Perannya di Skill #01**: Mengonfirmasi video referensi adalah `100% code_render` yang terdiri dari `2` shot besar dipisahkan oleh *dramatic snap blackout* tepat setelah klimaks *3D echo tunnel*.
-
-### B. `reverse-any-video` *(HyperFrames Skill — Apache-2.0)*
-- **Fungsi**: Disiplin reverse-engineering presisi:
-  1. Selalu kunci ukuran kanvas, FPS, dan durasi persis dari video asli (`ffprobe`).
-  2. Jangan hanya mengandalkan contact sheet 1–2 fps — **wajib ekstrak frame berurutan 10–15 fps** pada setiap transisi, kemunculan teks, blur, dan efek khusus untuk menangkap gerak 1–3 frame (seperti *cursor motion trail* dan *popup timing*).
-  3. Ukur ukuran teks, rasio kursor, dan palet warna langsung dari piksel frame full-resolution, lalu verifikasi hasil render ulang terhadap referensi secara visual.
+**Reading Order inside `kinetic-mograph-master/`:**
+1. **[`SKILL.md`](kinetic-mograph-master/SKILL.md)** — Core principles, 4-phase pipeline (Dissect → Relay Camera Design → Code Architecture → Honest QA), cubic-bezier curve presets, and when overlap is required vs. forbidden.
+2. **[`references/keyframe-overlapping-physics.md`](kinetic-mograph-master/references/keyframe-overlapping-physics.md)** — Deep dive into velocity vector addition ($V_{\text{total}} = \sum V_i$), Ping-Pong Null rigs, and why overlapping moves by **65%–84%** eliminates dead stops (`V = 0`).
+3. **[`references/claude-thought-playbook.md`](kinetic-mograph-master/references/claude-thought-playbook.md)** — Translating visual observations into codifiable motion rules (frame counts, bezier curves, bridges, anti-PowerPoint rules).
+4. **[`references/remotion-pitfalls-and-pipeline.md`](kinetic-mograph-master/references/remotion-pitfalls-and-pipeline.md)** — Transition anti-black-flash fixes, audio muxing patterns, and why QA must measure `CENTER (50%×50%)` at matching sampling FPS.
+5. **Reusable Scripts:**
+   - [`scripts/mograph_kit.tsx`](kinetic-mograph-master/scripts/mograph_kit.tsx) — TypeScript/Remotion reference kit (`EZ`, `add`, `evalCamChain`, `Row`, `Tile`, `Trans`, `LiveWaveform`).
+   - [`scripts/qa_and_audio_tools.py`](kinetic-mograph-master/scripts/qa_and_audio_tools.py) — Python CLI for 30 fps RMS extraction, 2/6 fps contact sheets, and `FULL` + `CENTER` smoothness metrics.
 
 ---
 
-## 3. Tool Pendukung Bersama (`shared/tools/`)
+## 2. External Reference-Dissection Methodologies (Referenced Only — Apache-2.0)
 
-- **[`shared/tools/video_qa.py`](../tools/video_qa.py)**: Pemeriksaan otomatis durasi, puncak audio (`puncak_dB <= -0,5 dB`), jeda sunyi terpanjang, gambar diam terpanjang, dan jumlah potongan shot.
-- **[`shared/tools/extract_audio_features.py`](../tools/extract_audio_features.py)**: Ekstraktor **RMS 60 fps JSON** (untuk animasi reaktif musik) dan **word-level timestamps** (opsional via `faster-whisper`) dari file audio `.wav`/`.mp3`/`.mp4` apa pun.
+During the original R&D phase of Skill `#01` (`motion-text`), two external reverse-engineering workflows guided the frame-by-frame reference breakdown (`skills/motion-text/FRAME_BY_FRAME_ANALYSIS.md`). They are **referenced by methodology only** (zero source code vendored):
+
+| Methodology | License | Contribution to Gainmotion |
+| :--- | :---: | :--- |
+| **`rea-video`** | Apache-2.0 | Shot classification (`code/template render` vs. live action/3D/AI), overlay layering audit, and audio-event alignment. |
+| **`reverse-any-video`** | Apache-2.0 | Multi-rate frame extraction (`2 fps` global sheet + `12 fps` transition micro-strips) and frame-by-frame visual parity verification against the reference. |
+
+---
+
+## 3. Bundled Shared CLI Tools (`shared/tools/`)
+
+| Script | Purpose | Example Usage |
+| :--- | :--- | :--- |
+| **[`extract_audio_features.py`](../tools/extract_audio_features.py)** | Extracts normalized `60 fps` (or custom FPS) audio RMS envelopes to JSON and optionally runs local `faster-whisper` via direct FFmpeg 16 kHz PCM → NumPy (avoids PyAV codec issues). | `python shared/tools/extract_audio_features.py --audio clip.wav --out-rms rms_60fps.json --out-words words.json` |
+| **[`video_qa.py`](../tools/video_qa.py)** | Audits any rendered MP4 for duration, peak dB headroom, mean loudness, longest silence, silence %, longest frozen segment, and shot count/length. | `python shared/tools/video_qa.py skills/motion-text/showcase/about_you_sample.mp4` |

@@ -1,4 +1,4 @@
-# [Diubah oleh Gemini - 2026-12-02] Solver waktu karakter-per-kata, geometri baris kode, dan riwayat lintasan kursor merah.
+# [Modified by Gemini - 2026-12-02] Character-per-word vocal timing solver, code-line geometry, and crimson cursor trail history.
 """Character-level vocal timing solver and cursor kinematic state."""
 import math
 from dataclasses import dataclass

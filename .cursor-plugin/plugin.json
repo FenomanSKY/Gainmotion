@@ -1,0 +1,21 @@
+{
+  "name": "gainmotion",
+  "displayName": "Gainmotion",
+  "description": "Numbered collection of code-driven motion graphics skills, portable rendering engines, and visual QA tools.",
+  "version": "1.0.0",
+  "author": {
+    "name": "FenomanSKY"
+  },
+  "homepage": "https://github.com/FenomanSKY/Gainmotion",
+  "repository": "https://github.com/FenomanSKY/Gainmotion",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "motion-graphics",
+    "kinetic-typography",
+    "lyric-video",
+    "ffmpeg",
+    "python"
+  ],
+  "skills": "./skills/"
+}

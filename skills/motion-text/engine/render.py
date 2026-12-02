@@ -1,4 +1,4 @@
-# [Diubah oleh Gemini - 2026-12-02] CLI render tunggal generik untuk Code-Lyric 3D Engine (multiprocessing 60fps + mux audio BT.709).
+# [Modified by Gemini - 2026-12-02] Generic single-command CLI renderer for the Code-Lyric 3D Engine (60 fps multiprocessing + BT.709 audio muxing).
 """
 Code-Lyric 3D Engine CLI Renderer.
 

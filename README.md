@@ -1,72 +1,135 @@
-<!-- [Diubah oleh Gemini - 2026-12-02] Katalog Utama Bernomor Repo Gainmotion + Panduan Pembacaan Skill -->
+<!-- [Modified by Gemini - 2026-12-02] Gainmotion Global Root README & Numbered Skill Catalog -->
 # Gainmotion
 
-**Koleksi Open-Source-Ready AI Agent Skills, Motion Engines, & Showcase Hasil Nyata untuk Produksi Motion Graphics Terprogram.**
+> **A numbered collection of portable, code-driven motion-graphics skills, rendering engines, camera-physics playbooks, and verified visual showcases for Claude Code and multi-agent AI workflows.**
 
-Gainmotion mengumpulkan setiap skill motion design yang dibangun bersama AI Agent — lengkap dengan **engine generik siap pakai**, **daftar skill & platform editor yang digunakan**, **bedah referensi frame-by-frame**, **panduan referensi pembacaan skill**, serta **video hasil render + bukti QA terukur**. Setiap skill diberi **nomor urut (`01`, `02`, ...)** agar mudah ditelusuri, dipelajari, dan dipasang ke agen AI mana pun (Claude Code, Codex, Antigravity/Gemini, OpenCode).
+![Gainmotion Skill #01 — Motion Text Preview](skills/motion-text/showcase/preview_hero.jpg)
+
+**Gainmotion** packages real production motion-design workflows so any AI agent (**Claude Code**, **OpenAI Codex**, **Cursor**, **Gemini CLI**, **Antigravity**, **OpenCode**, **Hermes**, or any [Agent Skills](https://agentskills.io)-compatible harness) can reproduce commercial-grade, 60 fps motion graphics straight from code — without paid GUI video editors or manual keyframe scrubbing.
 
 ---
 
-## Katalog Skill Bernomor
+## Numbered Skill Catalog
 
-| No | Skill | Isi Skill | Hasil Utama | Tujuan | Platform / Engine |
+Every flagship skill in Gainmotion is assigned a sequential catalog ID (`#01`, `#02`, `#03`, ...) while its folder slug strictly matches the `name` field in `SKILL.md` (`skills/<slug>/SKILL.md`) for full compatibility with **Claude Code plugins** and **`npx skills add`**.
+
+| # | Skill | Contents | Output | Purpose | Engine / Platform |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| **01** | [**01-motion-teks**](skills/01-motion-teks/README.md) | Engine & playbook pembuatan video lirik/teks bergaya koding VSCode 3D: pengetikan karakter sinkron vokal, kursor blok merah + motion trail, kamera 3D *spring + additive overlapping*, optical bloom/halation, per-line DOF, serta 6 efek reaktif lirik (IntelliSense autocomplete, mirror reflection, 3D echo tunnel, RMS bokeh orb, dramatic snap, grand pull-back). | Video vertikal **`1080×1920 @ 60 fps`** (`about_you_sample.mp4`, 29 dtk) dengan **`CENTER near_static 0,00%`**, `30fps mean_jerk 0,704` (lebih halus dari referensi `0,753`), + engine Python generik data-driven (`songs/*.json`). | Memproduksi video *code-lyric* / kinetic coding typography sinematik yang konsisten 60 fps untuk lagu atau naskah apa pun hanya dengan mengganti file JSON + audio, tanpa keyframing manual di After Effects/Alight Motion. | **Python 3D Pinhole + OpenCV + NumPy Float32 + Pillow/FreeType + FFmpeg BT.709** *(dibangun oleh Gemini 4 Neon XHigh)* |
-| *02* | *(Segera menyusul)* | Slot skill motion berikutnya — ikuti standar di [`CONTRIBUTING_SKILLS.md`](CONTRIBUTING_SKILLS.md). | — | — | — |
+| **`01`** | [**`motion-text`**](skills/motion-text/README.md) | Code-poetry lyric grammar, 3D pinhole camera physics (spring tracking + diagonal carriage-return swoop arc), crimson block cursor + ghost trail, 6 lyric-reactive visual effects (IntelliSense popup, glass reflection, 3D echo tunnel + RMS bokeh orb, dramatic snap blackout, grand pull-back outro), and automated motion QA. | Vertical **`1080×1920` · `60 fps` · BT.709** MP4 ([showcase video](skills/motion-text/showcase/about_you_sample.mp4), 29.0s), [hero preview](skills/motion-text/showcase/preview_hero.jpg), 2 fps contact sheet, 10 fps micro-strips, and [QA report](skills/motion-text/showcase/QA_REPORT.md) (`CENTER near_static: 0.00%`, `30fps jerk: 0.704`). | Generate cinematic 3D VSCode-style kinetic lyric videos for Reels, TikTok, and Shorts from any song manifest (JSON) — fully automated and reproducible. | **100% code-driven (zero paid GUI):** Python 3 + 3D Pinhole Projection + OpenCV + NumPy Float32 Optical Bloom + Pillow/FreeType + FFmpeg. |
+| `02` | *Reserved* | *Future skill — follow [`CONTRIBUTING_SKILLS.md`](CONTRIBUTING_SKILLS.md).* | — | — | — |
 
 ---
 
-## Showcase Skill #01 — Motion Teks (`01-motion-teks`)
+## Install & Use with Claude Code and Other AI Agents
 
-![Preview Hero Skill 01 Motion Teks](skills/01-motion-teks/showcase/preview_hero.jpg)
+Gainmotion ships native manifests for **Claude Code**, **Codex**, **Cursor**, **Gemini CLI**, **Antigravity**, **OpenCode**, and **Hermes**.
 
-- **Video Hasil Lengkap (`1080×1920`, `60 fps`, `29,00 dtk`)**: [`skills/01-motion-teks/showcase/about_you_sample.mp4`](skills/01-motion-teks/showcase/about_you_sample.mp4)
-- **Contact Sheet 2 fps & Micro-Strip 10 fps**: [`qa_sheet_2fps.jpg`](skills/01-motion-teks/showcase/qa_sheet_2fps.jpg) · [`qa_strip_10fps_intro.jpg`](skills/01-motion-teks/showcase/qa_strip_10fps_intro.jpg) · [`qa_strip_10fps_transition.jpg`](skills/01-motion-teks/showcase/qa_strip_10fps_transition.jpg) · [`qa_strip_10fps_climax.jpg`](skills/01-motion-teks/showcase/qa_strip_10fps_climax.jpg)
-- **Laporan QA Terukur**: [`skills/01-motion-teks/showcase/QA_REPORT.md`](skills/01-motion-teks/showcase/QA_REPORT.md)
+### Option 1 — Claude Code Plugin Marketplace *(Recommended for Claude Code)*
 
----
-
-## Referensi Pembacaan Skill (*How to Read These Skills*)
-
-Agar kamu (sebagai kreator/developer) maupun AI Agent memahami **mengapa hasil visualnya bisa sehalus ini** dan tidak sekadar menyalin kode secara mentah, baca repositori ini mengikuti urutan berikut (panduan mendalam ada di [**`HOW_TO_READ_SKILLS.md`**](HOW_TO_READ_SKILLS.md)):
-
-1. **Mulai dari Katalog & Gambaran Besar** → `README.md` ini lalu `skills/<NN-nama>/README.md` *(pahami isi, tujuan, hasil visual, dan platform editor/engine yang dipakai).*
-2. **Baca Kontrak Eksekusi Agen** → `skills/<NN-nama>/SKILL.md` *(aturan main, alur 5 fase end-to-end, tata bahasa lirik→kode, dan gerbang QA wajib).*
-3. **Pelajari Referensi Skill Pendukung (Fondasi Fisika Gerak)** → [`shared/reference-skills/READING_GUIDE.md`](shared/reference-skills/READING_GUIDE.md) lalu [`shared/reference-skills/kinetic-mograph-master/SKILL.md`](shared/reference-skills/kinetic-mograph-master/SKILL.md) & [`references/keyframe-overlapping-physics.md`](shared/reference-skills/kinetic-mograph-master/references/keyframe-overlapping-physics.md) *(memahami konsep Additive Keyframe Overlapping & anti-diam-mati yang membedakan motion pro dari slide PowerPoint).*
-4. **Cek Inventaris Platform & Stack** → `skills/<NN-nama>/DEPENDENCIES_AND_STACK.md` *(tahu persis tidak butuh After Effects/Premiere — cukup Python + OpenCV + NumPy + Pillow + FFmpeg).*
-5. **Bedah Referensi & Bukti QA** → `skills/<NN-nama>/ANALISIS_FRAME_BY_FRAME.md` + `skills/<NN-nama>/showcase/QA_REPORT.md` *(lihat bagaimana observasi piksel/frame diterjemahkan menjadi parameter kode & perbaikan iteratif v1 → v3 → final).*
-6. **Jalankan & Modifikasi Engine** → `skills/<NN-nama>/engine/` *(uji `python test_engine.py`, salin `songs/template_song.json`, lalu render lagu baru).*
-
----
-
-## Struktur Repositori
+Inside Claude Code, add this repository as a plugin marketplace and install the Gainmotion plugin (this installs all numbered skills, engines, shared physics playbooks, and QA utilities together):
 
 ```text
-Gainmotion/
-├── README.md                              # Katalog utama bernomor & panduan cepat
-├── HOW_TO_READ_SKILLS.md                  # Panduan referensi pembacaan skill (Manusia & AI Agent)
-├── CONTRIBUTING_SKILLS.md                 # SOP standar menambah skill baru bernomor (02, 03, ...)
-├── LICENSE                                # MIT License
-├── THIRD_PARTY_NOTICES.md                 # Atribusi lisensi & catatan hak cipta audio showcase
-├── shared/                                # Bahan, skill referensi, & tool QA lintas skill
-│   ├── reference-skills/
-│   │   ├── READING_GUIDE.md               # Peta bacaan skill pendukung (kinetic-mograph, rea-video, reverse-any-video)
-│   │   └── kinetic-mograph-master/        # Playbook motion, fisika overlapping Alight Motion, & qa_and_audio_tools.py
-│   └── tools/
-│       ├── video_qa.py                    # Pemeriksaan otomatis sunyi, diam, puncak audio, & potongan
-│       └── extract_audio_features.py      # Ekstraktor RMS 60fps & Whisper word-timestamps untuk lagu baru
-└── skills/
-    └── 01-motion-teks/                    # Skill #01 — Motion Teks (Code-Style Kinetic Lyric Video)
-        ├── README.md                      # Ringkasan Skill #01 (Isi, Hasil, Tujuan, Stack, Quick Start)
-        ├── SKILL.md                       # Instruksi standar AI Agent (Claude/Codex/Gemini/OpenCode)
-        ├── DEPENDENCIES_AND_STACK.md      # Inventaris lengkap platform, library, font, & skill yang dipakai Gemini
-        ├── ANALISIS_FRAME_BY_FRAME.md     # Bedah motion-editor video referensi
-        ├── engine/                        # Engine Python 3D generik portable + template lagu + unit test
-        └── showcase/                      # Video hasil 60fps, preview hero, contact sheets, & QA report
+/plugin marketplace add FenomanSKY/Gainmotion
+/plugin install gainmotion@gainmotion
+```
+
+Once installed, invoke Skill `#01` in Claude Code with `/gainmotion:motion-text` or simply ask Claude to create a 3D VSCode-style motion-text lyric video.
+
+### Option 2 — Universal Agent Skills CLI (`npx skills`)
+
+Works across Claude Code, Cursor, Codex, Windsurf, OpenCode, Gemini CLI, Cline, and other `agentskills.io`-compliant agents:
+
+```bash
+npx skills add FenomanSKY/Gainmotion --skill motion-text
+```
+
+### Option 3 — Clone + Built-In Cross-Platform Installer (`scripts/install.py`)
+
+Works on Windows, macOS, and Linux with Python 3 standard library only (supports directory symlinks/junctions or full file copies):
+
+```bash
+git clone https://github.com/FenomanSKY/Gainmotion.git
+cd Gainmotion
+
+# Install into Claude Code (~/.claude/skills/)
+python scripts/install.py --agent claude
+
+# Or install into a specific project's .claude/skills/
+python scripts/install.py --agent claude --project /path/to/your-project
+
+# Or install across Claude, Codex/OpenCode, Cursor, Gemini, and Hermes at once
+python scripts/install.py --agent all --include-shared
 ```
 
 ---
 
-## Lisensi & Catatan Open-Source
+## Skill Reading Reference (Start Here)
 
-Seluruh kode engine & dokumentasi asli di repositori ini berlisensi **MIT** ([`LICENSE`](LICENSE)). Atribusi pihak ketiga dan catatan penting sebelum membuka repositori dari `private` menjadi `public` (termasuk penggantian audio musik komersial pada showcase riset) tercantum lengkap di [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+To get the best output quality from Gainmotion skills — whether you are a human creator or an AI agent — read the documentation in this order:
+
+1. **[`HOW_TO_READ_SKILLS.md`](HOW_TO_READ_SKILLS.md)** — Complete reading guide explaining how numbered skills, reference playbooks, rendering engines, and QA proofs connect (includes prompt examples for Claude Code & other agents).
+2. **[`skills/motion-text/README.md`](skills/motion-text/README.md)** — Human-friendly overview of Skill `#01`, showcase gallery, and quick-start commands.
+3. **[`skills/motion-text/SKILL.md`](skills/motion-text/SKILL.md)** — Executable AI agent contract (5-phase workflow, code-poetry grammar, 6 effects, hard QA gates).
+4. **[`skills/motion-text/DEPENDENCIES_AND_STACK.md`](skills/motion-text/DEPENDENCIES_AND_STACK.md)** — Full inventory of the rendering stack, libraries, fonts, and supporting skills used to build Skill `#01`.
+5. **[`skills/motion-text/FRAME_BY_FRAME_ANALYSIS.md`](skills/motion-text/FRAME_BY_FRAME_ANALYSIS.md)** — Complete frame-by-frame motion-editor breakdown (measured HEX colors, camera kinematics, and optical bloom math).
+6. **[`shared/reference-skills/READING_GUIDE.md`](shared/reference-skills/READING_GUIDE.md)** — Deep-dive reading map for shared cross-skill playbooks (`kinetic-mograph-master`) and audit utilities (`video_qa.py`, `extract_audio_features.py`).
+
+---
+
+## Repository Structure
+
+```text
+Gainmotion/
+├── README.md                                  # Numbered skill catalog & quick install
+├── CLAUDE.md                                  # Claude Code root instructions (auto-loaded)
+├── AGENTS.md                                  # Universal AI agent root instructions
+├── GEMINI.md                                  # Gemini CLI extension context entry
+├── gemini-extension.json                      # Gemini CLI extension manifest
+├── HOW_TO_READ_SKILLS.md                      # Master reading guide for humans & AI agents
+├── CONTRIBUTING_SKILLS.md                     # Standard packaging guide for Skill #02, #03, ...
+├── THIRD_PARTY_NOTICES.md                     # Third-party licenses & open-source release checklist
+├── LICENSE                                    # MIT License
+├── .claude-plugin/
+│   ├── marketplace.json                       # Claude Code marketplace catalog
+│   └── plugin.json                            # Claude Code plugin manifest
+├── .codex-plugin/plugin.json                  # OpenAI Codex plugin manifest
+├── .cursor-plugin/plugin.json                 # Cursor plugin manifest
+├── .antigravity-plugin/plugin.json            # Antigravity plugin manifest
+├── .agents/plugins/marketplace.json           # Universal .agents marketplace manifest
+├── scripts/
+│   └── install.py                             # Cross-platform multi-agent skill installer
+├── shared/
+│   ├── reference-skills/
+│   │   ├── READING_GUIDE.md                   # Reading map for supporting skills
+│   │   └── kinetic-mograph-master/            # Additive Keyframe Overlapping & QA playbook
+│   └── tools/
+│       ├── extract_audio_features.py          # 60 fps RMS + optional Whisper word timestamps
+│       └── video_qa.py                        # Automated loudness, silence & stillness auditor
+└── skills/
+    └── motion-text/                           # Skill #01 — VSCode 3D Kinetic Lyric Video
+        ├── README.md                          # Human overview, metrics & quick start
+        ├── SKILL.md                           # Agent Skills standard contract (name: motion-text)
+        ├── DEPENDENCIES_AND_STACK.md          # Full stack & supporting skills inventory
+        ├── FRAME_BY_FRAME_ANALYSIS.md         # Motion-editor reference dissection
+        ├── references/
+        │   └── MOTION_PHYSICS_CHEATSHEET.md   # Self-contained camera physics & QA summary
+        ├── engine/                            # Portable Python 3D rendering engine + unit tests
+        └── showcase/                          # Rendered 60 fps MP4, hero preview & QA strips
+```
+
+---
+
+## Quick Verification
+
+```bash
+pip install -r skills/motion-text/engine/requirements.txt
+python skills/motion-text/engine/test_engine.py
+```
+
+Expected output: `ALL ENGINE GENERICITY TESTS PASSED!`
+
+---
+
+## License & Attribution
+
+All original source code and documentation in **Gainmotion** are released under the **[MIT License](LICENSE)**. See **[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)** for third-party library licenses and mandatory media copyright checks before switching this repository from private to public.

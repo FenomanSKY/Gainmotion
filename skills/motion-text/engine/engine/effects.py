@@ -1,4 +1,4 @@
-# [Diubah oleh Gemini - 2026-12-02] Efek visual prosedural sinematik: Bokeh Orb reaktif RMS, Anamorphic Flare, Optical Bloom/Halation, Directional Motion Blur, Vignette, dan Film Grain.
+# [Modified by Gemini - 2026-12-02] Procedural optical effects: RMS-reactive Bokeh Orb, Anamorphic Flare, Float32 Bloom/Halation, Directional Motion Blur, Vignette, and Film Grain.
 """Cinema-grade procedural optical post-processing and lyric-reactive visual shaders."""
 import math
 from typing import Dict, Tuple

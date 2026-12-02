@@ -1,83 +1,90 @@
 ---
 name: kinetic-mograph-master
-description: Master playbook & engine untuk membedah video referensi, menerapkan fisika Additive Keyframe Overlapping (Null-layer estafet ala Alight Motion), dan membangun kinetic motion graphics kelas komersial di Remotion tanpa hasil kaku ala slide PowerPoint. Gunakan SETIAP KALI membuat, meniru, mengaudit, atau memperbaiki video mograph, kinetic typography, UI mograph, lyric video, atau animasi kamera di Remotion.
+description: Master playbook and reference kit for dissecting reference videos, applying Additive Keyframe Overlapping physics (Alight Motion Ping-Pong Null relay rigs), and building commercial-grade kinetic motion graphics without stiff slideshow pacing. Use whenever creating, reverse-engineering, auditing, or fixing motion graphics, kinetic typography, UI motion, lyric videos, or camera choreography.
+metadata:
+  author: FenomanSKY
+  version: "1.0.0"
+  category: motion-physics
 ---
 
-# Kinetic Mograph Master Skill (Remotion + Alight Motion Physics)
+<!-- [Modified by Gemini - 2026-12-02] Global English Translation of Kinetic Mograph Master Playbook -->
+# Kinetic Mograph Master Skill (Camera Physics & Motion QA)
 
-Skill ini menggabungkan dua pilar utama agar AI di context window mana pun langsung mengerti standar produksi kinetic mograph manusia tanpa perlu diajari ulang dari nol:
-1. **Claude Thought Playbook**: metodologi bedah referensi (2 fps & 6 fps), kosakata gerak berkode, arsitektur komponen reusable, daftar anti-PowerPoint, dan QA terukur.
-2. **Alight Motion Keyframe Overlapping Physics** (hasil bedah `New Project 21.xml`, `New Project 22.xml`, dan `New Project 23.xml`): sistem kamera estafet (*ping-pong Null rig*) agar momentum kecepatan tidak pernah jatuh ke nol dan belokan kamera selalu melengkung organik.
+This reference skill combines two core production pillars so any AI agent immediately understands commercial kinetic motion-design standards without re-learning them from scratch:
 
-> **Bundled Files**:
-> - `references/claude-thought-playbook.md` — Playbook lengkap "Claude Thought" untuk bedah referensi & arsitektur Remotion.
-> - `references/keyframe-overlapping-physics.md` — Bedah mendalam fisika Additive Keyframe Overlapping (`Project 21/22/23.xml`), vektor kecepatan, dan aturan kapan wajib vs tidak boleh overlap.
-> - `references/remotion-pitfalls-and-pipeline.md` — Pipeline render + audio muxing, jebakan Remotion (termasuk perbaikan `Trans` anti black-flash), dan standar QA anti-curang.
-> - `scripts/mograph_kit.tsx` — Library TypeScript/Remotion siap pakai (`EZ`, `add`, `evalCamChain`, `useF`, `measureTextWidth`, `Row`, `Tile`, `Trans`, `LiveWaveform`).
-> - `scripts/qa_and_audio_tools.py` — Tool Python otomatis untuk contact sheet 2 fps/6 fps, ekstraksi audio RMS 30 fps JSON, serta pengukuran `near_static %` & `mean_jerk` (full-frame + center-crop, dengan sampling `--fps` eksplisit).
+1. **Motion Dissection Playbook (`references/claude-thought-playbook.md`):** 2 fps & 6 fps reference breakdown, codifiable motion grammar, reusable component architecture, anti-PowerPoint rules, and measurable QA.
+2. **Alight Motion Additive Keyframe Overlapping Physics (`references/keyframe-overlapping-physics.md`):** Relay camera rigs (*Ping-Pong Null chains*) that keep camera velocity continuously above zero and carve natural inertia arcs on direction changes.
 
----
-
-## 1. Prinsip Inti (Wajib Dipegang Sebelum Menulis Satu Baris Kode)
-
-1. **Mograph adalah sistem gerak, bukan kumpulan elemen.** PowerPoint menjawab *"elemen apa yang muncul"*. Mograph menjawab *"apa yang bergerak di setiap frame, bagaimana kecepatannya bersambung, dan apa yang terbawa dari scene sebelumnya"*.
-2. **Storyboard hanya menentukan isi; sistem gerak dirancang lebih dulu.**
-3. **Referensi harus diterjemahkan ke aturan yang bisa dikodekan** (durasi frame, easing bezier, overlap %, transform), bukan kata sifat kabur seperti "smooth" atau "keren".
-4. **Tidak ada jeda mati pada kamera.** Di video dengan pergerakan kamera, **hampir tidak pernah ada keyframe kamera tanpa overlapping**, kecuali pada titik tertentu yang memang sengaja harus berhenti.
-5. **Tidak ada frame mati — dan ini wajib diukur secara jujur** lewat contact sheet + selisih piksel antar frame pada **area tengah (`center-crop`)** dengan **sampling FPS yang setara**.
+> **Bundled Files:**
+> - `references/claude-thought-playbook.md` — Complete reference-dissection & motion architecture playbook.
+> - `references/keyframe-overlapping-physics.md` — Deep dive into Additive Keyframe Overlapping, velocity vector summation, and overlap vs. hold rules.
+> - `references/remotion-pitfalls-and-pipeline.md` — Render + audio muxing patterns, anti-black-flash transition fixes, and anti-cheat QA standards.
+> - `scripts/mograph_kit.tsx` — Reusable TypeScript/Remotion reference kit (`EZ`, `add`, `evalCamChain`, `useF`, `measureTextWidth`, `Row`, `Tile`, `Trans`, `LiveWaveform`).
+> - `scripts/qa_and_audio_tools.py` — Automated Python utility for 2/6 fps contact sheets, RMS JSON extraction, and explicit-FPS `near_static %` & `mean_jerk` measurement on both full-frame and center-crop regions.
 
 ---
 
-## 2. Alur Kerja Wajib (End-to-End Pipeline)
+## 1. Core Principles (Read Before Writing Any Animation Code)
 
-### Fase A — Bedah Referensi & Audio
-1. **Inspeksi video referensi** (`ffprobe` untuk resolusi, fps, durasi) dan ekstrak audio asli (`.mp3` / `.wav`) serta envelope amplitudo 30 fps (`scripts/qa_and_audio_tools.py audio`).
-2. **Lapis 1 (2 fps contact sheet)**: petakan struktur global — jumlah scene, urutan, ritme, palet, dan momen kontras.
-3. **Lapis 2 (6 fps contact sheet pada transisi/morph penting)**: catat tabel per momen:
-   - Apa yang bergerak & jenis transform (posisi, skala, rotasi, blur, path draw)
-   - Durasi dalam frame (30 fps) & kurva easing
-   - Titik overlap terhadap gerak sebelumnya
-   - Elemen jembatan (*bridge*) yang terbawa ke scene berikutnya
-4. **Ringkas menjadi 8–12 aturan gerak berkode** sebelum membuka editor kode.
+1. **Motion graphics are motion systems, not collections of elements.** A slideshow answers *"what element appears?"*. Motion graphics answer *"what moves on every frame, how does velocity carry across moves, and what bridges into the next scene?"*
+2. **Storyboards define content; design the motion system first.**
+3. **Translate references into codifiable rules** (frame durations, cubic-bezier curves, overlap %, transforms) — never vague adjectives like "smooth" or "clean."
+4. **Zero dead stops on moving cameras.** Whenever a camera moves across beats, consecutive camera moves almost always **overlap**, except at intentional dramatic freezes.
+5. **Zero dead frames — verified quantitatively.** Always audit with contact sheets AND inter-frame pixel deltas on the **`CENTER (50%×50%)`** crop at a matching sampling FPS.
 
-### Fase B — Desain Sistem Kamera Estafet (Continuous Keyframe Overlapping)
-Pelajaran paling krusial dari Alight Motion (`New Project 21/22/23.xml`):
-- **DILARANG** membuat rantai keyframe kamera sekuensial yang berhenti total (`V = 0`) di antara dua gerakan (pola Project 21 → kaku seperti robot).
-- **WAJIB** menggunakan **Additive Keyframe Overlapping** (pola Project 22 & 23):
-  - Setiap perpindahan kamera berikutnya **HARUS sudah mulai berakselerasi pada 65%–84% progres gerakan sebelumnya** (tumpang tindih 240–500 ms atau ±7–15 frame di 30 fps pada ekor deselerasi gerak sebelumnya).
-  - Di Alight Motion ini dilakukan dengan **Ping-Pong Null Rig** (`Shapes -> Null 1 -> Null 1 Copy -> Null 1 Copy 2`, di mana dua Null terluar bergantian memegang tongkat estafet).
-  - Di Remotion, representasi matematis eksaknya adalah **penjumlahan fungsi aditif** (`evalCamChain` / `add()` di `scripts/mograph_kit.tsx`):
+---
+
+## 2. Mandatory End-to-End Pipeline
+
+### Phase A — Reference & Audio Dissection
+1. Inspect the reference video (`ffprobe` for resolution, fps, duration) and extract the audio + RMS amplitude envelope (`scripts/qa_and_audio_tools.py audio`).
+2. **Pass 1 (`2 fps` contact sheet):** Map global structure — scene count, sequence, pacing, color palette, and contrast beats.
+3. **Pass 2 (`6–12 fps` contact sheet on key transitions/morphs):** Log per-moment mechanics:
+   - Moving subject & transform type (position, scale, rotation, blur, path draw)
+   - Duration in frames & easing curve
+   - Overlap percentage against the preceding move
+   - Visual bridge carried into the next scene
+4. **Distill into 8–12 codifiable motion rules** before writing engine or scene code.
+
+### Phase B — Relay Camera System (Additive Keyframe Overlapping)
+Key physics rule derived from Alight Motion multi-Null camera rigs:
+- **NEVER** chain sequential camera keyframes that decelerate to a complete halt (`V = 0`) between moves (produces robotic, stop-start motion).
+- **ALWAYS** apply **Additive Keyframe Overlapping**:
+  - Every subsequent camera move **must begin accelerating at 65%–84% progress of the preceding move** (overlapping 240–500 ms on the deceleration tail of the previous move).
+  - In layer-based editors (Alight Motion / After Effects), this uses a **Ping-Pong Null Rig** where alternating parent Nulls hand off momentum.
+  - In code (Python, Remotion, WebGL, GSAP), the exact mathematical equivalent is **additive delta summation**:
     $$P_{\text{total}}(t) = P_0 + \sum_{i} \Delta P_i(t) \implies V_{\text{total}}(t) = \sum_{i} V_i(t)$$
-  - **Hasil fisika**:
-    1. Kecepatan total tidak pernah jatuh ke nol di sambungan gerak (*continuous momentum*).
-    2. Saat arah gerak berubah sudut (misal kiri → atas/diagonal), sisa momentum arah lama bercampur dengan tarikan arah baru → lintasan otomatis membentuk **belokan melengkung organik (*inertia arc*)**, bukan sudut patah 90°.
+  - **Physical Result:**
+    1. Total velocity never collapses to zero at transitions (*continuous momentum*).
+    2. Whenever movement changes direction (e.g., right → down-left diagonal), residual velocity blends with the new acceleration vector to trace a **natural curved inertia arc** instead of a sharp 90° corner.
 
-**Kurva Standar Alight Motion / Mograph (30 fps):**
-- `amTail`: `Easing.bezier(0.42, 0.0, 0.356, 1.0)` — masuk mantap, ekor pengereman panjang (Move 1)
-- `amMid`: `Easing.bezier(0.42, 0.0, 0.439, 1.0)` — standar kamera estafet (Move 2 & 4)
-- `amSym`: `Easing.bezier(0.42, 0.0, 0.58, 1.0)` — S-curve ease-in-out seimbang (Move 3)
-- `amSmooth`: `Easing.bezier(0.42, 0.0, 0.498, 1.0)` — transisi/settle halus (Move 5)
-- `amOut`: `Easing.bezier(0.42, 0.0, 0.0, 1.0)` — pop elemen cepat lalu melambat panjang
-- `whip`: `Easing.bezier(0.68, 0.0, 0.28, 1.0)` — whip-pan / transisi cepat antar scene
+**Standard Mograph Cubic-Bezier Presets:**
+- `amTail`: `cubicBezier(0.42, 0.0, 0.356, 1.0)` — assertive launch, long braking tail (Move 1 / pull-backs)
+- `amMid`: `cubicBezier(0.42, 0.0, 0.439, 1.0)` — default relay camera tracking (Move 2 & 4)
+- `amSym`: `cubicBezier(0.42, 0.0, 0.580, 1.0)` — balanced S-curve ease-in-out (Move 3)
+- `amSmooth`: `cubicBezier(0.42, 0.0, 0.498, 1.0)` — gentle settles & continuous drift (Move 5)
+- `amOut`: `cubicBezier(0.42, 0.0, 0.000, 1.0)` — snappy pop-in with long deceleration
+- `whip`: `cubicBezier(0.68, 0.0, 0.280, 1.0)` — fast whip-pan / scene transition
 
-**Kapan Overlapping WAJIB vs TIDAK BOLEH:**
-| Kategori | Wajib Overlapping | Tidak Perlu / Jangan Di-Overlap |
+**When Overlap Is Mandatory vs. Forbidden:**
+
+| Category | Mandatory Overlap | Hold / Do Not Overlap |
 | :--- | :--- | :--- |
-| **Kamera** | Semua pan antar objek/lirik, zoom → pan → tilt, transisi whip antar scene | *Freeze* dramatis yang memang disengaja pada drop/hening vokal |
-| **Arah Gerak** | Setiap belokan / perubahan sudut agar terbentuk lengkungan inersia | Garis patah mekanis yang memang meniru sistem digital kaku |
-| **Elemen & UI** | Masuknya scene baru (mulai menarik sebelum scene lama selesai keluar), follow-through bubble/kartu | Detak jarum detik mekanis, ketikan huruf per huruf, atau momen baca teks kecil kritis (cukup *micro-drift* pelan) |
+| **Camera** | All pans across lyrics/cards, zoom → pan → tilt chains, whip transitions | Intentional dramatic freeze or blackout on a vocal drop |
+| **Direction Changes** | Every corner or heading shift to create organic inertia arcs | Intentional robotic/digital snap steps |
+| **Elements & UI** | Incoming scene pulls in before outgoing scene finishes exiting; card follow-through | Mechanical clock ticks, vocal-locked character typing slots, or dense small text reads (apply gentle micro-drift instead) |
 
-### Fase C — Arsitektur Kode Remotion & Aturan Anti-PowerPoint
-- Gunakan komponen reusable di `scripts/mograph_kit.tsx`: `evalCamChain`, `Row` (ukur lebar kanvas untuk re-center otomatis), `Tile`, `Trans` (scene lama **tetap opaque `opacity = inP`** + blur + scale agar tidak ada *black flash*), `useF()`, dan `LiveWaveform`.
-- **Setiap elemen wajib punya 3 fase**: Masuk (blur-in / spring / draw) → Hidup (drift / kamera / latar bergerak) → Keluar (whip / blur-out / match-cut).
-- **Aturan keras**:
-  - Maksimal ±6 frame tanpa perubahan visual pada subjek utama.
-  - Tidak ada layar kosong atau *black flash* (`opacity = inP` pada `Trans`, dan jangan menaruh latar belakang opaque pada wrapper scene yang sedang slide-in).
-  - Jangan gunakan `inset: -80` pada `<AbsoluteFill>` (menggeser pusat karena `width/height: 100%`). Gunakan `scale` overscan kontinu bila perlu guncangan.
-  - Untuk audio di lingkungan sandbox/VM yang sering gagal `ECONNREFUSED ::1:3000` pada `<Audio>`, render video H.264 tanpa audio lalu mux dengan `ffmpeg -c:v copy -c:a aac -b:a 192k -shortest`.
+### Phase C — Code Architecture & Anti-PowerPoint Rules
+- Build reusable primitives (`evalCamChain`, measured-width `Row`, `Tile`, anti-black-flash `Trans`, `useF()`, `LiveWaveform`).
+- **Every visual element needs 3 phases:** Enter (blur-in / spring / draw) → Live (drift / camera glide / ambient motion) → Exit (whip / blur-out / match-cut).
+- **Hard Rules:**
+  - Never exceed ~6 consecutive frames without visible focal motion.
+  - Zero unintended blank screens or crossfade black flashes (outgoing scene stays opaque `opacity = inP` during crossfade while incoming scene fades in over it).
+  - Never apply negative `inset` on `<AbsoluteFill>` for camera shake (use centered `scale` overscan).
+  - When rendering headless video without reliable audio server access, render silent H.264 first and mux audio cleanly with `ffmpeg -c:v copy -c:a aac -b:a 192k -shortest`.
 
-### Fase D — QA Wajib & Anti-Curang (Tidak Boleh Dilewati!)
-1. Jalankan `scripts/qa_and_audio_tools.py sheet` (2 fps) dan `scripts/qa_and_audio_tools.py metrics <video.mp4> --fps 10 --center 0.5` (serta `--fps 30` bila membandingkan di 30 fps).
-2. **Jangan pernah membandingkan metrik dari sampling FPS yang berbeda** (10 fps vs 30 fps tidak setara), dan **selalu periksa metrik `CENTER (50%x50%)`** agar latar gradien bergerak pelan atau waveform bawah tidak menyamarkan subjek utama yang sebenarnya diam!
-3. Inspeksi visual contact sheet untuk mengecek: black frame, teks terpotong, ghost text dari crop aset, atau kartu/scene yang diam terlalu lama.
-4. Perbaiki temuan terukur lalu render ulang sebelum menyerahkan video final.
+### Phase D — Mandatory Honest QA (Never Skip)
+1. Run `scripts/qa_and_audio_tools.py sheet` (`2 fps`) and `scripts/qa_and_audio_tools.py metrics <video.mp4> --fps 10 --center 0.5` (plus `--fps 30` when benchmarking 30/60 fps smoothness).
+2. **Never compare metrics across different sampling FPS** (`10 fps` vs. `30 fps` are not equivalent), and **always inspect `CENTER (50%×50%)`** so slow background gradients or bottom waveforms cannot disguise a frozen main subject.
+3. Visually inspect the contact sheet for black frames, edge clipping, ghost text, or stalled scenes.
+4. Fix every measured defect and re-render before delivery.

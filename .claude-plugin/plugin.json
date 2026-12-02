@@ -1,0 +1,22 @@
+{
+  "name": "gainmotion",
+  "description": "Numbered collection of code-driven motion graphics skills, portable rendering engines, camera physics playbooks, and visual QA tools for Claude Code and multi-agent workflows.",
+  "version": "1.0.0",
+  "author": {
+    "name": "FenomanSKY",
+    "url": "https://github.com/FenomanSKY"
+  },
+  "homepage": "https://github.com/FenomanSKY/Gainmotion",
+  "repository": "https://github.com/FenomanSKY/Gainmotion",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "motion-graphics",
+    "kinetic-typography",
+    "lyric-video",
+    "video-generation",
+    "python",
+    "ffmpeg",
+    "claude-code"
+  ]
+}

@@ -1,55 +1,65 @@
-<!-- [Diubah oleh Gemini - 2026-12-02] Panduan Standar Penambahan Skill Bernomor Baru ke Repo Gainmotion -->
-# Panduan Menambahkan Skill Baru ke Gainmotion (`CONTRIBUTING_SKILLS.md`)
+<!-- [Modified by Gemini - 2026-12-02] Standard Packaging Guide for Adding New Skills to Gainmotion -->
+# Contributing New Skills to Gainmotion (`CONTRIBUTING_SKILLS.md`)
 
-Agar repositori **Gainmotion** tetap rapi, konsisten, dan siap menjadi repositori open-source berkualitas tinggi seiring bertambahnya koleksi skill (`01`, `02`, `03`, ...), setiap skill baru wajib mengikuti standar pengemasan berikut.
+To keep **Gainmotion** clean, global, Claude-Code-ready, and open-source ready as the numbered skill collection grows (`#01`, `#02`, `#03`, ...), every new skill must follow this packaging standard.
 
 ---
 
-## 1. Konvensi Penomoran & Nama Folder
+## 1. Directory & Naming Rules (`agentskills.io` + Claude Code Compatible)
 
-Gunakan format dua digit bernomor urut + slug huruf kecil dipisah tanda hubung:
+1. **Folder Slug == Frontmatter `name`:** Place every flagship skill inside `skills/<skill-slug>/` where `<skill-slug>` uses lowercase letters, digits, and hyphens only (`^[a-z0-9]+(-[a-z0-9]+)*$`) and **exactly matches** the `name:` field in `SKILL.md` YAML frontmatter.
+2. **Sequential Catalog Numbering (`#01`, `#02`, `#03`...):** Assign the next sequential two-digit ID inside:
+   - `SKILL.md` YAML frontmatter (`metadata.skill_id: "02"`)
+   - `skills/<skill-slug>/README.md` (`# Skill #02 — <Title>`)
+   - Root [`README.md`](README.md) Numbered Skill Catalog table
+   - Root [`CLAUDE.md`](CLAUDE.md) Skill Discovery table
+3. **100% English Everywhere:** All documentation, code comments, JSON keys, CLI messages, test assertions, and QA reports must be written in clear English.
 
 ```text
 skills/
-├── 01-motion-teks/
-├── 02-<nama-skill-berikutnya>/
-└── 03-<nama-skill-lainnya>/
+├── motion-text/           # Skill #01
+├── <next-skill-slug>/     # Skill #02
+└── <another-skill-slug>/  # Skill #03
 ```
 
 ---
 
-## 2. Daftar Berkas Wajib dalam Setiap Folder Skill
+## 2. Required Files Inside Every Skill Folder
 
-Setiap folder `skills/NN-<slug>/` **wajib** memuat:
+Every `skills/<skill-slug>/` directory **must** include:
 
-1. **`README.md`** — Ringkasan manusia yang jelas berisi:
-   - Nomor & nama skill
-   - **Isi Skill** (apa teknik & komponennya)
-   - **Hasil** (format video/output + metrik utama + preview visual)
-   - **Tujuan** (masalah kreatif/produksi apa yang diselesaikan)
-   - **Referensi Pembacaan Skill** (*Reading Order*)
-   - **Quick Start** (cara menjalankan di mesin baru)
-2. **`SKILL.md`** — Kontrak standar AI Agent dengan YAML frontmatter (`name`, `description`), **urutan bacaan wajib**, alur kerja langkah demi langkah, aturan keras visual/audio, dan checklist gerbang QA.
-3. **`DEPENDENCIES_AND_STACK.md`** — Catatan transparan tentang:
-   - **Platform editor / rendering engine** yang dipakai (mis. Python + OpenCV + FFmpeg, Remotion + WebGL2, Three.js, HyperFrames/GSAP, dll)
-   - **Daftar skill pendukung** dari `shared/reference-skills/` atau skill eksternal yang digunakan saat pembuatan
-   - **Library, runtime, dan font** yang diperlukan
-4. **`ANALISIS_FRAME_BY_FRAME.md`** *(bila berasal dari bedah referensi)* — Catatan observasi motion-editor (warna HEX, fisika kamera, timing, dan efek spesial).
-5. **`engine/`** — Engine generik data-driven + template manifest + `requirements.txt` / `package.json` + minimal 1 skrip tes mandiri (`test_engine.py` / `npm test`).
-   - **Wajib portable**: 0 path absolut pribadi (`C:\Users\<user>\...`, `<drive>:\Workspace\...`) dan 0 credential/API key!
-6. **`showcase/`** — Bukti hasil nyata dari skill tersebut:
-   - Video hasil render (`.mp4`, ukuran ideal `< 30 MB` agar ringan di Git)
-   - `preview_hero.jpg` (strip 4–6 frame kunci agar langsung tampil di GitHub)
-   - Contact sheet & micro-strip QA (`qa_sheet_2fps.jpg`, `qa_strip_10fps_*.jpg`)
-   - `QA_REPORT.md` berisi hasil `ffprobe`, metrik gerak, `video_qa.py`, dan catatan perbaikan iteratif.
+1. **`README.md`** — Human overview containing:
+   - Skill number (`#02`, ...) & name
+   - **Contents** (techniques, grammar, visual layers)
+   - **Output** (format, FPS, resolution, measured metrics, hero preview)
+   - **Purpose** (creative/production problem solved)
+   - **Reading Order**
+   - **Quick Start** (reproducible commands on a fresh machine)
+2. **`SKILL.md`** — Valid `agentskills.io` & Claude Code contract with YAML frontmatter (`name`, `description`, `metadata.skill_id`, `metadata.version`), mandatory reading order, step-by-step workflow, hard aesthetic/motion constraints, and QA gates.
+3. **`DEPENDENCIES_AND_STACK.md`** — Transparent inventory of:
+   - Exact rendering platform/editor (e.g., Python + OpenCV + FFmpeg, Remotion + WebGL2, Three.js, HyperFrames/GSAP)
+   - Supporting reference skills from `shared/reference-skills/` or external references
+   - Libraries, runtimes, and cross-platform font requirements
+4. **`references/`** — Concise self-contained reference cheatsheet(s) so users installing only one skill via `npx skills add` still receive core rules without broken external links.
+5. **`FRAME_BY_FRAME_ANALYSIS.md`** *(when derived from reference dissection)* — Measured HEX colors, camera kinematics, timings, and effect triggers.
+6. **`engine/`** — Generic, data-driven engine + starter manifest template + `requirements.txt` / `package.json` + standalone unit test (`test_engine.py` / `npm test`).
+   - **Zero leaks:** 0 personal local paths (`C:\Users\<name>\...`, `/Users/<name>/...`), 0 credentials, 0 API keys.
+7. **`showcase/`** — Real visual proof rendered by the skill:
+   - Rendered sample video (`.mp4`, ideally `< 30 MB` to keep Git clones fast)
+   - `preview_hero.jpg` (4–6 labeled keyframes for GitHub README rendering)
+   - Contact sheet & transition micro-strips (`qa_sheet_2fps.jpg`, `qa_strip_10fps_*.jpg`)
+   - `QA_REPORT.md` documenting `ffprobe`, motion metrics, `video_qa.py`, and iterative fixes.
 
 ---
 
-## 3. Checklist Wajib Sebelum Commit & Push Skill Baru
+## 3. Pre-Commit Verification Checklist
 
-- [ ] Tambahkan 1 baris baru di tabel **Katalog Skill Bernomor** pada [`README.md`](README.md) root (Nomor, Nama, Isi, Hasil, Tujuan, Platform).
-- [ ] Jika skill baru memakai tool/playbook lintas-skill baru, taruh di `shared/` dan catat di `shared/reference-skills/READING_GUIDE.md` serta `THIRD_PARTY_NOTICES.md`.
-- [ ] Pastikan tidak ada lisensi terlarang (jangan menyalin kode sumber GPL/AGPL ke repo MIT; cukup rujuk sebagai CLI/eksternal bila perlu).
-- [ ] Jalankan scan kebersihan: **0 secrets, 0 token, 0 path pribadi, 0 file sementara (`__pycache__`, `tmp/`, `.venv/`)**.
-- [ ] Jalankan unit test engine (`test_engine.py` / setara) dan pastikan lulus 100% dari folder repo sendiri.
-- [ ] Catat hak cipta audio/aset pada showcase di `THIRD_PARTY_NOTICES.md` sebelum repo dibuka ke publik.
+- [ ] Added a numbered row to the **Numbered Skill Catalog** in root [`README.md`](README.md) and [`CLAUDE.md`](CLAUDE.md).
+- [ ] Confirmed `skills/<slug>/SKILL.md` frontmatter `name:` exactly matches the folder `<slug>`.
+- [ ] Confirmed **100% English** across all markdown, code, comments, and CLI output.
+- [ ] Verified cross-agent compatibility (`python scripts/install.py --agent all --dry-run` discovers the new skill cleanly).
+- [ ] Placed any reusable cross-skill playbook or script in `shared/` and documented it in [`shared/reference-skills/READING_GUIDE.md`](shared/reference-skills/READING_GUIDE.md) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+- [ ] Verified license hygiene (no GPL/AGPL source code copied into this MIT repo).
+- [ ] Ran clean leak scan: **0 secrets, 0 tokens, 0 personal paths, 0 temporary artifacts (`__pycache__`, `tmp/`, `.venv/`)**.
+- [ ] Executed the engine's standalone unit test suite and verified 100% pass from inside the repository.
+- [ ] Logged any copyrighted showcase media in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) so it is replaced with royalty-free audio before making the repository public.

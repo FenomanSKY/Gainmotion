@@ -1,0 +1,20 @@
+{
+  "name": "gainmotion",
+  "interface": {
+    "displayName": "Gainmotion"
+  },
+  "plugins": [
+    {
+      "name": "gainmotion",
+      "source": {
+        "source": "url",
+        "url": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creative Tools"
+    }
+  ]
+}

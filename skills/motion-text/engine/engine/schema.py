@@ -1,4 +1,4 @@
-# [Diubah oleh Gemini - 2026-12-02] Loader & validator manifest JSON lagu generik (mendukung auto-tokenisasi & efek modular).
+# [Modified by Gemini - 2026-12-02] Portable data-driven song manifest loader, validator, and cross-platform monospace font resolver.
 """Data-driven song manifest schema loader and validator."""
 import json
 import os

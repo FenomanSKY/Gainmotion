@@ -1,0 +1,25 @@
+{
+  "name": "gainmotion",
+  "displayName": "Gainmotion",
+  "version": "1.0.0",
+  "description": "Numbered collection of code-driven motion graphics skills, portable video engines, and visual QA tools.",
+  "suggestedPrompts": [
+    "Use the motion-text skill to create a 3D VSCode kinetic lyric video.",
+    "Audit my rendered motion video with the Gainmotion QA tools."
+  ],
+  "category": "Creative Tools",
+  "keywords": [
+    "skills",
+    "motion-graphics",
+    "kinetic-typography",
+    "lyric-video",
+    "ffmpeg",
+    "python"
+  ],
+  "author": {
+    "name": "FenomanSKY"
+  },
+  "homepage": "https://github.com/FenomanSKY/Gainmotion",
+  "repository": "https://github.com/FenomanSKY/Gainmotion",
+  "license": "MIT"
+}

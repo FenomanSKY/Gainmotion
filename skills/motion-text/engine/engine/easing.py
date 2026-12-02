@@ -1,4 +1,4 @@
-# [Diubah oleh Gemini - 2026-12-02] Kurva cubic-bezier standar Alight Motion & sistem Additive Keyframe Overlapping.
+# [Modified by Gemini - 2026-12-02] Alight Motion-derived cubic-bezier curves and Additive Keyframe Overlapping helpers.
 """Easing curves and Additive Keyframe Overlapping physics (Alight Motion Ping-Pong Null model)."""
 import math
 from typing import Callable, Dict, Iterable, List, Optional
