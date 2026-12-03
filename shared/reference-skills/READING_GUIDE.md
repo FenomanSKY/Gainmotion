@@ -23,7 +23,7 @@ Gainmotion skills share a common foundation of motion-physics playbooks, referen
 
 ## 2. External Reference-Dissection Methodologies (Referenced Only — Apache-2.0)
 
-During the original R&D phases of Skill `#01` (`motion-text`), Skill `#02` (`vscode-oled-lyric`), and Skill `#03` (`poetic-spotlight-lyric`), two external reverse-engineering workflows guided the frame-by-frame reference breakdowns (`skills/*/FRAME_BY_FRAME_ANALYSIS.md`). They are **referenced by methodology only** (zero source code vendored):
+During the original R&D phases of Skill `#01` (`motion-text`), Skill `#02` (`vscode-oled-lyric`), Skill `#03` (`poetic-spotlight-lyric`), and Skill `#04` (`os-world-lyric`), two external reverse-engineering workflows guided the frame-by-frame reference breakdowns (`skills/*/FRAME_BY_FRAME_ANALYSIS.md`). They are **referenced by methodology only** (zero source code vendored):
 
 | Methodology | License | Contribution to Gainmotion |
 | :--- | :---: | :--- |

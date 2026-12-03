@@ -1,0 +1,731 @@
+{
+  "title": "Perfection (Sempurna English Version)",
+  "artist": "BBIBEEB",
+  "original_song": "Andra and The Backbone - Sempurna",
+  "youtube_id": "xns4Az5rl5g",
+  "source_start_s": 132.0,
+  "source_end_s": 185.6,
+  "duration_s": 53.6,
+  "most_replayed_peak_s": "140.00-142.00 (heatmap 1.0000; plateau 130.00-154.00 >= 0.88)",
+  "emotional_meaning": "Warm, deeply devoted, radiant love and healing adoration (NOT heartbreak/breakup). Celebrates someone who heals old scars, shines like starlight, and is cherished as pure perfection.",
+  "line_count": 12,
+  "word_count": 63,
+  "lines": [
+    {
+      "text": "Can you hear my song for you?",
+      "start": 0.66,
+      "end": 5.2,
+      "words": [
+        {
+          "word": "Can",
+          "start": 0.66,
+          "end": 1.279
+        },
+        {
+          "word": "you",
+          "start": 1.279,
+          "end": 1.898
+        },
+        {
+          "word": "hear",
+          "start": 1.898,
+          "end": 2.724
+        },
+        {
+          "word": "my",
+          "start": 2.724,
+          "end": 3.136
+        },
+        {
+          "word": "song",
+          "start": 3.136,
+          "end": 3.962
+        },
+        {
+          "word": "for",
+          "start": 3.962,
+          "end": 4.581
+        },
+        {
+          "word": "you?",
+          "start": 4.581,
+          "end": 5.2
+        }
+      ]
+    },
+    {
+      "text": "All the poems you never knew",
+      "start": 6.2,
+      "end": 8.84,
+      "words": [
+        {
+          "word": "All",
+          "start": 6.2,
+          "end": 6.544
+        },
+        {
+          "word": "the",
+          "start": 6.544,
+          "end": 6.889
+        },
+        {
+          "word": "poems",
+          "start": 6.889,
+          "end": 7.463
+        },
+        {
+          "word": "you",
+          "start": 7.463,
+          "end": 7.807
+        },
+        {
+          "word": "never",
+          "start": 7.807,
+          "end": 8.381
+        },
+        {
+          "word": "knew",
+          "start": 8.381,
+          "end": 8.84
+        }
+      ]
+    },
+    {
+      "text": "You were written in my stars",
+      "start": 10.94,
+      "end": 14.22,
+      "words": [
+        {
+          "word": "You",
+          "start": 10.94,
+          "end": 11.368
+        },
+        {
+          "word": "were",
+          "start": 11.368,
+          "end": 11.938
+        },
+        {
+          "word": "written",
+          "start": 11.938,
+          "end": 12.937
+        },
+        {
+          "word": "in",
+          "start": 12.937,
+          "end": 13.222
+        },
+        {
+          "word": "my",
+          "start": 13.222,
+          "end": 13.507
+        },
+        {
+          "word": "stars",
+          "start": 13.507,
+          "end": 14.22
+        }
+      ]
+    },
+    {
+      "text": "The suture of my scars",
+      "start": 14.22,
+      "end": 16.92,
+      "words": [
+        {
+          "word": "The",
+          "start": 14.22,
+          "end": 14.67
+        },
+        {
+          "word": "suture",
+          "start": 14.67,
+          "end": 15.57
+        },
+        {
+          "word": "of",
+          "start": 15.57,
+          "end": 15.87
+        },
+        {
+          "word": "my",
+          "start": 15.87,
+          "end": 16.17
+        },
+        {
+          "word": "scars",
+          "start": 16.17,
+          "end": 16.92
+        }
+      ]
+    },
+    {
+      "text": "Oh my darling, you are",
+      "start": 16.92,
+      "end": 20.32,
+      "words": [
+        {
+          "word": "Oh",
+          "start": 16.92,
+          "end": 17.32
+        },
+        {
+          "word": "my",
+          "start": 17.32,
+          "end": 17.72
+        },
+        {
+          "word": "darling,",
+          "start": 17.72,
+          "end": 19.12
+        },
+        {
+          "word": "you",
+          "start": 19.12,
+          "end": 19.72
+        },
+        {
+          "word": "are",
+          "start": 19.72,
+          "end": 20.32
+        }
+      ]
+    },
+    {
+      "text": "Can you hear my song for you?",
+      "start": 21.3,
+      "end": 25.16,
+      "words": [
+        {
+          "word": "Can",
+          "start": 21.3,
+          "end": 21.826
+        },
+        {
+          "word": "you",
+          "start": 21.826,
+          "end": 22.353
+        },
+        {
+          "word": "hear",
+          "start": 22.353,
+          "end": 23.055
+        },
+        {
+          "word": "my",
+          "start": 23.055,
+          "end": 23.405
+        },
+        {
+          "word": "song",
+          "start": 23.405,
+          "end": 24.107
+        },
+        {
+          "word": "for",
+          "start": 24.107,
+          "end": 24.634
+        },
+        {
+          "word": "you?",
+          "start": 24.634,
+          "end": 25.16
+        }
+      ]
+    },
+    {
+      "text": "All the poems you never knew",
+      "start": 26.74,
+      "end": 29.1,
+      "words": [
+        {
+          "word": "All",
+          "start": 26.74,
+          "end": 27.048
+        },
+        {
+          "word": "the",
+          "start": 27.048,
+          "end": 27.356
+        },
+        {
+          "word": "poems",
+          "start": 27.356,
+          "end": 27.869
+        },
+        {
+          "word": "you",
+          "start": 27.869,
+          "end": 28.177
+        },
+        {
+          "word": "never",
+          "start": 28.177,
+          "end": 28.69
+        },
+        {
+          "word": "knew",
+          "start": 28.69,
+          "end": 29.1
+        }
+      ]
+    },
+    {
+      "text": "You were written in my stars",
+      "start": 29.1,
+      "end": 34.36,
+      "words": [
+        {
+          "word": "You",
+          "start": 29.1,
+          "end": 29.786
+        },
+        {
+          "word": "were",
+          "start": 29.786,
+          "end": 30.701
+        },
+        {
+          "word": "written",
+          "start": 30.701,
+          "end": 32.302
+        },
+        {
+          "word": "in",
+          "start": 32.302,
+          "end": 32.759
+        },
+        {
+          "word": "my",
+          "start": 32.759,
+          "end": 33.217
+        },
+        {
+          "word": "stars",
+          "start": 33.217,
+          "end": 34.36
+        }
+      ]
+    },
+    {
+      "text": "The suture of my scars",
+      "start": 34.36,
+      "end": 37.08,
+      "words": [
+        {
+          "word": "The",
+          "start": 34.36,
+          "end": 34.813
+        },
+        {
+          "word": "suture",
+          "start": 34.813,
+          "end": 35.72
+        },
+        {
+          "word": "of",
+          "start": 35.72,
+          "end": 36.022
+        },
+        {
+          "word": "my",
+          "start": 36.022,
+          "end": 36.324
+        },
+        {
+          "word": "scars",
+          "start": 36.324,
+          "end": 37.08
+        }
+      ]
+    },
+    {
+      "text": "Oh darling, you are",
+      "start": 37.08,
+      "end": 41.52,
+      "words": [
+        {
+          "word": "Oh",
+          "start": 37.08,
+          "end": 37.672
+        },
+        {
+          "word": "darling,",
+          "start": 37.672,
+          "end": 39.744
+        },
+        {
+          "word": "you",
+          "start": 39.744,
+          "end": 40.632
+        },
+        {
+          "word": "are",
+          "start": 40.632,
+          "end": 41.52
+        }
+      ]
+    },
+    {
+      "text": "Oh my darling, you are",
+      "start": 41.88,
+      "end": 46.12,
+      "words": [
+        {
+          "word": "Oh",
+          "start": 41.88,
+          "end": 42.379
+        },
+        {
+          "word": "my",
+          "start": 42.379,
+          "end": 42.878
+        },
+        {
+          "word": "darling,",
+          "start": 42.878,
+          "end": 44.624
+        },
+        {
+          "word": "you",
+          "start": 44.624,
+          "end": 45.372
+        },
+        {
+          "word": "are",
+          "start": 45.372,
+          "end": 46.12
+        }
+      ]
+    },
+    {
+      "text": "Perfection",
+      "start": 49.68,
+      "end": 51.1,
+      "words": [
+        {
+          "word": "Perfection",
+          "start": 49.68,
+          "end": 51.1
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": "Can",
+      "start": 0.66,
+      "end": 1.279
+    },
+    {
+      "word": "you",
+      "start": 1.279,
+      "end": 1.898
+    },
+    {
+      "word": "hear",
+      "start": 1.898,
+      "end": 2.724
+    },
+    {
+      "word": "my",
+      "start": 2.724,
+      "end": 3.136
+    },
+    {
+      "word": "song",
+      "start": 3.136,
+      "end": 3.962
+    },
+    {
+      "word": "for",
+      "start": 3.962,
+      "end": 4.581
+    },
+    {
+      "word": "you?",
+      "start": 4.581,
+      "end": 5.2
+    },
+    {
+      "word": "All",
+      "start": 6.2,
+      "end": 6.544
+    },
+    {
+      "word": "the",
+      "start": 6.544,
+      "end": 6.889
+    },
+    {
+      "word": "poems",
+      "start": 6.889,
+      "end": 7.463
+    },
+    {
+      "word": "you",
+      "start": 7.463,
+      "end": 7.807
+    },
+    {
+      "word": "never",
+      "start": 7.807,
+      "end": 8.381
+    },
+    {
+      "word": "knew",
+      "start": 8.381,
+      "end": 8.84
+    },
+    {
+      "word": "You",
+      "start": 10.94,
+      "end": 11.368
+    },
+    {
+      "word": "were",
+      "start": 11.368,
+      "end": 11.938
+    },
+    {
+      "word": "written",
+      "start": 11.938,
+      "end": 12.937
+    },
+    {
+      "word": "in",
+      "start": 12.937,
+      "end": 13.222
+    },
+    {
+      "word": "my",
+      "start": 13.222,
+      "end": 13.507
+    },
+    {
+      "word": "stars",
+      "start": 13.507,
+      "end": 14.22
+    },
+    {
+      "word": "The",
+      "start": 14.22,
+      "end": 14.67
+    },
+    {
+      "word": "suture",
+      "start": 14.67,
+      "end": 15.57
+    },
+    {
+      "word": "of",
+      "start": 15.57,
+      "end": 15.87
+    },
+    {
+      "word": "my",
+      "start": 15.87,
+      "end": 16.17
+    },
+    {
+      "word": "scars",
+      "start": 16.17,
+      "end": 16.92
+    },
+    {
+      "word": "Oh",
+      "start": 16.92,
+      "end": 17.32
+    },
+    {
+      "word": "my",
+      "start": 17.32,
+      "end": 17.72
+    },
+    {
+      "word": "darling,",
+      "start": 17.72,
+      "end": 19.12
+    },
+    {
+      "word": "you",
+      "start": 19.12,
+      "end": 19.72
+    },
+    {
+      "word": "are",
+      "start": 19.72,
+      "end": 20.32
+    },
+    {
+      "word": "Can",
+      "start": 21.3,
+      "end": 21.826
+    },
+    {
+      "word": "you",
+      "start": 21.826,
+      "end": 22.353
+    },
+    {
+      "word": "hear",
+      "start": 22.353,
+      "end": 23.055
+    },
+    {
+      "word": "my",
+      "start": 23.055,
+      "end": 23.405
+    },
+    {
+      "word": "song",
+      "start": 23.405,
+      "end": 24.107
+    },
+    {
+      "word": "for",
+      "start": 24.107,
+      "end": 24.634
+    },
+    {
+      "word": "you?",
+      "start": 24.634,
+      "end": 25.16
+    },
+    {
+      "word": "All",
+      "start": 26.74,
+      "end": 27.048
+    },
+    {
+      "word": "the",
+      "start": 27.048,
+      "end": 27.356
+    },
+    {
+      "word": "poems",
+      "start": 27.356,
+      "end": 27.869
+    },
+    {
+      "word": "you",
+      "start": 27.869,
+      "end": 28.177
+    },
+    {
+      "word": "never",
+      "start": 28.177,
+      "end": 28.69
+    },
+    {
+      "word": "knew",
+      "start": 28.69,
+      "end": 29.1
+    },
+    {
+      "word": "You",
+      "start": 29.1,
+      "end": 29.786
+    },
+    {
+      "word": "were",
+      "start": 29.786,
+      "end": 30.701
+    },
+    {
+      "word": "written",
+      "start": 30.701,
+      "end": 32.302
+    },
+    {
+      "word": "in",
+      "start": 32.302,
+      "end": 32.759
+    },
+    {
+      "word": "my",
+      "start": 32.759,
+      "end": 33.217
+    },
+    {
+      "word": "stars",
+      "start": 33.217,
+      "end": 34.36
+    },
+    {
+      "word": "The",
+      "start": 34.36,
+      "end": 34.813
+    },
+    {
+      "word": "suture",
+      "start": 34.813,
+      "end": 35.72
+    },
+    {
+      "word": "of",
+      "start": 35.72,
+      "end": 36.022
+    },
+    {
+      "word": "my",
+      "start": 36.022,
+      "end": 36.324
+    },
+    {
+      "word": "scars",
+      "start": 36.324,
+      "end": 37.08
+    },
+    {
+      "word": "Oh",
+      "start": 37.08,
+      "end": 37.672
+    },
+    {
+      "word": "darling,",
+      "start": 37.672,
+      "end": 39.744
+    },
+    {
+      "word": "you",
+      "start": 39.744,
+      "end": 40.632
+    },
+    {
+      "word": "are",
+      "start": 40.632,
+      "end": 41.52
+    },
+    {
+      "word": "Oh",
+      "start": 41.88,
+      "end": 42.379
+    },
+    {
+      "word": "my",
+      "start": 42.379,
+      "end": 42.878
+    },
+    {
+      "word": "darling,",
+      "start": 42.878,
+      "end": 44.624
+    },
+    {
+      "word": "you",
+      "start": 44.624,
+      "end": 45.372
+    },
+    {
+      "word": "are",
+      "start": 45.372,
+      "end": 46.12
+    },
+    {
+      "word": "Perfection",
+      "start": 49.68,
+      "end": 51.1
+    }
+  ]
+}

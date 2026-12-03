@@ -94,6 +94,16 @@ gilded_divide_embers -> iron_gate_lovers -> estate_christmas_courtyard + winter_
 the story arc, render preview stills first, and run full visual + numeric QA.
 ```
 
+```text
+/gainmotion:os-world-lyric
+
+Create a 53-second 1080x1080 60fps interactive 10-scene 3D OS world lyric video with OpenGL 3.3
+and 6x full-shutter motion blur using ./my_song.wav. Align all 10 surfaces (VS Code Dark+ ->
+iMessage -> Pages + 3D petals -> Notes -> Vinyl + 40-bar EQ -> Calendar + match-cut -> Control
+Center sliders -> Kintsugi Poster -> 11:11 Lock Screen) with the true emotional meaning of the
+lyrics, inspect preview stills first, and run full visual + numeric QA.
+```
+
 ### Claude Code / Codex / Cursor / Gemini (Working Inside a Cloned Repo)
 ```text
 Read HOW_TO_READ_SKILLS.md and skills/motion-text/SKILL.md.

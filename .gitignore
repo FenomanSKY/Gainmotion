@@ -5,10 +5,12 @@ __pycache__/
 *.pyd
 .venv/
 venv/
+.runtime/
 .pytest_cache/
 
 # Render temporary & preview dumps
 *.video_only.mp4
+*.rendering.mp4
 previews/
 tmp/
 .tmp/

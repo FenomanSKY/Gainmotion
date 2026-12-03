@@ -1,4 +1,4 @@
-<!-- [Modified by Gemini - 2026-12-03] Root Claude Code Instructions for Gainmotion (Skill #01, #02 & #03) -->
+<!-- [Modified by Gemini - 2026-12-03] Root Claude Code Instructions for Gainmotion (Skill #01, #02, #03 & #04) -->
 # CLAUDE.md — Gainmotion Repository Guide
 
 This file is automatically loaded by **Claude Code** when working inside the `Gainmotion` repository.
@@ -19,6 +19,7 @@ All first-class skills live under `skills/<skill-slug>/` following the [Agent Sk
 | **`01`** | `motion-text` | `/gainmotion:motion-text` | `skills/motion-text/SKILL.md` | 60 fps 3D VSCode-style kinetic lyric video engine (Python + OpenCV + NumPy Float32 + Pillow + FFmpeg) |
 | **`02`** | `vscode-oled-lyric` | `/gainmotion:vscode-oled-lyric` | `skills/vscode-oled-lyric/SKILL.md` | 60/120 fps authentic 3D macro-OLED VS Code lyric engine with RGB sub-pixels, mirror reflection, IntelliSense & Integrated Terminal outro |
 | **`03`** | `poetic-spotlight-lyric` | `/gainmotion:poetic-spotlight-lyric` | `skills/poetic-spotlight-lyric/SKILL.md` | 60 fps one-take literary serif poetic spotlight lyric engine (zero coding UI, moving golden spotlight, filigree + ember, 8 A24 dark-luxury atmospheric worlds) |
+| **`04`** | `os-world-lyric` | `/gainmotion:os-world-lyric` | `skills/os-world-lyric/SKILL.md` | 60 fps GPU-accelerated OpenGL 3.3 multi-app 3D OS world lyric engine (10 interactive macOS/iOS surfaces, 6× full-shutter motion blur, screen-space icon match-cut, dual live sliders, kintsugi poster & 11:11 Lock Screen) |
 
 Supporting cross-skill playbooks and utilities live in `shared/`:
 - `shared/reference-skills/READING_GUIDE.md` — Reading map for shared reference skills.
@@ -37,15 +38,17 @@ Before generating a video or modifying a skill:
 ## Essential Commands
 
 ```bash
-# Install Python dependencies for Skill #01, #02, or #03
+# Install Python dependencies for Skill #01, #02, #03, or #04
 pip install -r skills/motion-text/engine/requirements.txt
 pip install -r skills/vscode-oled-lyric/engine/requirements.txt
 pip install -r skills/poetic-spotlight-lyric/engine/requirements.txt
+pip install -r skills/os-world-lyric/engine/requirements.txt
 
 # Run the self-contained unit & genericity test suites
 python skills/motion-text/engine/test_engine.py
 python skills/vscode-oled-lyric/engine/test_engine.py
 python skills/poetic-spotlight-lyric/engine/test_engine.py
+python skills/os-world-lyric/engine/test_engine.py
 
 # Render quick preview stills for Skill #01 (motion-text)
 python skills/motion-text/engine/render.py \
@@ -65,7 +68,12 @@ python skills/poetic-spotlight-lyric/engine/render.py \
   --preview 2.4 8.4 11.8 17.2 25.6 32.1 \
   --preview-dir ./tmp_previews_poetic
 
-# Render a full 1080x1920 60 fps BT.709 MP4 (Skill #01, #02, or #03)
+# Render 10-scene preview stills for Skill #04 (os-world-lyric, OpenGL 3.3 GPU)
+python skills/os-world-lyric/engine/render.py \
+  skills/os-world-lyric/engine/songs/perfection.json \
+  --previews ./tmp_previews_os
+
+# Render a full 60 fps BT.709 MP4 (Skill #01, #02, #03, or #04)
 python skills/motion-text/engine/render.py \
   --song skills/motion-text/engine/songs/about_you.json \
   --out ./output.mp4
@@ -75,6 +83,9 @@ python skills/vscode-oled-lyric/engine/renderer.py \
 python skills/poetic-spotlight-lyric/engine/render.py \
   --song skills/poetic-spotlight-lyric/engine/songs/merry_christmas_poetic.json \
   --out ./output_poetic.mp4 --workers 6
+python skills/os-world-lyric/engine/render.py \
+  skills/os-world-lyric/engine/songs/perfection.json \
+  --output ./output_os_world.mp4 --width 1080 --height 1080 --fps 60 --full-shutter
 
 # Run visual + motion smoothness QA
 python skills/motion-text/engine/qa_tools.py ./output.mp4 --outdir ./qa_out

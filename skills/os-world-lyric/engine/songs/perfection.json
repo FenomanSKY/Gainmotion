@@ -1,0 +1,359 @@
+{
+  "title": "Perfection",
+  "artist": "BBIBEEB",
+  "seed": 119,
+  "tail_gain_s": 0.9,
+  "tail_gain_db": 13,
+  "duration": 53.6,
+  "audio": "../../showcase/perfection_sample.mp4",
+  "lyrics": "perfection_lyrics.json",
+  "rms": "perfection_rms_60fps.json",
+  "scenes": [
+    {
+      "type": "title_card",
+      "start": 0,
+      "end": 0.82,
+      "preview": 0.5,
+      "background": [
+        "#211b25",
+        "#574048",
+        "#694838"
+      ],
+      "transition": "swipe",
+      "edition": "Sempurna · English Version"
+    },
+    {
+      "type": "vscode_3d",
+      "start": 0.82,
+      "end": 5.55,
+      "preview": 4.82,
+      "background": [
+        "#241f28",
+        "#49434a",
+        "#563942"
+      ],
+      "transition": "dissolve",
+      "project": "Letters to you",
+      "file": "perfection.js",
+      "folder": "letters",
+      "line": 0,
+      "code": [
+        {
+          "beats": [
+            0,
+            2
+          ],
+          "tokens": [
+            [
+              "function ",
+              "keyword"
+            ],
+            [
+              "perfection",
+              "function"
+            ],
+            [
+              "(",
+              "plain"
+            ],
+            [
+              "you",
+              "type"
+            ],
+            [
+              ") {",
+              "plain"
+            ]
+          ]
+        },
+        {
+          "beats": [
+            2,
+            4
+          ],
+          "tokens": [
+            [
+              "  const ",
+              "keyword"
+            ],
+            [
+              "letter",
+              "type"
+            ],
+            [
+              " = ",
+              "plain"
+            ],
+            [
+              "\"my song\"",
+              "string"
+            ],
+            [
+              ";",
+              "plain"
+            ]
+          ]
+        },
+        {
+          "beats": [
+            4,
+            6
+          ],
+          "tokens": [
+            [
+              "  return ",
+              "control"
+            ],
+            [
+              "mySong",
+              "type"
+            ],
+            [
+              ".",
+              "plain"
+            ],
+            [
+              "playsFor",
+              "function"
+            ],
+            [
+              "(you);",
+              "plain"
+            ]
+          ]
+        },
+        {
+          "beats": [
+            6,
+            7
+          ],
+          "tokens": [
+            [
+              "} // ",
+              "plain"
+            ],
+            [
+              "♥",
+              "accent"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "imessage_chat",
+      "start": 5.55,
+      "end": 9.76,
+      "preview": 8.92,
+      "background": [
+        "#201c29",
+        "#4a3448",
+        "#69443f"
+      ],
+      "transition": "slash",
+      "contact": "Darling",
+      "timestamp": "Today  11:11",
+      "groups": [
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          1,
+          3,
+          6
+        ]
+      ],
+      "receipt": "Delivered"
+    },
+    {
+      "type": "pages_document",
+      "start": 9.76,
+      "end": 16.92,
+      "preview": 16.43,
+      "background": [
+        "#977d73",
+        "#c7a28e",
+        "#947378"
+      ],
+      "transition": "lift",
+      "document": "Letters to you.pages",
+      "section": "POEMS  /  FOR YOU",
+      "signature": "With love,",
+      "groups": [
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          2,
+          3,
+          6
+        ],
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          3,
+          2,
+          5
+        ]
+      ],
+      "emphasis": [
+        1,
+        3
+      ]
+    },
+    {
+      "type": "apple_notes",
+      "start": 16.92,
+      "end": 20.85,
+      "preview": 20.28,
+      "background": [
+        "#282029",
+        "#544239",
+        "#342933"
+      ],
+      "transition": "swipe",
+      "clock": "11:11",
+      "date": "Today at 11:11",
+      "groups": [
+        [
+          4,
+          0,
+          3
+        ],
+        [
+          4,
+          3,
+          5
+        ]
+      ],
+      "signature": "Always yours."
+    },
+    {
+      "type": "vinyl_player",
+      "start": 20.85,
+      "end": 25.72,
+      "preview": 24.51,
+      "background": [
+        "#301e29",
+        "#704137",
+        "#814b43"
+      ],
+      "transition": "lift",
+      "label": "NOW PLAYING",
+      "lyrics_label": "Lyrics",
+      "line": 5,
+      "groups": [
+        [
+          5,
+          0,
+          3
+        ],
+        [
+          5,
+          3,
+          7
+        ]
+      ]
+    },
+    {
+      "type": "calendar_card",
+      "start": 25.72,
+      "end": 30.7,
+      "preview": 28.88,
+      "background": [
+        "#a58277",
+        "#e2c8ab",
+        "#bca18b"
+      ],
+      "transition": "flash",
+      "date": [
+        2026,
+        12,
+        11
+      ],
+      "status": "●  Going · Yes",
+      "event": "Written in the stars",
+      "detail": "All day   ·   Our calendar",
+      "line": 6,
+      "next_line": 7
+    },
+    {
+      "type": "control_center_bento",
+      "start": 30.7,
+      "end": 37.1,
+      "preview": 36.92,
+      "background": [
+        "#2a202d",
+        "#684b54",
+        "#594244"
+      ],
+      "transition": "match",
+      "connection": "Written in the stars",
+      "connection_detail": "Connected   •   Always",
+      "focus": "With You",
+      "lines": [
+        7,
+        8
+      ],
+      "sliders": [
+        {
+          "label": "In my stars",
+          "line": 7,
+          "word": 2,
+          "from": 32,
+          "target": 92
+        },
+        {
+          "label": "Heals my scars",
+          "line": 8,
+          "word": 0,
+          "from": 24,
+          "target": 100
+        }
+      ]
+    },
+    {
+      "type": "symbolic_poster",
+      "start": 37.1,
+      "end": 46.38,
+      "preview": 43.95,
+      "background": [
+        "#24202d",
+        "#67434a",
+        "#563544"
+      ],
+      "transition": "lift",
+      "headline": [
+        "WRITTEN IN",
+        "MY STARS"
+      ],
+      "lines": [
+        9,
+        10
+      ]
+    },
+    {
+      "type": "lock_screen_outro",
+      "start": 46.38,
+      "end": 53.6,
+      "preview": 51.21,
+      "background": [
+        "#202332",
+        "#58424b",
+        "#514047"
+      ],
+      "transition": "iris",
+      "clock": "11:11",
+      "date": "Friday, December 11",
+      "lead": "Oh my darling, you are",
+      "line": 11
+    }
+  ]
+}

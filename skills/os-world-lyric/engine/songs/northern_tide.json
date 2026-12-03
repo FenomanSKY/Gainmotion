@@ -1,0 +1,589 @@
+{
+  "title": "Northern Tide",
+  "artist": "Sable Quay",
+  "duration": 10,
+  "seed": 832,
+  "lyrics": [
+    {
+      "text": "Wake the harbor",
+      "start": 1.05,
+      "end": 1.9100000000000001,
+      "words": [
+        {
+          "word": "Wake",
+          "start": 1.05,
+          "end": 1.3366666666666667
+        },
+        {
+          "word": "the",
+          "start": 1.3366666666666667,
+          "end": 1.6233333333333335
+        },
+        {
+          "word": "harbor",
+          "start": 1.6233333333333335,
+          "end": 1.9100000000000001
+        }
+      ]
+    },
+    {
+      "text": "We trace the coast",
+      "start": 2.03,
+      "end": 2.83,
+      "words": [
+        {
+          "word": "We",
+          "start": 2.03,
+          "end": 2.23
+        },
+        {
+          "word": "trace",
+          "start": 2.23,
+          "end": 2.4299999999999997
+        },
+        {
+          "word": "the",
+          "start": 2.4299999999999997,
+          "end": 2.63
+        },
+        {
+          "word": "coast",
+          "start": 2.63,
+          "end": 2.83
+        }
+      ]
+    },
+    {
+      "text": "Send a lantern home",
+      "start": 3.04,
+      "end": 3.85,
+      "words": [
+        {
+          "word": "Send",
+          "start": 3.04,
+          "end": 3.2425
+        },
+        {
+          "word": "a",
+          "start": 3.2425,
+          "end": 3.4450000000000003
+        },
+        {
+          "word": "lantern",
+          "start": 3.4450000000000003,
+          "end": 3.6475
+        },
+        {
+          "word": "home",
+          "start": 3.6475,
+          "end": 3.85
+        }
+      ]
+    },
+    {
+      "text": "Blue water",
+      "start": 4.05,
+      "end": 4.45,
+      "words": [
+        {
+          "word": "Blue",
+          "start": 4.05,
+          "end": 4.25
+        },
+        {
+          "word": "water",
+          "start": 4.25,
+          "end": 4.45
+        }
+      ]
+    },
+    {
+      "text": "Slow tide",
+      "start": 4.54,
+      "end": 4.93,
+      "words": [
+        {
+          "word": "Slow",
+          "start": 4.54,
+          "end": 4.735
+        },
+        {
+          "word": "tide",
+          "start": 4.735,
+          "end": 4.93
+        }
+      ]
+    },
+    {
+      "text": "The sea sings softly",
+      "start": 5.05,
+      "end": 5.8999999999999995,
+      "words": [
+        {
+          "word": "The",
+          "start": 5.05,
+          "end": 5.2625
+        },
+        {
+          "word": "sea",
+          "start": 5.2625,
+          "end": 5.475
+        },
+        {
+          "word": "sings",
+          "start": 5.475,
+          "end": 5.6875
+        },
+        {
+          "word": "softly",
+          "start": 5.6875,
+          "end": 5.8999999999999995
+        }
+      ]
+    },
+    {
+      "text": "Light the harbor",
+      "start": 6.04,
+      "end": 6.86,
+      "words": [
+        {
+          "word": "Light",
+          "start": 6.04,
+          "end": 6.3133333333333335
+        },
+        {
+          "word": "the",
+          "start": 6.3133333333333335,
+          "end": 6.586666666666667
+        },
+        {
+          "word": "harbor",
+          "start": 6.586666666666667,
+          "end": 6.86
+        }
+      ]
+    },
+    {
+      "text": "Northern beacons glow",
+      "start": 7.02,
+      "end": 7.449999999999999,
+      "words": [
+        {
+          "word": "Northern",
+          "start": 7.02,
+          "end": 7.163333333333333
+        },
+        {
+          "word": "beacons",
+          "start": 7.163333333333333,
+          "end": 7.306666666666667
+        },
+        {
+          "word": "glow",
+          "start": 7.306666666666667,
+          "end": 7.449999999999999
+        }
+      ]
+    },
+    {
+      "text": "Open the gate",
+      "start": 7.5,
+      "end": 7.91,
+      "words": [
+        {
+          "word": "Open",
+          "start": 7.5,
+          "end": 7.636666666666667
+        },
+        {
+          "word": "the",
+          "start": 7.636666666666667,
+          "end": 7.773333333333333
+        },
+        {
+          "word": "gate",
+          "start": 7.773333333333333,
+          "end": 7.91
+        }
+      ]
+    },
+    {
+      "text": "Under moonlight",
+      "start": 8,
+      "end": 8.44,
+      "words": [
+        {
+          "word": "Under",
+          "start": 8,
+          "end": 8.22
+        },
+        {
+          "word": "moonlight",
+          "start": 8.22,
+          "end": 8.44
+        }
+      ]
+    },
+    {
+      "text": "Homeward now",
+      "start": 8.48,
+      "end": 8.9,
+      "words": [
+        {
+          "word": "Homeward",
+          "start": 8.48,
+          "end": 8.690000000000001
+        },
+        {
+          "word": "now",
+          "start": 8.690000000000001,
+          "end": 8.9
+        }
+      ]
+    },
+    {
+      "text": "Landfall",
+      "start": 9.3,
+      "end": 9.83,
+      "words": [
+        {
+          "word": "Landfall",
+          "start": 9.3,
+          "end": 9.83
+        }
+      ]
+    }
+  ],
+  "rms": {
+    "fps": 6,
+    "rms_norm": [
+      0.15,
+      0.4,
+      0.62,
+      0.79,
+      0.86,
+      0.85,
+      0.75,
+      0.57,
+      0.34,
+      0.22,
+      0.47,
+      0.68,
+      0.82,
+      0.87,
+      0.83,
+      0.71,
+      0.51,
+      0.27,
+      0.29,
+      0.53,
+      0.72,
+      0.84,
+      0.87,
+      0.81,
+      0.66,
+      0.45,
+      0.2,
+      0.36,
+      0.59,
+      0.76,
+      0.86,
+      0.86,
+      0.77,
+      0.61,
+      0.38,
+      0.17,
+      0.43,
+      0.64,
+      0.8,
+      0.87,
+      0.85,
+      0.73,
+      0.55,
+      0.31,
+      0.24,
+      0.49,
+      0.69,
+      0.82,
+      0.87,
+      0.82,
+      0.69,
+      0.49,
+      0.24,
+      0.31,
+      0.55,
+      0.74,
+      0.85,
+      0.87,
+      0.8,
+      0.64
+    ]
+  },
+  "scenes": [
+    {
+      "type": "title_card",
+      "start": 0,
+      "end": 1,
+      "background": [
+        "#142029",
+        "#345264",
+        "#303d4e"
+      ],
+      "transition": "swipe",
+      "edition": "Coastal sessions"
+    },
+    {
+      "type": "apple_notes",
+      "start": 1,
+      "end": 2,
+      "background": [
+        "#142029",
+        "#345264",
+        "#303d4e"
+      ],
+      "transition": "lift",
+      "clock": "06:42",
+      "date": "Monday morning",
+      "groups": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ]
+      ],
+      "signature": "Harbor log"
+    },
+    {
+      "type": "vscode_3d",
+      "start": 2,
+      "end": 3,
+      "background": [
+        "#142029",
+        "#345264",
+        "#303d4e"
+      ],
+      "transition": "swipe",
+      "project": "Logbook",
+      "file": "shore.js",
+      "folder": "fleet",
+      "line": 1,
+      "code": [
+        {
+          "beats": [
+            0,
+            2
+          ],
+          "tokens": [
+            [
+              "const ",
+              "keyword"
+            ],
+            [
+              "coast",
+              "type"
+            ],
+            [
+              " = ",
+              "plain"
+            ],
+            [
+              "\"north\"",
+              "string"
+            ]
+          ]
+        },
+        {
+          "beats": [
+            2,
+            4
+          ],
+          "tokens": [
+            [
+              "arrive",
+              "function"
+            ],
+            [
+              "(coast);",
+              "plain"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "imessage_chat",
+      "start": 3,
+      "end": 4,
+      "background": [
+        "#142029",
+        "#345264",
+        "#303d4e"
+      ],
+      "transition": "slash",
+      "contact": "Harbor master",
+      "timestamp": "Monday 06:42",
+      "groups": [
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          4
+        ]
+      ],
+      "receipt": "Read"
+    },
+    {
+      "type": "pages_document",
+      "start": 4,
+      "end": 5,
+      "background": [
+        "#142029",
+        "#345264",
+        "#303d4e"
+      ],
+      "transition": "lift",
+      "document": "Logbook.pages",
+      "section": "FIELD NOTES",
+      "signature": "From the coast",
+      "groups": [
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          4,
+          0,
+          2
+        ]
+      ],
+      "emphasis": [
+        1
+      ]
+    },
+    {
+      "type": "vinyl_player",
+      "start": 5,
+      "end": 6,
+      "background": [
+        "#142029",
+        "#345264",
+        "#303d4e"
+      ],
+      "transition": "swipe",
+      "label": "ON DECK",
+      "lyrics_label": "Lyrics",
+      "line": 5,
+      "groups": [
+        [
+          5,
+          0,
+          2
+        ],
+        [
+          5,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "type": "calendar_card",
+      "start": 6,
+      "end": 7,
+      "background": [
+        "#142029",
+        "#345264",
+        "#303d4e"
+      ],
+      "transition": "flash",
+      "date": [
+        2025,
+        6,
+        23
+      ],
+      "status": "Going",
+      "event": "First light",
+      "detail": "Jetty · Dawn",
+      "line": 6
+    },
+    {
+      "type": "control_center_bento",
+      "start": 7,
+      "end": 8,
+      "background": [
+        "#142029",
+        "#345264",
+        "#303d4e"
+      ],
+      "transition": "match",
+      "connection": "Dock radio",
+      "connection_detail": "Receiving",
+      "focus": "Sailing",
+      "lines": [
+        7,
+        8
+      ],
+      "sliders": [
+        {
+          "label": "Signal",
+          "line": 7,
+          "word": 0,
+          "from": 21,
+          "target": 77
+        },
+        {
+          "label": "Beacon",
+          "line": 8,
+          "word": 0,
+          "from": 33,
+          "target": 88
+        }
+      ]
+    },
+    {
+      "type": "symbolic_poster",
+      "start": 8,
+      "end": 9,
+      "background": [
+        "#142029",
+        "#345264",
+        "#303d4e"
+      ],
+      "transition": "lift",
+      "headline": [
+        "NORTH",
+        "BOUND"
+      ],
+      "lines": [
+        9,
+        10
+      ],
+      "stitches": false
+    },
+    {
+      "type": "lock_screen_outro",
+      "start": 9,
+      "end": 10,
+      "background": [
+        "#142029",
+        "#345264",
+        "#303d4e"
+      ],
+      "transition": "dissolve",
+      "clock": "06:42",
+      "date": "Monday, June 23",
+      "lead": "Homeward now",
+      "line": 11
+    }
+  ]
+}

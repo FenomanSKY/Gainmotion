@@ -1,6 +1,6 @@
 {
   "name": "gainmotion",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Numbered collection of code-driven motion graphics skills, portable video engines, and visual QA playbooks for AI coding agents.",
   "author": {
     "name": "FenomanSKY",
@@ -15,6 +15,8 @@
     "kinetic-typography",
     "vscode-oled",
     "poetic-lyric",
+    "os-world-lyric",
+    "opengl",
     "video-generation",
     "ffmpeg",
     "python"
@@ -24,7 +26,7 @@
   "interface": {
     "displayName": "Gainmotion",
     "shortDescription": "Code-driven motion graphics skills, engines, and QA workflows for AI agents",
-    "longDescription": "Install Gainmotion to unlock numbered, portable motion-graphics skills - including Skill #01 (motion-text), Skill #02 (vscode-oled-lyric), and Skill #03 (poetic-spotlight-lyric) for 60/120 fps kinetic and poetic one-take lyric videos - complete with camera physics playbooks and automated visual QA.",
+    "longDescription": "Install Gainmotion to unlock numbered, portable motion-graphics skills - including Skill #01 (motion-text), Skill #02 (vscode-oled-lyric), Skill #03 (poetic-spotlight-lyric), and Skill #04 (os-world-lyric) for 60/120 fps kinetic, poetic one-take, and interactive 10-scene 3D OS world lyric videos - complete with camera physics playbooks and automated visual QA.",
     "developerName": "FenomanSKY",
     "category": "Creative Tools",
     "capabilities": [
@@ -35,7 +37,8 @@
     "defaultPrompt": [
       "Use the motion-text skill to create a 3D VSCode-style kinetic lyric video from my audio file.",
       "Use the vscode-oled-lyric skill to create an authentic macro-OLED VS Code coding lyric video with IntelliSense and Integrated Terminal outro.",
-      "Use the poetic-spotlight-lyric skill to create a one-take poetic serif lyric video with a sweeping golden spotlight and atmospheric A24 bokeh worlds."
+      "Use the poetic-spotlight-lyric skill to create a one-take poetic serif lyric video with a sweeping golden spotlight and atmospheric A24 bokeh worlds.",
+      "Use the os-world-lyric skill to create an interactive 10-scene 3D OS world lyric video with OpenGL 3.3 and 6x full-shutter motion blur."
     ],
     "websiteURL": "https://github.com/FenomanSKY/Gainmotion"
   }
