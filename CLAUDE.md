@@ -20,7 +20,7 @@ All first-class skills live under `skills/<skill-slug>/` following the [Agent Sk
 
 | # | Skill Slug | Slash Command | Path | Summary |
 | :-: | :--- | :--- | :--- | :--- |
-| **`00`** | `gainmotion` | `/gainmotion` *(or `/gainmotion:gainmotion`)* | `skills/gainmotion/SKILL.md` | Interactive studio launcher: guides the user to choose Motion Text vs Preset Edit, pick a style (`#01`–`#05`), and set edit options before routing to the target engine |
+| **`00`** | `gainmotion` | `/gainmotion` *(or `/gainmotion:gainmotion`)* | `skills/gainmotion/SKILL.md` | Interactive 3-step song-first studio launcher: (1) pick category & skill (`#01`–`#05`), (2) choose own song vs AI-selected song, (3) adapt visuals to the song's lyrics/mood and pick assets before routing to the target engine |
 
 ### Category 1 — Motion Text (`motion-text`)
 
@@ -28,7 +28,7 @@ All first-class skills live under `skills/<skill-slug>/` following the [Agent Sk
 | :-: | :--- | :--- | :--- | :--- |
 | **`01`** | `motion-text` | `/gainmotion:motion-text` | `skills/motion-text/SKILL.md` | 60 fps 3D VSCode-style kinetic lyric video engine (Python + OpenCV + NumPy Float32 + Pillow + FFmpeg) |
 | **`02`** | `vscode-oled-lyric` | `/gainmotion:vscode-oled-lyric` | `skills/vscode-oled-lyric/SKILL.md` | 60/120 fps authentic 3D macro-OLED VS Code lyric engine with RGB sub-pixels, mirror reflection, IntelliSense & Integrated Terminal outro |
-| **`03`** | `poetic-spotlight-lyric` | `/gainmotion:poetic-spotlight-lyric` | `skills/poetic-spotlight-lyric/SKILL.md` | 60 fps one-take literary serif poetic spotlight lyric engine (zero coding UI, moving golden spotlight, filigree + ember, 8 A24 dark-luxury atmospheric worlds) |
+| **`03`** | `poetic-spotlight-lyric` | `/gainmotion:poetic-spotlight-lyric` | `skills/poetic-spotlight-lyric/SKILL.md` | 60 fps one-take literary serif poetic spotlight lyric engine (zero coding UI, moving golden spotlight, filigree + ember, 21 dynamic lyric-reactive A24 atmospheric worlds) |
 | **`04`** | `os-world-lyric` | `/gainmotion:os-world-lyric` | `skills/os-world-lyric/SKILL.md` | 60 fps GPU-accelerated OpenGL 3.3 multi-app 3D OS world lyric engine (10 interactive macOS/iOS surfaces, 6× full-shutter motion blur, screen-space icon match-cut, dual live sliders, kintsugi poster & 11:11 Lock Screen) |
 
 ### Category 2 — Preset Edit (`preset-edit`)

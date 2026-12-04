@@ -65,24 +65,26 @@ Read files relative to this skill folder (`skills/social-ui-edit/`):
 
 ## 5-Phase Production Workflow (Mandatory)
 
-### Phase 0 — Interactive Edit Picker *(When Invoked Without Full Details)*
-If the user invokes `/social-ui-edit` (or `$social-ui-edit`) directly without already specifying their preset layout, media mix, and assets, present **one quick interactive choice pass** (using `AskUserQuestion` / `ask_question` when available, or a numbered menu in CLI, matching the user's language) before editing any manifest:
+### Phase 0 — Song-First Interactive Intake *(When Invoked Directly Without Full Details)*
+If the user invokes `/social-ui-edit` (or `$social-ui-edit`) directly without already supplying their song and asset choices (and did not come through `/gainmotion`), run **two quick sequential steps** in the user's language (using `AskUserQuestion` / `ask_question` or a numbered menu; skip anything already answered):
 
-1. **Preset Structure:**
-   - **Full 2-Cycle Cinema Preset (`ref4-film`, ~30 s)** *(Recommended)* — All 18 shots across 2 cycles, 38 measured curves (`T01–T38`), 2-stage `50/116 px` cinema letterbox on CD-R, 4 isolated 1-tile Library column reels, and full-bleed Color + B&W editorial climax.
-   - **Single-Cycle Short Preset (~15 s)** — Compact 1-cycle arc (`sms → clock → cinema disc → portrait → collage → feed → status → story → library reel → full-bleed B&W finale`).
-   - **Custom Template Sequence (`manual` / base)** — User picks specific templates or custom order from the 11 layouts.
-2. **Media Source Type:**
-   - **Photos + Short Video Clips (`.jpg/.png` + `.mp4/.webm`)** *(Recommended — live expressions in CD-R, collage, and editorial slots with GPU `warm_grade`)*
-   - **Photos Only (`.jpg/.png/.webp`)** *(Zero blank frames; smooth full-bleed motion on every slot)*
-3. **3D Glass Clock Depth Cutout:**
-   - **Yes — Layer 3D Glass Clock behind subject** *(use supplied cutout PNG or generate locally via ORMBG)*
-   - **No cutout — Clean foreground glass overlay** *(fastest setup)*
-4. **Output Canvas:**
-   - **4:3 (`1440×1080`, 60 fps)** *(Recommended — authentic preset framing)*
-   - **1:1 (`1080×1080`, 60 fps)** or **9:16 (`1080×1920`, 60 fps)**
+1. **Song Source First (Before Choosing Media Assets or Preset Timing!):**
+   - **Use my own song** *(Recommended)* — User provides a local audio file path, YouTube/TikTok link, or song title + optional timestamp segment.
+   - **Let AI choose a fitting song** — AI proposes 2–3 upbeat/rhythmic tracks suited to the social-UI preset cadence and waits for user approval before fetching audio.
+   - Analyze the song's beats, lyric phrases, and mood first so every in-app text element (SMS bubbles, CD-R Sharpie title, iMessage thread, WhatsApp Channel lyric, IG Story caption, Library blurb, and editorial credits) adapts directly to the requested song.
 
-Also request the **media folder path**, **audio track path**, and **subject identity** (`name`, `@handle`, song title/artist) if not yet provided. *(Skip Phase 0 completely if the user already gave all required inputs in their prompt.)*
+2. **Media Assets & Preset Options Second:**
+   - **Visual Media Source & Mix:**
+     - **My own Photos + Short Video Clips (`.jpg/.png` + `.mp4/.webm`)** *(Recommended — live expressions in CD-R, collage, and editorial slots with GPU `warm_grade`)*
+     - **My own Photos Only (`.jpg/.png/.webp`)** *(Zero blank frames; smooth full-bleed motion on every slot)*
+     - **AI-sourced open-licensed (CC-BY) solo portrait/clip media** *(for demo/testing when user does not supply footage)*
+   - **3D Glass Clock Depth Cutout:**
+     - **Yes — Layer 3D Glass Clock behind subject** *(use supplied cutout PNG or generate locally via ORMBG)*
+     - **No cutout — Clean foreground glass overlay** *(fastest setup)*
+   - **Preset Structure & Output Canvas:**
+     - **Full 2-Cycle Cinema Preset (`ref4-film`, ~30 s)** *(Recommended)* / **Single-Cycle Short (~15 s)** / **Custom Template Sequence (`manual` / base)**.
+     - **4:3 (`1440×1080`, 60 fps)** *(Recommended)* / **1:1 (`1080×1080`)** / **9:16 (`1080×1920`)**.
+   - **Subject Identity & Media Path:** Request the media folder path (when using own media) and subject identity (`name`, `@handle`, optional `badge`/`outro_credit`). *(Skip Phase 0 completely if the user already gave all required inputs in their prompt.)*
 
 ### Phase 1 — Gather Consistent Subject Media & Optional Cutout
 1. Collect **8–12 cohesive solo portraits** (`.jpg`/`.png`/`.webp`) and optionally **2–5 short motion clips** (`.mp4`/`.webm`) of the **same subject** with consistent lighting/identity.

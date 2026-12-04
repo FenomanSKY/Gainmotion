@@ -8,7 +8,7 @@
     {
       "name": "gainmotion",
       "description": "Categorized collection of portable code-driven video skills — Interactive Launcher (#00 gainmotion), Motion Text (#01 motion-text, #02 vscode-oled-lyric, #03 poetic-spotlight-lyric, #04 os-world-lyric), and Preset Edit (#05 social-ui-edit) — complete with camera physics playbooks and visual QA tools.",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "source": "./",
       "author": {
         "name": "FenomanSKY"

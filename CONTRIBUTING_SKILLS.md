@@ -41,7 +41,7 @@ Every `skills/<skill-slug>/` directory **must** include:
    - **Purpose** (creative/production problem solved)
    - **Reading Order**
    - **Quick Start** (reproducible commands on a fresh machine)
-2. **`SKILL.md`** — Valid `agentskills.io` & Claude Code contract starting with `---` on line 1, YAML frontmatter (`name`, `description`, `metadata.skill_id`, `metadata.category`, `metadata.version`), mandatory reading order, step-by-step workflow, hard aesthetic/motion constraints, and QA gates.
+2. **`SKILL.md`** — Valid `agentskills.io` & Claude Code contract starting with `---` on line 1, YAML frontmatter (`name`, `description`, `metadata.skill_id`, `metadata.category`, `metadata.version`), mandatory reading order, **Phase 0 Song-First Interactive Intake** (`Song Source: User's Own Song vs AI-Selected Song` → `Song-Adaptive Visual Direction & Asset Selection`), step-by-step workflow, hard aesthetic/motion constraints, and QA gates.
 3. **`DEPENDENCIES_AND_STACK.md`** — Transparent inventory of:
    - Exact rendering platform/engine (e.g., Python + OpenCV + FFmpeg, OpenGL 3.3 ModernGL, Remotion + WebGL2, Three.js)
    - Supporting reference skills from `shared/reference-skills/` or external references

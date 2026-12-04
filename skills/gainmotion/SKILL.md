@@ -1,91 +1,122 @@
 ---
 name: gainmotion
-description: Interactive studio launcher and skill router for Gainmotion. Use whenever the user invokes /gainmotion, $gainmotion, or asks to create a motion-graphics, kinetic lyric, or social-UI portrait edit video without specifying which Gainmotion skill to use. Guides the user through an interactive category picker (Motion Text vs Preset Edit), style selector (#01-#05), and quick customization intake before handing off directly to the selected Gainmotion skill engine.
+description: Interactive studio launcher and skill router for Gainmotion. Use whenever the user invokes /gainmotion, $gainmotion, or asks to create a motion-graphics, kinetic lyric, or social-UI portrait edit video without specifying which Gainmotion skill to use. Follows a mandatory 3-step song-first creation workflow — (1) pick category & skill (#01-#05), (2) choose song source (user's own song vs AI-selected song), and (3) adapt visuals to the requested song's lyrics/mood and select the assets to use — before handing off directly to the chosen Gainmotion skill engine.
 metadata:
   skill_id: "00"
   author: FenomanSKY
-  version: "1.0.0"
+  version: "1.1.0"
   repository: https://github.com/FenomanSKY/Gainmotion
   category: router
 ---
 
-<!-- [Modified by Gemini - 2026-12-04] Gainmotion Interactive Master Router Skill (/gainmotion) -->
+<!-- [Modified by Gemini - 2026-12-04] Gainmotion Interactive Master Router Skill (/gainmotion) — 3-Step Song-First Creation Flow (Skill -> Song -> Song-Adaptive Assets) -->
 # Gainmotion Interactive Studio Launcher (`gainmotion`)
 
-This is the single-command interactive entry point (**`/gainmotion`** / **`$gainmotion`**) for the entire **Gainmotion** video production suite. When invoked, it interviews the user with crisp, clickable choices to select the **category**, **visual style / preset**, and **edit options**, then seamlessly loads and runs the matching Gainmotion skill (`skills/<slug>/SKILL.md`).
+This is the single-command interactive entry point (**`/gainmotion`** / **`$gainmotion`**) for the entire **Gainmotion** video production suite. It guides the user through a crisp **3-step song-first creation flow** so every video's visuals, backgrounds, props, colors, typography, and pacing are tailored to the actual song rather than locked to a static showcase template:
+
+1. **Step 1 — Pick Category & Skill** (`Motion Text` `#01`–`#04` vs `Preset Edit` `#05+`).
+2. **Step 2 — Choose Song Source** (**Use my own song** vs **Let AI choose a fitting song**).
+3. **Step 3 — Song-Adaptive Visual Direction & Asset Selection** (determine assets to use and tailor every visual motif to the chosen song's lyrics, emotion, and beat).
 
 > **Language Adaptation Rule:** Always present the interactive questions and explanations in the **user's language** (matching their latest message), while keeping all generated Gainmotion repository code and manifests in English.
 
+> **Skip-If-Specified Rule:** If the user already answered any step in their initial prompt (e.g., already named a skill, pasted a song link, or gave an asset folder), carry those answers forward and ask **only** the remaining steps in order. Never repeat answered questions.
+
 ---
 
-## Interactive Routing Workflow (Mandatory)
-
-> **Skip-If-Specified Rule:** If the user already specified both the style/skill and key options in their initial prompt, skip the answered questions and ask only what is still missing. Otherwise, run Steps 1–3 cleanly without overwhelming the user.
-
-### Step 1 — Present the Category & Style Picker
+## Interactive 3-Step Song-First Workflow (Mandatory)
 
 Use your platform's native multiple-choice UI tool whenever available (`AskUserQuestion` in Claude Code, `ask_question` in Antigravity, or a clean numbered menu in terminal/CLI agents like Codex, Gemini CLI, Cursor, or Hermes).
 
-#### Question 1 — Pick a Category
-Ask which type of edit the user wants to make:
+### Step 1 — Pick Category & Skill First
+
+*(Scan `references/CATALOG_MAP.md` and sibling `skills/*/SKILL.md` so any newly added `#06+` skills appear automatically.)*
+
+#### Question 1A — Pick a Category
 1. **Motion Text (`motion-text`)** — Text- & lyric-focused kinetic videos (VSCode code-poetry, macro OLED coding, poetic literary serif spotlight, or interactive 10-scene 3D OS worlds).
 2. **Preset Edit (`preset-edit`)** — Portrait, footage & viral social-UI montage presets (iOS SMS, 3D Glass Clock with cutout, 2-stage Cinema Letterbox CD-R, IG Carousel, WhatsApp Dark Status, 3×3 Library column reels, and full-bleed Color/B&W editorial finales).
 
-#### Question 2 — Pick the Visual Style / Preset
-*(If the agent supports multi-question forms, you may either ask Step 1 first then Step 2 dynamically, or check `references/CATALOG_MAP.md` and scan sibling `skills/*/SKILL.md` so any newly added `#06+` skills appear automatically.)*
-
+#### Question 1B — Pick the Visual Style / Skill
 - **If Category = `Motion Text` (`motion-text`):**
-  1. **`#01 motion-text`** — *3D VSCode Kinetic Code-Poetry* (`1080×1920`, `60 fps` CPU): crimson block cursor + ghost trail, 3D pinhole swoop arcs, IntelliSense popup, 3D echo tunnel & bokeh orb.
+  1. **`#01 motion-text`** — *3D VSCode Kinetic Code-Poetry* (`1080×1920`, `60 fps` CPU): crimson block cursor + ghost trail, 3D pinhole swoop arcs, IntelliSense popup, glass reflection, 3D echo tunnel & bokeh orb.
   2. **`#02 vscode-oled-lyric`** — *Authentic Macro-OLED VS Code Coding* (`1080×1920`, `60/120 fps` CPU): vertical RGB OLED sub-pixel phosphor grid, mirror floor reflection, red squiggles, 3-item IntelliSense, Integrated Terminal outro (Rust / TS / Python / Go).
-  3. **`#03 poetic-spotlight-lyric`** — *One-Take Poetic Literary Serif* (`1080×1920`, `60 fps` CPU, zero coding UI): Garamond Regular + Italic, sweeping golden candlelight spotlight, filigree ember hairline, 8 A24 dark-luxury atmospheric bokeh worlds.
-  4. **`#04 os-world-lyric`** — *Interactive 10-Scene 3D OS World* (`1080×1080` or custom, `60 fps` OpenGL 3.3 GPU): 6× full-shutter motion blur flowing across VS Code Dark+, iMessage, Apple Pages + 3D petals, Notes, Spinning Vinyl + 40-bar EQ, Calendar, Control Center dual sliders, Kintsugi Poster & `11:11` Lock Screen.
+  3. **`#03 poetic-spotlight-lyric`** — *One-Take Poetic Literary Serif* (`1080×1920`, `60 fps` CPU, zero coding UI): Garamond Regular + Italic, sweeping golden candlelight spotlight, filigree ember hairline, and **21 procedural A24 dark-luxury atmospheric worlds** switching dynamically (`2.5–5.0 s`) to match every lyric shift.
+  4. **`#04 os-world-lyric`** — *Interactive 10-Scene 3D OS World* (`1080×1080` or custom, `60 fps` OpenGL 3.3 GPU): 6× full-shutter motion blur flowing across VS Code Dark+, iMessage, Apple Pages + 3D petals, Notes, Spinning Vinyl + 40-bar EQ, Calendar, Control Center dual sliders, Symbolic Poster & Lock Screen.
 
 - **If Category = `Preset Edit` (`preset-edit`):**
   1. **`#05 social-ui-edit`** — *Viral Phone/Social-UI & Portrait Montage* (`1440×1080` 4:3 or custom, `60 fps` OpenGL 3.3 GPU): 11 social/editorial templates driven by 38 frame-sampled curves (`T01–T38`), 2-stage cinema letterbox CD-R, GL-scissored 1-tile Library column reels, GLSL page-peel/iris/warmGrade, native JPG/MP4/WebM support & 4× shutter blur.
 
 ---
 
-### Step 2 — Collect Quick Edit Options (Single Focused Pass)
+### Step 2 — Choose Song Source (Before Visual Mood or Assets!)
 
-Once the user selects a style, ask **one compact pass** of customization choices tailored to that category:
+Do **not** ask about visual mood, background worlds, or media assets until the song is decided. Ask the user how they want to pick the music:
 
-#### If `Motion Text` (`#01`–`#04`) was selected:
-- **Edit Configuration (choice):**
-  - *Full Showcase Structure* (recommended — default duration, full climax effects & outro)
-  - *Short Hook / Reel Cut* (`15–20 s`, tight intro → climax)
-  - *Custom Timing & Effects* (user dictates exact timestamps & visual motifs)
-- **Visual Mood / Language (when relevant):**
-  - `#01` / `#02`: Coding language (`JavaScript/TypeScript`, `Rust`, `Python`, `Go`) + color theme.
-  - `#03`: Atmospheric world mood (warm golden winter cinema, moody midnight rain, custom palette).
-  - `#04`: Semantic emotional arc (romantic/warm healing, nostalgic, energetic, custom cover/sprite swaps).
-- **Required Assets to Request in Plain Text:** Audio file path (or song + timestamp segment) and lyrics text (if not transcribing via Whisper).
+1. **Use my own song** *(Recommended)* — User provides a local audio file path, a YouTube/TikTok link, or a song title & artist (plus optional timestamp range such as `2:13–end` or `chorus`).
+2. **Let AI choose a fitting song** — Ask if they want a specific mood/genre/language (or let AI propose 2–3 tracks best suited to the chosen skill's visual rhythm and emotional showcase), then wait for the user's pick before downloading or extracting audio.
 
-#### If `Preset Edit` (`#05 social-ui-edit`) was selected:
-- **Preset Structure (choice):**
-  1. **Full 2-Cycle Cinema Preset (`ref4-film`, ~30 s)** *(Recommended)* — All 18 shots across 2 cycles, 38 measured transition curves, 2-stage `50/116 px` cinema letterbox on CD-R, 4 isolated 1-tile Library column reels, and full-bleed B&W finale.
-  2. **Single-Cycle Short Preset (~15 s)** — Compact 1-cycle arc (SMS → Glass Clock → Cinema CD-R → Collage → IG Feed → WhatsApp Status → Story → Library Reel → Full-Bleed B&W Finale).
-  3. **Custom Scene Order (`manual` / base)** — Pick and reorder specific templates from the 11 available layouts.
-- **Media Type (choice):**
-  1. **Photos + Short Video Clips (`.jpg/.png` + `.mp4/.webm`)** *(Recommended — richest organic motion with GPU `warm_grade`)*
-  2. **Photos Only (`.jpg/.png/.webp`)** *(Zero blank frames; smooth full-bleed motion on every slot)*
-- **3D Glass Clock Depth Cutout (choice):**
-  1. **Yes — Layer 3D Glass Clock behind subject** *(provide cutout PNG or generate locally with ORMBG)*
-  2. **No cutout — Clean foreground glass overlay** *(fastest setup)*
-- **Aspect Ratio (choice):**
-  1. **4:3 (`1440×1080`, 60 fps)** *(Recommended — authentic Ref #4 canvas)*
-  2. **1:1 (`1080×1080`, 60 fps)** or **9:16 (`1080×1920`, 60 fps)**
-- **Required Assets to Request in Plain Text:** Folder path containing subject photos/clips, audio file path, and subject identity (`name`, `@handle`, song title/artist).
+**Mandatory Song Analysis Gate (Right After Song Selection):**
+- Verify the audio source, trim cleanly around musical/breath boundaries (zero abrupt mid-word cuts and zero trailing digital silence), extract 60 fps RMS + verified word timestamps, and study the **actual lyrics, narrative imagery, emotional shifts, and musical climaxes**.
+- Every downstream visual decision in Step 3 MUST be anchored to this song's real meaning and mood.
 
 ---
 
-### Step 3 — Resolve & Execute the Chosen Skill
+### Step 3 — Song-Adaptive Visual Direction & Asset Selection
+
+> **Universal Song-Adaptation Law (All Skills `#01`–`#05+`):**
+> Every Gainmotion skill MUST adapt its backgrounds, props, color mood, code metaphors, UI copy, symbols, and scene pacing strictly to the **requested song's lyrics, situation, condition, and emotional arc**. Never blindly reuse legacy showcase themes (e.g., never put Christmas trees in a non-holiday song, never use heartbreak rain props for an uplifting love song, and never linger passively on one static scene when the lyric mood shifts).
+
+Present **one focused intake pass** tailored to the chosen skill **and** the chosen song to confirm the **assets to use** and creative options:
+
+#### If `#01 motion-text` was selected:
+- **Code & Visual Assets (choice):**
+  1. **Coding Language:** `TypeScript / JavaScript` *(Recommended)*, `Python`, `Rust`, or `Go` (lyrics transpiled into valid code metaphors matching the song's story).
+  2. **Song-Matched Color Theme:** Auto-adapt palette to the song's mood *(Recommended)*, or lock `obsidian_crimson`, `tokyo_midnight`, or `cyber_emerald`.
+  3. **Edit Structure:** Full Highlight (`25–45 s`, climax `echo_tunnel + bokeh_orb` & grand pull-back) vs Short Hook (`15–20 s`).
+
+#### If `#02 vscode-oled-lyric` was selected:
+- **IDE & Visual Assets (choice):**
+  1. **Coding Language:** `Rust` *(Recommended)*, `TypeScript`, `Python`, or `Go` (filename, workspace name, red-squiggle conflict tokens, 3-item IntelliSense choices, and Terminal outro logs all custom-written from the song's lyrics).
+  2. **Frame Rate:** `60 fps` *(Recommended)* or `120 fps` ultra-smooth OLED capture.
+  3. **Color Theme:** Auto-matched to song (`vscode_neon_dark` vs `tokyo_night_oled`).
+
+#### If `#03 poetic-spotlight-lyric` was selected:
+- **Background & World Assets (choice):**
+  1. **Dynamic Lyric-Reactive Worlds (`2.5–5.0 s` transitions)** *(Recommended)* — Choreograph rapid, seamless world changes across the **21 built-in A24 dark-luxury worlds** (13 universal lyric worlds + 8 classic cinema worlds) — or author custom procedural worlds if the song calls for unique imagery — so every phrase's situation and emotion gets its own matching world and never lingers too long on one backdrop.
+  2. **Minimalist Mood Palette** — Focus on 3–5 cohesive worlds matching one tight atmosphere (e.g., nocturnal rain & sea, golden dawn & lanterns, or winter cinema).
+- **Edit Structure:** Full Highlight (`25–50 s` with frosted reflection, 5-layer 3D echo & symmetric finale) vs Short Hook (`15–20 s`).
+
+#### If `#04 os-world-lyric` was selected:
+- **OS World Assets (choice):**
+  1. **Cover Art & Symbolic Sprites:**
+     - **Procedural / AI-crafted song-matched art** *(Recommended — zero external images needed; all 10 OS apps, iMessage copy, Pages stationery, Vinyl cover, Calendar date, Control Center sliders, Symbolic Poster & Lock Screen custom-adapted to the song's lyrics)*
+     - **User-supplied custom assets** *(provide album cover PNG/JPG and/or custom sprite overrides for `heart`/symbol, `petal`, `pair`, etc.)*
+  2. **Output Canvas:** `1:1` (`1080×1080`, 60 fps) *(Recommended)*, `9:16` (`1080×1920`, 60 fps), or `16:9` (`1920×1080`, 60 fps).
+
+#### If `#05 social-ui-edit` was selected:
+- **Visual Media Assets (choice):**
+  1. **Asset Source & Mix:**
+     - **My own Photos + Short Video Clips (`.jpg/.png` + `.mp4/.webm`)** *(Recommended — richest organic motion with GPU `warm_grade`)*
+     - **My own Photos Only (`.jpg/.png/.webp`)** *(Zero blank frames; smooth full-bleed motion on every slot)*
+     - **AI-sourced open-licensed (CC-BY) solo portrait/clip media** *(for demo/testing when user does not supply footage)*
+  2. **3D Glass Clock Depth Cutout:**
+     - **Yes — Layer 3D Glass Clock behind subject** *(provide cutout PNG or generate locally via ORMBG)*
+     - **No cutout — Clean foreground glass overlay** *(fastest setup)*
+  3. **Preset Length & Aspect Ratio:**
+     - Full 2-Cycle Cinema Preset (`ref4-film`, ~30 s) *(Recommended)* / Single-Cycle Short (~15 s) / Custom order.
+     - `4:3` (`1440×1080`, 60 fps) *(Recommended)* / `1:1` (`1080×1080`) / `9:16` (`1080×1920`).
+  4. **Subject Identity & Song Copy:** Request subject `name`, `@handle`, optional `badge`/`outro_credit` (all in-app lyrics, SMS bubbles, WhatsApp Channel copy, and editorial captions automatically adapt to the chosen song).
+
+---
+
+### Step 4 — Resolve & Execute the Chosen Skill
 
 1. Locate the target skill's `SKILL.md` in priority order:
    - Sibling Gainmotion repo path: `../<chosen-slug>/SKILL.md`
    - Installed user skill folder: `~/.claude/skills/<chosen-slug>/SKILL.md`, `~/.agents/skills/<chosen-slug>/SKILL.md`, or `~/.gemini/config/skills/<chosen-slug>/SKILL.md`
-2. **Read the target skill's `SKILL.md` and `references/MOTION_PHYSICS_CHEATSHEET.md` completely** before generating any manifest or render.
-3. Carry all choices already gathered in Steps 1–2 directly into the target skill's workflow (do **not** repeat questions the user already answered!).
-4. Follow the target skill's mandatory **Preview Inspection → Full 60 fps BT.709 Render → Visual + Automated QA (`qa_tools.py` + `video_qa.py`)** gates before presenting the finished video.
+2. **Read the target skill's `SKILL.md` and `references/MOTION_PHYSICS_CHEATSHEET.md` completely** before writing any manifest or rendering.
+3. Carry all choices already gathered in Steps 1–3 directly into the target skill's workflow (skip its duplicate Phase 0 questions).
+4. Follow the target skill's mandatory **Preview Stills Inspection → Full 60 fps BT.709 Render → Visual + Automated QA (`qa_tools.py` + `video_qa.py`)** gates before presenting the finished video.
 
 ---
 

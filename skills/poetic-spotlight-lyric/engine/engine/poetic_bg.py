@@ -1,3 +1,4 @@
+# [Modified by Gemini - 2026-12-04] Integrated ExtendedPoeticWorlds (13 universal lyric-reactive A24 scenes) into PoeticBackgroundCompositor.
 # [Modified by Gemini - 2026-12-03] Forbidden-Love Winter Cinema Atmospheric Background Engine (A24 Dark-Luxury Telephoto Bokeh).
 """
 Modular data-driven atmospheric background worlds for the Poetic One-Take Cinema Engine.
@@ -20,6 +21,7 @@ import cv2
 import numpy as np
 
 from .easing import clamp, smoothstep
+from .poetic_bg_extended import ExtendedPoeticWorlds
 from .poetic_camera import CameraPose
 from .schema import BgSceneSpec
 
@@ -235,6 +237,9 @@ class PoeticBackgroundCompositor:
         self._init_snowfall()
         self._init_iron_gate_plate()
         self._init_christmas_tree()
+        self._ext_worlds = ExtendedPoeticWorlds(self) if any(
+            s.type in ExtendedPoeticWorlds.SUPPORTED_TYPES for s in scenes
+        ) else None
 
     def _init_fog_noise(self) -> None:
         raw = self.rng.uniform(0.0, 1.0, size=(20, 14)).astype(np.float32)
@@ -858,6 +863,9 @@ class PoeticBackgroundCompositor:
                 self._render_snow_layer(buf, 0, t, pose, sw * 0.90, wind)
                 self._render_snow_layer(buf, 1, t, pose, sw * 1.00, wind)
                 winter_mix = max(winter_mix, clamp(sw, 0.0, 1.0) * 0.82)
+            elif self._ext_worlds is not None and st in ExtendedPoeticWorlds.SUPPORTED_TYPES:
+                ext_wm = self._ext_worlds.render_scene(st, buf, t, pose, rms, w, p)
+                winter_mix = max(winter_mix, ext_wm)
 
         # Dark-luxury readability scrim across the central poetic band (subtle, invisible edges)
         band_scrim = np.exp(-((self.gy - 0.50) / 0.145) ** 2) * (0.28 * (1.0 - 0.55 * pose.overview_mix))

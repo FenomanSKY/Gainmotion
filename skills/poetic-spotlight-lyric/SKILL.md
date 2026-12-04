@@ -1,15 +1,15 @@
 ---
 name: poetic-spotlight-lyric
-description: Create 60 fps vertical (1080x1920, BT.709) one-take poetic spotlight lyric videos with literary serif typography (Garamond Regular + Italic, zero coding UI), a moving golden candlelight spotlight sweeping left-to-right synced strictly per word, golden filigree hairline + ember tip, frosted vertical glass reflection, 3D receding poetic echo, continuous steadicam one-take camera transitions, and 8 procedural A24 dark-luxury atmospheric worlds (forbidden-love / winter cinema motif) using Python + OpenCV + NumPy Float32 + Pillow + FFmpeg. Use whenever the user asks for a poetic non-coding lyric video, single-line spotlight sweeping lyric animation, romantic literary serif one-take lyric reel, or to customize Gainmotion Skill #03.
+description: Create 60 fps vertical (1080x1920, BT.709) one-take poetic spotlight lyric videos with literary serif typography (Garamond Regular + Italic, zero coding UI), a moving golden candlelight spotlight sweeping left-to-right synced strictly per word, golden filigree hairline + ember tip, frosted vertical glass reflection, 3D receding poetic echo, continuous steadicam one-take camera transitions, and 21 procedural A24 dark-luxury atmospheric worlds (13 universal lyric-reactive worlds + 8 classic winter/palace cinema worlds) switching dynamically to match every lyric shift using Python + OpenCV + NumPy Float32 + Pillow + FFmpeg. Use whenever the user asks for a poetic non-coding lyric video, single-line spotlight sweeping lyric animation, romantic literary serif one-take lyric reel, or to customize Gainmotion Skill #03.
 metadata:
   skill_id: "03"
   author: FenomanSKY
-  version: "1.0.0"
+  version: "1.1.0"
   repository: https://github.com/FenomanSKY/Gainmotion
   category: motion-text
 ---
 
-<!-- [Modified by Gemini - 2026-12-03] Gainmotion Skill #03 — Portable Multi-Agent Contract -->
+<!-- [Modified by Gemini - 2026-12-04] Gainmotion Skill #03 — Portable Multi-Agent Contract (21 Lyric-Reactive Worlds + Song-First Intake) -->
 # Skill #03 — Poetic Spotlight Lyric (`poetic-spotlight-lyric`)
 
 This skill produces **one-take literary cinema lyric videos** (`1080×1920`, `60 fps`, H.264 `yuv420p` BT.709, AAC `192k` `44.1 kHz` stereo) from any song excerpt and JSON manifest — **100% code-driven** with zero paid GUI editors, zero coding/IDE overlays, and zero static center frames.
@@ -20,7 +20,7 @@ This skill produces **one-take literary cinema lyric videos** (`1080×1920`, `60
 
 Read files relative to this skill folder (`skills/poetic-spotlight-lyric/`):
 
-1. **This file (`SKILL.md`)** — End-to-end 5-phase production workflow, literary serif ink roles, 8 atmospheric worlds, spotlight & one-take camera grammar, and hard QA gates.
+1. **This file (`SKILL.md`)** — End-to-end song-first intake & 5-phase production workflow, literary serif ink roles, 21 procedural A24 atmospheric worlds (`13` universal lyric-reactive + `8` classic), spotlight & one-take camera grammar, and hard QA gates.
 2. **`references/MOTION_PHYSICS_CHEATSHEET.md`** — Self-contained spring steadicam physics, spotlight Hermite feathering rules, in-place NumPy compositor discipline, and anti-static QA standards.
 3. **`DEPENDENCIES_AND_STACK.md`** — Full rendering stack, cross-platform literary serif font auto-discovery, and supporting skills inventory.
 4. **`FRAME_BY_FRAME_ANALYSIS.md`** — Measured HEX palette, Garamond typography & italic overhang kerning math, spotlight & filigree geometry, and 8-world A24 bokeh staging choreography.
@@ -51,9 +51,29 @@ Read files relative to this skill folder (`skills/poetic-spotlight-lyric/`):
 
 ---
 
-## 2. Procedural A24 Dark-Luxury Atmospheric Worlds (`bg_scenes`)
+## 2. Procedural A24 Dark-Luxury Atmospheric Worlds (`bg_scenes` — 21 Built-In Worlds)
 
-Compose continuous multi-act storytelling behind the single-line poetry by layering overlapping `bg_scenes` entries (`fade_in` / `fade_out` `0.8–1.2 s` cross-dissolves):
+> **Dynamic Lyric-Reactive Background Law:** Never linger statically on one background for too long, and never reuse winter/holiday backdrops (such as `estate_christmas_courtyard` or `winter_snowfall`) for unrelated songs. Choreograph overlapping `bg_scenes` transitions **every `2.5–5.0 s`** (`fade_in` / `fade_out` `0.65–0.90 s` cross-dissolves) so every lyrical shift, situation, condition, and emotional mood transitions seamlessly into a matching world. If a song calls for unique imagery beyond the 21 built-in worlds, extend `engine/poetic_bg_extended.py` modularly.
+
+### A. 13 Universal Lyric-Reactive Worlds (`engine/poetic_bg_extended.py`)
+
+| Scene Type | Visual Atmosphere & Symbolic Role | Key Optional `params` |
+| :--- | :--- | :--- |
+| `rainy_window_solitude` | Midnight rain-streaked glass pane, glistening sliding raindrops, diagonal glass sheen, and out-of-focus city bokeh for solitude/longing openings. | — |
+| `twilight_ocean_drift` | Rolling moonlit twilight ocean swells with horizontal moonlight shimmer and two distant swaying ship lanterns on the horizon. | — |
+| `gathering_storm_horizon` | Brooding dark indigo storm cloud billows, distant forked sheet-lightning glow, rising amber horizon tension, and silhouetted mountain ridge before chorus drops. | — |
+| `golden_rain_confession` | Backlit champagne-amber cinema rain streaks catching warm upper-right sunlight with subtle center-band readability contrast. | — |
+| `floating_sky_lanterns` | Layered 3D parallax warm paper sky lanterns (rounded dome silhouettes with glowing candle wicks) rising gently into velvet indigo night (also works as a layered overlay on finales). | — |
+| `misty_bridge_distance` | Receding perspective bridge rails and warm sodium lampposts in twilight fog with two natural rim-lit silhouettes standing apart on opposite sides. | — |
+| `crimson_pulse_ember_field` | Deep crimson-velvet radial mood with concentric RMS-reactive acoustic longing ripples and rising copper-gold embers. | `period` (default `1.55`) |
+| `sunbreak_cloud_rays` | Parting dark storm cloud banks with silver-gold rim lining pierced by volumetric diagonal golden crepuscular god-rays. | — |
+| `midnight_city_bokeh_rush` | Wong Kar-Wai nocturnal city skyline silhouette with blurred warm apartment windows, gliding traffic/neon bokeh orbs, and wet-asphalt reflections. | — |
+| `starlit_constellation_sky` | Deep indigo diagonal Milky Way nebula wash, delicate golden constellation hairlines, twinkling starfield, and arcing golden shooting stars. | — |
+| `stormy_lighthouse_waves` | Silhouetted sea-cliff lighthouse sweeping a volumetric golden searchlight beam across crashing moonlit ocean swells. | — |
+| `aurora_horizon_swell` | Silky organic sweeping emerald-teal, violet, and gold northern lights ribbon drapes rippling above layered alpine mountain ridges. | — |
+| `united_silhouettes_dawn` | Radiant golden-rose sunrise orb with cross-flare over organic shimmering water and two solid rim-lit silhouettes standing together holding hands cleanly below the `y=0.65` footer. | `dawn_lift` (default `0.5`) |
+
+### B. 8 Classic Winter & Palace Cinema Worlds (`engine/poetic_bg.py`)
 
 | Scene Type | Visual Atmosphere & Symbolic Role | Key Optional `params` |
 | :--- | :--- | :--- |
@@ -73,6 +93,13 @@ Compose continuous multi-act storytelling behind the single-line poetry by layer
 ## 3. Five-Phase Execution Workflow
 
 Run all engine commands from `engine/` inside this skill folder (`skills/poetic-spotlight-lyric/engine/`).
+
+### Phase 0 — Song-First Interactive Intake *(When Invoked Directly Without Full Details)*
+If the user invokes `/poetic-spotlight-lyric` (or `$poetic-spotlight-lyric`) directly without already supplying their song and asset choices (and did not come through `/gainmotion`), run **two quick sequential steps** in the user's language (using `AskUserQuestion` / `ask_question` or a numbered menu; skip anything already answered):
+1. **Song Source First:** Ask whether to **use their own song** *(local audio path, YouTube/TikTok link, or song title + optional timestamp segment)* or **let AI choose a fitting song** *(AI proposes 2–3 tracks suited to romantic/poetic one-take serif storytelling and waits for approval)*. Analyze the chosen song's lyrics, narrative imagery, and emotional turns BEFORE designing backgrounds.
+2. **Song-Adaptive Worlds & Assets Second:** Confirm the creative assets tailored strictly to the requested song:
+   - **Background Choreography:** **Dynamic Lyric-Reactive Worlds (`2.5–5.0 s` transitions)** across the 21 built-in A24 worlds *(Recommended — matches every phrase's situation and mood, never lingers statically on one scene, and never uses holiday props for non-holiday songs)* vs **Minimalist Mood Palette** (3–5 tight worlds).
+   - **Structure:** Full Highlight (`25–50 s` with reflection, 5-layer 3D echo & symmetric finale) vs Short Hook (`15–20 s`).
 
 ### Phase 1 — Verify Environment & Engine Genericity
 ```bash

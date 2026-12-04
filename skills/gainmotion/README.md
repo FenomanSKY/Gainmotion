@@ -1,28 +1,30 @@
-<!-- [Modified by Gemini - 2026-12-04] Human Overview for Gainmotion Interactive Studio Launcher (/gainmotion) -->
+<!-- [Modified by Gemini - 2026-12-04] Human Overview for Gainmotion Interactive Studio Launcher (/gainmotion) — 3-Step Song-First Creation Flow -->
 # Skill #00 — Gainmotion Interactive Launcher (`gainmotion`)
 
-> **One shortcut (`/gainmotion` or `$gainmotion`) to browse both Gainmotion categories (`Motion Text` & `Preset Edit`), pick a visual style (`#01`–`#05`), customize edit options via interactive choices, and launch the matching rendering engine automatically.**
+> **One shortcut (`/gainmotion` or `$gainmotion`) for Gainmotion's 3-step song-first creation workflow: (1) pick your category & skill (`#01`–`#05`), (2) pick your song source (your own song vs AI-selected song), and (3) adapt visuals to the song's lyrics/mood and pick the assets to use — then launch the matching rendering engine automatically.**
 
 ---
 
-## How the Interactive Flow Works
+## How the 3-Step Song-First Flow Works
 
 ```text
 User invokes:  /gainmotion  (or $gainmotion in Codex)
       │
-      ├─► Step 1 · Pick Category
-      │     ├── Category 1: Motion Text (text & lyric-focused kinetic videos)
-      │     └── Category 2: Preset Edit (portrait, footage & social-UI montage presets)
+      ├─► Step 1 · Pick Category & Skill First
+      │     ├── Category 1: Motion Text -> #01 motion-text | #02 vscode-oled-lyric | #03 poetic-spotlight-lyric | #04 os-world-lyric
+      │     └── Category 2: Preset Edit -> #05 social-ui-edit (and any future #06+ presets)
       │
-      ├─► Step 2 · Pick Visual Style / Preset
-      │     ├── Motion Text -> #01 motion-text | #02 vscode-oled-lyric | #03 poetic-spotlight-lyric | #04 os-world-lyric
-      │     └── Preset Edit -> #05 social-ui-edit (and any future #06+ presets)
+      ├─► Step 2 · Choose Song Source (Before Visual Mood or Assets!)
+      │     ├── Option A: Use your own song (local file, YouTube/TikTok link, or song title + optional timestamp)
+      │     └── Option B: Let AI choose a fitting song (AI proposes 2-3 tracks for approval)
+      │           └─► Analyzes lyrics, emotional arc, imagery, tempo & vocal peaks
       │
-      ├─► Step 3 · Quick Customization Intake (1 concise pass)
-      │     └── Preset length, media mix (photos vs photos+clips), cutout option, aspect ratio, mood/language
+      ├─► Step 3 · Song-Adaptive Visual Direction & Asset Selection
+      │     ├── Adapts backgrounds, props, color mood, symbols, code/UI copy & pacing strictly to the song
+      │     └── Confirms skill-specific assets (coding language / dynamic worlds / custom sprites / photos+clips & cutout)
       │
-      └─► Step 4 · Automatic Handoff
-            └── Loads skills/<chosen-slug>/SKILL.md -> Previews -> Visual QA -> 60 fps BT.709 MP4
+      └─► Step 4 · Automatic Handoff & Verified Production
+            └── Loads skills/<chosen-slug>/SKILL.md -> Previews -> Visual Inspection -> 60 fps BT.709 MP4 -> Full QA
 ```
 
 ---
@@ -57,5 +59,5 @@ npx skills add FenomanSKY/Gainmotion --skill gainmotion
 
 ## Contents
 
-- **[`SKILL.md`](SKILL.md)** — Interactive launcher & routing contract (`name: gainmotion`, `category: router`).
-- **[`references/CATALOG_MAP.md`](references/CATALOG_MAP.md)** — Self-contained capability & intake map for all Gainmotion skills (`#01`–`#05`).
+- **[`SKILL.md`](SKILL.md)** — Interactive launcher & 3-step song-first routing contract (`name: gainmotion`, `category: router`).
+- **[`references/CATALOG_MAP.md`](references/CATALOG_MAP.md)** — Self-contained capability, song-adaptation & asset-intake map for all Gainmotion skills (`#01`–`#05`).

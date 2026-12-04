@@ -66,6 +66,14 @@ Convert spoken/sung lyrics into syntactically valid, emotionally expressive Java
 
 All engine commands run from `engine/` inside this skill folder (`skills/motion-text/engine/`).
 
+### Phase 0 — Song-First Interactive Intake *(When Invoked Directly Without Full Details)*
+If the user invokes `/motion-text` (or `$motion-text`) directly without already supplying their song and asset choices (and did not come through `/gainmotion`), run **two quick sequential steps** in the user's language (using `AskUserQuestion` / `ask_question` or a numbered menu; skip anything already answered):
+1. **Song Source First:** Ask whether to **use their own song** *(local audio path, YouTube/TikTok link, or song title + optional timestamp segment)* or **let AI choose a fitting song** *(AI proposes 2–3 tracks matching VSCode 3D kinetic code-poetry and waits for approval)*. Analyze the chosen song's lyrics, emotional arc, and vocal peaks before choosing visual motifs.
+2. **Song-Adaptive Assets & Options Second:** Confirm the assets and creative direction tailored strictly to the requested song:
+   - **Code Language:** `TypeScript / JavaScript` *(Recommended)*, `Python`, `Rust`, or `Go` — transpile the song's real lyrics into matching poetic code metaphors.
+   - **Color Theme:** Auto-adapt palette to the song's emotion *(Recommended)*, or pick `obsidian_crimson`, `tokyo_midnight`, or `cyber_emerald`.
+   - **Structure & Effects:** Full Highlight (`25–45 s`, with `autocomplete` / `reflection` / `echo_tunnel` + `bokeh_orb` aligned to this song's climax) vs Short Hook (`15–20 s`).
+
 ### Phase 1 — Verify Environment & Engine Portability
 ```bash
 pip install -r engine/requirements.txt

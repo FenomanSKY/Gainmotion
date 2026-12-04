@@ -68,6 +68,14 @@ Transform sung lyrics into idiomatic, readable code (`rust`, `typescript`, `pyth
 
 Run all engine commands from `engine/` inside this skill folder (`skills/vscode-oled-lyric/engine/`).
 
+### Phase 0 — Song-First Interactive Intake *(When Invoked Directly Without Full Details)*
+If the user invokes `/vscode-oled-lyric` (or `$vscode-oled-lyric`) directly without already supplying their song and asset choices (and did not come through `/gainmotion`), run **two quick sequential steps** in the user's language (using `AskUserQuestion` / `ask_question` or a numbered menu; skip anything already answered):
+1. **Song Source First:** Ask whether to **use their own song** *(local audio path, YouTube/TikTok link, or song title + optional timestamp segment)* or **let AI choose a fitting song** *(AI proposes 2–3 tracks suited to macro-OLED VS Code lyric storytelling and waits for approval)*. Analyze the song's lyrics, conflict/climax words, and tempo before authoring IDE details.
+2. **Song-Adaptive IDE Assets & Options Second:** Confirm the assets and coding direction tailored strictly to the requested song:
+   - **Coding Language:** `Rust` *(Recommended)*, `TypeScript`, `Python`, or `Go` — adapt filename, workspace name, red-squiggle words, 3-item IntelliSense candidates, and Integrated Terminal outro logs directly to the song's lyrics and mood.
+   - **Target Frame Rate:** `60 fps` *(Recommended)* or `120 fps` ultra-smooth OLED capture.
+   - **Theme:** Auto-matched to the song (`vscode_neon_dark` vs `tokyo_night_oled`).
+
 ### Phase 1 — Verify Environment & Engine Genericity
 ```bash
 pip install -r engine/requirements.txt

@@ -81,7 +81,7 @@ See [`shared/reference-skills/READING_GUIDE.md`](shared/reference-skills/READING
 ```text
 /gainmotion
 ```
-*(Opens an interactive category & style picker: choose `Motion Text` `#01–#04` or `Preset Edit` `#05`, select your edit options in one pass, and launch automatically. Calling `/social-ui-edit` bare also opens a built-in Phase 0 preset picker.)*
+*(Runs Gainmotion's 3-step song-first creation workflow: **(1)** pick `Motion Text` `#01–#04` or `Preset Edit` `#05`, **(2)** choose your own song or let AI suggest a fitting song, and **(3)** adapt visuals/backgrounds/copy strictly to that song and select the assets to use. Calling any individual skill `#01`–`#05` bare also triggers its built-in Phase 0 Song-First intake.)*
 
 ### Category 1 — Motion Text (`motion-text`)
 ```text

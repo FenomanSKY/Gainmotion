@@ -58,6 +58,13 @@ Read files relative to this skill folder (`skills/os-world-lyric/`):
 
 Run all commands from the repository root or `skills/os-world-lyric/engine/`.
 
+### Phase 0 — Song-First Interactive Intake *(When Invoked Directly Without Full Details)*
+If the user invokes `/os-world-lyric` (or `$os-world-lyric`) directly without already supplying their song and asset choices (and did not come through `/gainmotion`), run **two quick sequential steps** in the user's language (using `AskUserQuestion` / `ask_question` or a numbered menu; skip anything already answered):
+1. **Song Source First:** Ask whether to **use their own song** *(local audio path, YouTube/TikTok link, or song title + optional timestamp segment)* or **let AI choose a fitting song** *(AI proposes 2–3 tracks matching the 10-scene interactive OS world arc and waits for approval)*. Analyze the chosen song's true emotional meaning, imagery, and climax beats first.
+2. **Song-Adaptive World Assets & Options Second:** Confirm the visual assets and format tailored strictly to the requested song:
+   - **Cover & Symbolic Sprites:** **Procedural / AI-crafted song-matched art** *(Recommended — zero external assets needed; all 10 OS apps, VS Code function names, iMessage replies, Pages stationery, Vinyl cover, Calendar date, Control Center sliders, Symbolic Poster & Lock Screen custom-adapted to the song)* vs **User-supplied custom assets** *(album cover image and/or custom PNG overrides for `heart`/symbol, `petal`, `pair`, etc.)*.
+   - **Output Canvas:** `1:1` (`1080×1080`, 60 fps) *(Recommended)*, `9:16` (`1080×1920`), or `16:9` (`1920×1080`).
+
 ### Phase 1 — Install Dependencies & Verify OpenGL 3.3 Engine
 ```bash
 pip install -r skills/os-world-lyric/engine/requirements.txt

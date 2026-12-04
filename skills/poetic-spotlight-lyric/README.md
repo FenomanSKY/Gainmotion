@@ -1,7 +1,7 @@
-<!-- [Modified by Gemini - 2026-12-03] Human Overview & Quick Start for Skill #03 (poetic-spotlight-lyric) -->
+<!-- [Modified by Gemini - 2026-12-04] Human Overview & Quick Start for Skill #03 (poetic-spotlight-lyric, 21 Lyric-Reactive Worlds + Song-First Flow) -->
 # Skill #03 — Poetic Spotlight Lyric (`poetic-spotlight-lyric`)
 
-> **One-take literary cinema lyric videos (`1080×1920`, `60 fps`, BT.709): supersampled Garamond Regular + Italic typography, moving golden candlelight spotlight sweeping rightward word-by-word, filigree hairline + ember tip, frosted glass reflection, 3D poetic echo, and 8 procedural A24 dark-luxury atmospheric worlds — 100% code-driven with zero coding UI.**
+> **One-take literary cinema lyric videos (`1080×1920`, `60 fps`, BT.709): supersampled Garamond Regular + Italic typography, moving golden candlelight spotlight sweeping rightward word-by-word, filigree hairline + ember tip, frosted glass reflection, 3D poetic echo, and 21 procedural A24 dark-luxury atmospheric worlds (13 universal lyric-reactive worlds + 8 classic winter/palace worlds) switching dynamically to match every lyric's situation and mood — 100% code-driven with zero coding UI.**
 
 ![Skill #03 — Poetic Spotlight Lyric Hero Preview](showcase/preview_hero.jpg)
 
@@ -14,7 +14,7 @@
 | **Catalog ID** | **`#03`** |
 | **Skill Slug (`SKILL.md` name)** | `poetic-spotlight-lyric` |
 | **Claude Code Command** | `/gainmotion:poetic-spotlight-lyric` |
-| **Contents** | Literary serif typography (Garamond Regular + Italic with italic overhang kerning), 4 emotional ink roles (`base`, `emphasis`, `heartache`, `whisper`), seamless Hermite-feathered moving golden spotlight + tapered filigree hairline + ember point, frosted vertical mirror reflection, 5-layer 3D receding poetic echo, critically damped 3D one-take steadicam camera rig, and 8 procedural A24 dark-luxury atmospheric worlds (`bg_scenes`). |
+| **Contents** | Literary serif typography (Garamond Regular + Italic with italic overhang kerning), 4 emotional ink roles (`base`, `emphasis`, `heartache`, `whisper`), seamless Hermite-feathered moving golden spotlight + tapered filigree hairline + ember point, frosted vertical mirror reflection, 5-layer 3D receding poetic echo, critically damped 3D one-take steadicam camera rig, and **21 procedural A24 dark-luxury atmospheric worlds** (`13` universal lyric worlds in `poetic_bg_extended.py` + `8` classic winter/palace worlds in `poetic_bg.py`) supporting rapid `2.5–5.0 s` lyric-reactive scene transitions. |
 | **Output** | Vertical **`1080×1920` · `60 fps` · H.264 BT.709 · AAC 192k** MP4 ([showcase video](showcase/merry_christmas_poetic_sample.mp4), `33.50 s`, `27.60 MB`), [6-panel hero preview](showcase/preview_hero.jpg), [2 fps contact sheet](showcase/qa_sheet_2fps.jpg), three 10 fps micro-strips, and [full QA report](showcase/QA_REPORT.md). |
 | **Purpose** | Create romantic, film-grade one-take lyric reels without code/IDE chrome — ideal for ballads, forbidden-love storytelling, winter cinema edits, and poetic spoken-word shorts driven entirely by a portable JSON manifest. |
 | **Engine / Platform** | **100% code-driven (zero paid GUI):** Python 3 + 3D Pinhole Homography (`OpenCV`) + `NumPy` Float32 Optical Bloom & Procedural Bokeh + `Pillow`/FreeType (`2.6×` supersampled serif) + `FFmpeg` BT.709. |
@@ -38,7 +38,7 @@ See **[`showcase/QA_REPORT.md`](showcase/QA_REPORT.md)** for full `ffprobe` dump
 
 ## Reading Order
 
-1. **[`SKILL.md`](SKILL.md)** — Executable AI agent contract, 5-phase pipeline, ink roles, and 8 atmospheric worlds.
+1. **[`SKILL.md`](SKILL.md)** — Executable AI agent contract, song-first intake & 5-phase pipeline, ink roles, and 21 atmospheric worlds (`13` universal lyric-reactive + `8` classic).
 2. **[`references/MOTION_PHYSICS_CHEATSHEET.md`](references/MOTION_PHYSICS_CHEATSHEET.md)** — Self-contained steadicam physics, Hermite spotlight feathering, and anti-static QA cheatsheet.
 3. **[`DEPENDENCIES_AND_STACK.md`](DEPENDENCIES_AND_STACK.md)** — Runtime dependencies, cross-OS literary serif font discovery, and supporting playbooks.
 4. **[`FRAME_BY_FRAME_ANALYSIS.md`](FRAME_BY_FRAME_ANALYSIS.md)** — Optical palette, typographic geometry, camera framing math, and 8-world choreography.
