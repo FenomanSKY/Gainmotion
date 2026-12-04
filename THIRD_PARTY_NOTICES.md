@@ -1,9 +1,9 @@
-<!-- [Modified by Gemini - 2026-12-03] Third-Party Licenses and Open-Source Readiness Checklist (Skill #01, #02, #03 & #04) -->
+<!-- [Modified by Gemini - 2026-12-04] Third-Party Licenses and Open-Source Readiness Checklist (Motion Text #01–#04 & Preset Edit #05) -->
 # Third-Party Notices & Media Copyright Checklist
 
 All original code, engines, scripts, and documentation authored in **Gainmotion** are licensed under the **[MIT License](LICENSE)**.
 
-This file tracks external libraries, referenced methodologies, and showcase media notes to keep Gainmotion legally clean when transitioning from a **private** repository to a **public** open-source release.
+This file tracks external libraries, referenced methodologies, and showcase media notes to keep Gainmotion legally clean for open-source distribution.
 
 ---
 
@@ -11,12 +11,12 @@ This file tracks external libraries, referenced methodologies, and showcase medi
 
 | Dependency | License | Usage |
 | :--- | :--- | :--- |
-| **Python 3** | PSF License | Core runtime for Skill `#01` (`motion-text`), Skill `#02` (`vscode-oled-lyric`), Skill `#03` (`poetic-spotlight-lyric`), Skill `#04` (`os-world-lyric`), installer, and QA scripts |
-| **ModernGL (`moderngl`)** | MIT | Hardware-accelerated OpenGL 3.3 Core standalone perspective compositor, transition shaders, and 6× subframe shutter resolve for Skill `#04` (`os-world-lyric`) |
-| **NumPy** | BSD-3-Clause | Optical bloom, procedural bokeh worlds, affine/homography transforms, OLED sub-pixel modulation, print gradients, vinyl specular fields, and audio RMS envelopes |
-| **OpenCV (`opencv-python`)** | Apache-2.0 | 3D perspective warping (`warpPerspective`), analytical DOF (`blendLinear`), Gaussian blur, directional motion blur, and QA contact-sheet / smoothness auditing |
-| **Pillow (`PIL`)** | HPND (MIT-style) | HiDPI FreeType monospace, literary serif (Garamond Regular/Italic), native macOS/iOS app chrome plates, procedural artwork, and labeled QA contact sheets |
-| **FFmpeg** | LGPL / GPL (invoked as external CLI binary only) | Video encoding (`libx264` BT.709), audio limiting/muxing (`aac`), and frame extraction |
+| **Python 3** | PSF License | Core runtime for all `Motion Text` skills (`#01–#04`), `Preset Edit` skills (`#05 social-ui-edit`), installer, and QA scripts |
+| **ModernGL (`moderngl`) & `glcontext`** | MIT | Hardware-accelerated OpenGL 3.3 Core standalone perspective compositor, transition shaders (`page-peel`, `iris-spin`, `warmGrade`), GL screen-space scissoring, and 4×–6× subframe shutter resolve for `#04 os-world-lyric` and `#05 social-ui-edit` |
+| **NumPy** | BSD-3-Clause | Optical bloom, procedural bokeh worlds, diffraction rainbow CD-R textures, affine/homography transforms, OLED sub-pixel modulation, vinyl specular fields, and audio RMS envelopes |
+| **OpenCV (`opencv-python`)** | Apache-2.0 | 3D perspective warping (`warpPerspective`), analytical DOF (`blendLinear`), frame-addressed MP4/WebM video decoding (`media.py`), Gaussian/motion blur, and QA contact-sheet / smoothness auditing |
+| **Pillow (`PIL`)** | HPND (MIT-style) | HiDPI FreeType monospace, literary serif, native macOS/iOS app chrome plates, 3D beveled glass lettering, UI icons, procedural CD-R artwork, and labeled QA contact sheets |
+| **FFmpeg** | LGPL / GPL (invoked as external CLI binary only) | Video encoding (`libx264` BT.709), audio limiting/muxing (`aac`), duration probing, and frame extraction |
 | **Faster-Whisper** *(optional)* | MIT | Optional local word-level vocal timestamp extraction in `shared/tools/extract_audio_features.py` |
 
 ---
@@ -33,16 +33,17 @@ This file tracks external libraries, referenced methodologies, and showcase medi
 
 ---
 
-## 3. Mandatory Pre-Public Media Copyright Notice
+## 3. Mandatory Showcase Media Copyright & Attribution Notice
 
-> **IMPORTANT — Showcase Audio Notice (Before Distributing as Public Open-Source)**
+> **IMPORTANT — Showcase Media Notice (Commercial Audio Excerpts & CC-BY Visuals)**
 >
 > The following showcase videos currently contain short excerpts of commercial copyrighted music used strictly for R&D benchmarking and reference fidelity testing:
 > 1. [`skills/motion-text/showcase/about_you_sample.mp4`](skills/motion-text/showcase/about_you_sample.mp4) — 29.0 s excerpt (*The 1975 — About You*).
 > 2. [`skills/vscode-oled-lyric/showcase/shape_of_my_heart_sample.mp4`](skills/vscode-oled-lyric/showcase/shape_of_my_heart_sample.mp4) — 40.95 s excerpt (*Backstreet Boys — Shape of My Heart*).
 > 3. [`skills/poetic-spotlight-lyric/showcase/merry_christmas_poetic_sample.mp4`](skills/poetic-spotlight-lyric/showcase/merry_christmas_poetic_sample.mp4) — 33.50 s excerpt (*Bleachers — Merry Christmas, Please Don't Call*).
 > 4. [`skills/os-world-lyric/showcase/perfection_sample.mp4`](skills/os-world-lyric/showcase/perfection_sample.mp4) — 53.60 s excerpt (*BBIBEEB — Perfection | Sempurna English Version*).
+> 5. [`skills/social-ui-edit/showcase/somebody_to_you_sample.mp4`](skills/social-ui-edit/showcase/somebody_to_you_sample.mp4) — 30.20 s excerpt (*The Vamps feat. Demi Lovato — Somebody To You*); portrait photographs and short public appearance video clips of **Jang Won-young** used inside the showcase render are sourced from **Wikimedia Commons under Creative Commons Attribution (`CC-BY`) licenses** (raw source portraits/clips are not redistributed in this repository).
 >
-> **Before distributing this repository publicly as open-source showcase media:**
-> 1. Replace all four showcase MP4s with new showcases rendered using **100% royalty-free / CC0 / original audio** (and update the corresponding manifests in `skills/*/engine/songs/`).
+> **For unrestricted public open-source distribution of showcase media:**
+> 1. Replace the showcase MP4s above with showcases rendered using **100% royalty-free / CC0 / original audio** (and update the corresponding manifests in `skills/*/engine/songs/`).
 > 2. Rewrite Git history (e.g., fresh orphan commit or `git filter-repo`) if you want to ensure no copyrighted audio binary remains in public Git history.

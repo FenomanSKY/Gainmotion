@@ -1,0 +1,48 @@
+{
+  "ffprobe": {
+    "width": 1440,
+    "height": 1080,
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "color_transfer": "bt709",
+    "color_primaries": "bt709",
+    "video_codec": "h264",
+    "video_duration": "30.200000",
+    "audio_codec": "aac",
+    "audio_sample_rate": "44100",
+    "audio_channels": 2,
+    "audio_duration": "30.200000",
+    "format_duration": "30.200000",
+    "size_bytes": "20784232"
+  },
+  "metrics_10fps": {
+    "sample_fps": 10.0,
+    "frames": 302,
+    "full": {
+      "mean_diff": 19.2756,
+      "near_static_pct": 9.97,
+      "mean_jerk": 18.1047
+    },
+    "center": {
+      "mean_diff": 25.4557,
+      "near_static_pct": 8.97,
+      "mean_jerk": 19.189
+    }
+  },
+  "metrics_30fps": {
+    "sample_fps": 30.0,
+    "frames": 906,
+    "full": {
+      "mean_diff": 9.6225,
+      "near_static_pct": 13.7,
+      "mean_jerk": 5.3881
+    },
+    "center": {
+      "mean_diff": 13.4717,
+      "near_static_pct": 13.04,
+      "mean_jerk": 6.6737
+    }
+  }
+}

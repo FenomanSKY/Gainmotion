@@ -6,7 +6,7 @@ metadata:
   author: FenomanSKY
   version: "1.0.0"
   repository: https://github.com/FenomanSKY/Gainmotion
-  category: motion-graphics
+  category: motion-text
 ---
 
 <!-- [Modified by Gemini - 2026-12-02] Gainmotion Skill #01 — Portable Multi-Agent Contract -->

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# [Modified by Gemini - 2026-12-02] Cross-platform multi-agent skill installer for Gainmotion
+# [Modified by Gemini - 2026-12-04] Cross-platform multi-agent skill installer for Gainmotion (added --category motion-text|preset-edit & --list)
 """
 Install Gainmotion skills into Claude Code, Codex, Cursor, Gemini/Antigravity,
 OpenCode, Hermes, or any custom Agent Skills directory.
@@ -8,13 +8,17 @@ Zero external dependencies (Python standard library only).
 
 Examples:
   python scripts/install.py --agent claude
+  python scripts/install.py --agent claude --category motion-text
+  python scripts/install.py --agent claude --category preset-edit
   python scripts/install.py --agent claude --project /path/to/my-repo
   python scripts/install.py --agent all --mode copy
   python scripts/install.py --agent claude --include-shared --dry-run
+  python scripts/install.py --list
 """
 import argparse
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -24,18 +28,45 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = REPO_ROOT / "skills"
 SHARED_SKILLS_DIR = REPO_ROOT / "shared" / "reference-skills"
+VALID_CATEGORIES = ("motion-text", "preset-edit")
 
 
-def discover_skills(include_shared: bool = False) -> dict[str, Path]:
-    found: dict[str, Path] = {}
+def parse_skill_metadata(skill_dir: Path) -> dict[str, str]:
+    """Read skill_id and category from SKILL.md YAML frontmatter using stdlib only."""
+    meta = {"skill_id": "99", "category": "shared"}
+    skill_md = skill_dir / "SKILL.md"
+    if not skill_md.is_file():
+        return meta
+    text = skill_md.read_text(encoding="utf-8", errors="ignore")
+    if not text.startswith("---"):
+        return meta
+    parts = text.split("---", 2)
+    if len(parts) < 3:
+        return meta
+    fm = parts[1]
+    id_match = re.search(r'^\s*skill_id:\s*["\']?([^"\'\r\n]+)["\']?\s*$', fm, re.MULTILINE)
+    cat_match = re.search(r'^\s*category:\s*["\']?([^"\'\r\n]+)["\']?\s*$', fm, re.MULTILINE)
+    if id_match:
+        meta["skill_id"] = id_match.group(1).strip()
+    if cat_match:
+        meta["category"] = cat_match.group(1).strip()
+    return meta
+
+
+def discover_skills(include_shared: bool = False) -> dict[str, dict]:
+    found: dict[str, dict] = {}
     if SKILLS_DIR.is_dir():
+        entries = []
         for child in sorted(SKILLS_DIR.iterdir()):
             if child.is_dir() and (child / "SKILL.md").is_file():
-                found[child.name] = child
+                meta = parse_skill_metadata(child)
+                entries.append((meta["skill_id"], child.name, child, meta["category"]))
+        for sid, name, path, cat in sorted(entries, key=lambda x: (x[0], x[1])):
+            found[name] = {"path": path, "skill_id": sid, "category": cat}
     if include_shared and SHARED_SKILLS_DIR.is_dir():
         for child in sorted(SHARED_SKILLS_DIR.iterdir()):
             if child.is_dir() and (child / "SKILL.md").is_file():
-                found[child.name] = child
+                found[child.name] = {"path": child, "skill_id": "shared", "category": "shared"}
     return found
 
 
@@ -117,7 +148,7 @@ def install_one(src: Path, dst: Path, mode: str, force: bool, dry_run: bool) -> 
 
     dst.parent.mkdir(parents=True, exist_ok=True)
     if mode == "copy":
-        shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
+        shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store", ".runtime"))
         return f"COPY   {dst} <- {src}"
 
     # Symlink / Windows Directory Junction mode
@@ -130,7 +161,7 @@ def install_one(src: Path, dst: Path, mode: str, force: bool, dry_run: bool) -> 
         if res.returncode == 0:
             return f"LINK   {dst} -> {src}"
         # Fallback to copy if junctions are restricted
-        shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
+        shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store", ".runtime"))
         return f"COPY   {dst} <- {src} (junction fallback)"
     else:
         os.symlink(src, dst, target_is_directory=True)
@@ -148,9 +179,15 @@ def main() -> int:
         help="Target AI agent (default: claude).",
     )
     parser.add_argument(
+        "--category",
+        action="append",
+        choices=list(VALID_CATEGORIES),
+        help="Filter skills by Gainmotion category (repeatable: motion-text, preset-edit).",
+    )
+    parser.add_argument(
         "--skill",
         action="append",
-        help="Specific skill slug to install (repeatable). Defaults to all skills in skills/.",
+        help="Specific skill slug to install (repeatable). Defaults to all matching skills in skills/.",
     )
     parser.add_argument(
         "--include-shared",
@@ -169,6 +206,7 @@ def main() -> int:
         default="link",
         help="Install via symlink/junction ('link', default) or full file copy ('copy').",
     )
+    parser.add_argument("--list", action="store_true", help="List discovered skills grouped by category and exit.")
     parser.add_argument("--force", action="store_true", help="Overwrite existing skill directories.")
     parser.add_argument("--dry-run", action="store_true", help="Preview actions without modifying files.")
     args = parser.parse_args()
@@ -178,23 +216,44 @@ def main() -> int:
         print("No skills found in skills/.", file=sys.stderr)
         return 1
 
+    if args.list:
+        print("Gainmotion Skill Catalog:")
+        for cat in (*VALID_CATEGORIES, "shared"):
+            items = [(k, v) for k, v in available.items() if v["category"] == cat]
+            if not items:
+                continue
+            print(f"\n  [{cat}]")
+            for name, info in items:
+                print(f"    #{info['skill_id']}  {name}  ->  {info['path']}")
+        return 0
+
+    selected = dict(available)
+    if args.category:
+        allowed = set(args.category)
+        if args.include_shared:
+            allowed.add("shared")
+        selected = {k: v for k, v in selected.items() if v["category"] in allowed}
+
     if args.skill:
         missing = [s for s in args.skill if s not in available]
         if missing:
             print(f"Unknown skill(s): {', '.join(missing)}. Available: {', '.join(available)}", file=sys.stderr)
             return 1
         selected = {s: available[s] for s in args.skill}
-    else:
-        selected = available
+
+    if not selected:
+        print("No skills matched the requested filters.", file=sys.stderr)
+        return 1
 
     targets = resolve_target_dirs(args.agent, args.project)
-    print(f"Gainmotion Installer | mode={args.mode} | dry_run={args.dry_run}")
-    print(f"Skills ({len(selected)}): {', '.join(selected.keys())}")
+    cat_summary = ",".join(args.category) if args.category else "all"
+    print(f"Gainmotion Installer | category={cat_summary} | mode={args.mode} | dry_run={args.dry_run}")
+    print(f"Skills ({len(selected)}): " + ", ".join(f"{k} [{v['category']}]" for k, v in selected.items()))
     for agent_name, target_root in targets.items():
         print(f"\n[{agent_name}] -> {target_root}")
-        for skill_name, src_path in selected.items():
+        for skill_name, info in selected.items():
             dst_path = target_root / skill_name
-            print(" ", install_one(src_path, dst_path, args.mode, args.force, args.dry_run))
+            print(" ", install_one(info["path"], dst_path, args.mode, args.force, args.dry_run))
 
     print("\nDone.")
     return 0
