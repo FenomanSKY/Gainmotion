@@ -1,4 +1,4 @@
-<!-- [Modified by Gemini - 2026-12-04] Root Claude Code Instructions for Gainmotion (Motion Text #01–#04, #06 & Preset Edit #05) -->
+<!-- [Modified by Gemini - 2026-12-04] Root Claude Code Instructions for Gainmotion (Motion Text #01–#04, #06 & Preset Edit #05, #07) -->
 # CLAUDE.md — Gainmotion Repository Guide
 
 This file is automatically loaded by **Claude Code** when working inside the `Gainmotion` repository.
@@ -7,7 +7,7 @@ This file is automatically loaded by **Claude Code** when working inside the `Ga
 
 **Gainmotion** is a categorized, numbered collection of **code-driven motion-graphics skills**, **portable rendering engines**, **camera physics playbooks**, and **verified visual showcases** designed for Claude Code and other AI coding agents — split into two clear categories:
 1. **`Motion Text` (`motion-text`)** — Text- and lyric-driven kinetic video engines (`#01–#04`, `#06`).
-2. **`Preset Edit` (`preset-edit`)** — Portrait, footage, and social-UI edit preset engines (`#05+`).
+2. **`Preset Edit` (`preset-edit`)** — Portrait, footage, and social-UI edit preset engines (`#05`, `#07+`).
 
 - **Language Policy:** Everything in this repository — code, comments, documentation, manifests, and QA reports — must be written in **English**.
 - **License Policy:** This repository is governed by the **Gainmotion Source-Available Non-Resale License v1.0** (`LICENSE` — free to use for creating videos; strictly no resale, no paid bundling, and no paid SaaS hosting). Never copy GPL/AGPL source code into it. Keep all engine code portable with zero personal paths, credentials, or API keys.
@@ -20,7 +20,7 @@ All first-class skills live under `skills/<skill-slug>/` following the [Agent Sk
 
 | # | Skill Slug | Slash Command | Path | Summary |
 | :-: | :--- | :--- | :--- | :--- |
-| **`00`** | `gainmotion` | `/gainmotion` *(or `/gainmotion:gainmotion`)* | `skills/gainmotion/SKILL.md` | Interactive 3-step song-first studio launcher: (1) pick category & skill (`#01`–`#06`), (2) choose own song vs AI-selected song, (3) adapt visuals to the song's lyrics/mood and pick assets before routing to the target engine |
+| **`00`** | `gainmotion` | `/gainmotion` *(or `/gainmotion:gainmotion`)* | `skills/gainmotion/SKILL.md` | Interactive 3-step song-first studio launcher: (1) pick category & skill (`#01`–`#07`), (2) choose own song vs AI-selected song, (3) adapt visuals to the song's lyrics/mood and pick assets before routing to the target engine |
 
 ### Category 1 — Motion Text (`motion-text`)
 
@@ -37,6 +37,7 @@ All first-class skills live under `skills/<skill-slug>/` following the [Agent Sk
 | # | Skill Slug | Slash Command (Plugin) | Path | Summary |
 | :-: | :--- | :--- | :--- | :--- |
 | **`05`** | `social-ui-edit` | `/gainmotion:social-ui-edit` | `skills/social-ui-edit/SKILL.md` | 60 fps GPU-accelerated OpenGL 3.3 social-UI & portrait preset edit engine (11 phone/editorial templates, 38 frame-sampled transition curves, 2-stage cinema letterbox, GL-scissored 1-tile Library column reels, GLSL page-peel/iris/warmGrade, native JPG/MP4/WebM slots & 4× shutter blur) |
+| **`07`** | `cobalt-paper-pop` | `/gainmotion:cobalt-paper-pop` | `skills/cobalt-paper-pop/SKILL.md` | 60 fps GPU-accelerated OpenGL 3.3 Cobalt Paper-Pop & Y2K Polaroid preset edit engine (5 seamless acts: circular iris 3D Spotify card, kinetic cobalt band + helix + script pill, persistent 3D floating Polaroid gallery + zoom-out showcase, S-curve spline + 3-layer flicker headline, giant dual-line pan + halo-free GPU blue-bar white inversion, fluid PCHIP splines, 4× MSAA & 6× tent shutter) |
 
 Supporting cross-skill playbooks and utilities live in `shared/`:
 - `shared/reference-skills/READING_GUIDE.md` — Reading map for shared reference skills.
@@ -55,13 +56,14 @@ Before generating a video or modifying a skill:
 ## Essential Commands
 
 ```bash
-# Install Python dependencies for any skill (#01–#06)
+# Install Python dependencies for any skill (#01–#07)
 pip install -r skills/motion-text/engine/requirements.txt
 pip install -r skills/vscode-oled-lyric/engine/requirements.txt
 pip install -r skills/poetic-spotlight-lyric/engine/requirements.txt
 pip install -r skills/os-world-lyric/engine/requirements.txt
 pip install -r skills/social-ui-edit/engine/requirements.txt
 pip install -r skills/kinetic-3d-sculpture/engine/requirements.txt
+pip install -r skills/cobalt-paper-pop/engine/requirements.txt
 
 # Run the self-contained unit & genericity test suites
 python skills/motion-text/engine/test_engine.py
@@ -70,14 +72,16 @@ python skills/poetic-spotlight-lyric/engine/test_engine.py
 python skills/os-world-lyric/engine/test_engine.py
 python -I -B skills/social-ui-edit/engine/test_engine.py
 python -I -B skills/kinetic-3d-sculpture/engine/test_engine.py
+python -I -B skills/cobalt-paper-pop/engine/test_engine.py
 
-# Render quick preview stills for Skill #01–#06
+# Render quick preview stills for Skill #01–#07
 python skills/motion-text/engine/render.py --song skills/motion-text/engine/songs/about_you.json --preview 4.9 12.6 22.8 --out ./tmp_previews
 python skills/vscode-oled-lyric/engine/renderer.py --config skills/vscode-oled-lyric/engine/songs/shape_of_my_heart.json --preview-times 2.4,14.8,17.95,20.88,40.5 --preview-dir ./tmp_previews_oled
 python skills/poetic-spotlight-lyric/engine/render.py --song skills/poetic-spotlight-lyric/engine/songs/merry_christmas_poetic.json --preview 2.4 8.4 11.8 17.2 25.6 32.1 --preview-dir ./tmp_previews_poetic
 python skills/os-world-lyric/engine/render.py skills/os-world-lyric/engine/songs/perfection.json --previews ./tmp_previews_os
 python skills/social-ui-edit/engine/render.py ./my_edit.json --preview --only-frames 0.0 1.18 2.80 6.45 9.15 13.85 28.90 --frames-dir ./tmp_previews_social
 python skills/kinetic-3d-sculpture/engine/render.py --manifest skills/kinetic-3d-sculpture/engine/songs/somebody_to_you.json --previews ./tmp_previews_kinetic3d
+python -I skills/cobalt-paper-pop/engine/render.py --manifest skills/cobalt-paper-pop/engine/songs/template_preset.json --previews ./tmp_previews_cobalt --previews-only
 
 # Render a full 60 fps BT.709 MP4 (Skill #05 example)
 python skills/social-ui-edit/engine/render.py ./my_edit.json --output ./output_social_edit.mp4
@@ -97,4 +101,4 @@ python scripts/install.py --agent claude --category preset-edit --dry-run
 1. **Zero Static Center Frames (Motion Text) / Zero Blank & Checkerboard Frames (Preset Edit):** Verify `CENTER near_static < 1.0%` for text engines and `dark_frames == 0`, `white_frames == 0`, `clear_color_delta == 0` (zero checkerboard borders, zero gratuitous steady-UI shake) for preset edits.
 2. **Always Visually Inspect Contact Sheets:** Never declare a render finished without inspecting preview frames and the 2 fps contact sheet.
 3. **Never Claim Audio Was Heard:** AI agents verify audio numerically (peak dB, silence %, duration match) and must state that clearly.
-4. **Adding a New Skill (`#07`, ...):** Strictly follow `CONTRIBUTING_SKILLS.md`, assign `metadata.category` (`motion-text` or `preset-edit`), and keep all manifests (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.antigravity-plugin/`, `gemini-extension.json`, `README.md`, `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) synchronized.
+4. **Adding a New Skill (`#08`, ...):** Strictly follow `CONTRIBUTING_SKILLS.md`, assign `metadata.category` (`motion-text` or `preset-edit`), and keep all manifests (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.antigravity-plugin/`, `gemini-extension.json`, `README.md`, `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) synchronized.

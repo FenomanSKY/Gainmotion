@@ -26,7 +26,8 @@ skills/
 ├── os-world-lyric/           # Skill #04 [motion-text]
 ├── social-ui-edit/           # Skill #05 [preset-edit]
 ├── kinetic-3d-sculpture/     # Skill #06 [motion-text]
-└── <next-skill-slug>/        # Skill #07 [motion-text | preset-edit]
+├── cobalt-paper-pop/         # Skill #07 [preset-edit]
+└── <next-skill-slug>/        # Skill #08 [motion-text | preset-edit]
 ```
 
 ---

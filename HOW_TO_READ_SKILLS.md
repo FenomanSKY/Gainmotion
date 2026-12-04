@@ -10,7 +10,7 @@ This guide explains **how to read, combine, and execute** every skill inside **G
 | Category (`metadata.category`) | Focus | Included Skills | Primary Input |
 | :--- | :--- | :--- | :--- |
 | **Category 1 — Motion Text (`motion-text`)** | Text- & lyric-driven kinetic video engines (IDE code-poetry, OLED macro coding, literary spotlight cinema, interactive 3D OS worlds, zero-pause 3D kinetic typography sculptures) | `#01 motion-text`, `#02 vscode-oled-lyric`, `#03 poetic-spotlight-lyric`, `#04 os-world-lyric`, `#06 kinetic-3d-sculpture` | Audio excerpt + word-level lyrics JSON |
-| **Category 2 — Preset Edit (`preset-edit`)** | Portrait, footage & social-UI montage edit presets driven by frame-sampled transition curves | `#05 social-ui-edit` | Subject photos &/or short video clips + optional cutout PNG + audio/lyrics JSON |
+| **Category 2 — Preset Edit (`preset-edit`)** | Portrait, footage & social-UI montage edit presets driven by smooth curves and 3D GPU choreography | `#05 social-ui-edit`, `#07 cobalt-paper-pop` | Subject photos &/or short video clips + optional cutout PNG + audio/lyrics JSON |
 
 *(All skills live in a flat `skills/<slug>/SKILL.md` directory so `agentskills.io`, Claude Code plugins, and `npx skills add` work seamlessly; `scripts/install.py --category motion-text|preset-edit` filters automatically via `metadata.category`.)*
 
@@ -22,7 +22,7 @@ Every numbered skill in `skills/<slug>/` separates **creative grammar**, **motio
 
 | File | Primary Reader | What It Gives You |
 | :--- | :--- | :--- |
-| **`README.md`** | Human | High-level summary: Skill ID (`#01`–`#06`), Category, Contents, Output specs, Purpose, Showcase gallery, and Quick Start. |
+| **`README.md`** | Human | High-level summary: Skill ID (`#01`–`#07`), Category, Contents, Output specs, Purpose, Showcase gallery, and Quick Start. |
 | **`SKILL.md`** | AI Agent | The executable contract (`agentskills.io` standard): trigger description, `metadata.category`, step-by-step workflow, parameter rules, and hard QA gates. |
 | **`references/MOTION_PHYSICS_CHEATSHEET.md`** | AI Agent (standalone) | Concise camera/curve physics & anti-static/anti-jitter rules bundled directly inside the skill folder so `npx skills add` installs work self-contained. |
 | **`DEPENDENCIES_AND_STACK.md`** | Human & Agent | Exact rendering platform/engine (CPU OpenCV or OpenGL 3.3 GPU), Python/CLI dependencies, font discovery rules, and supporting tools. |
@@ -37,9 +37,9 @@ Every numbered skill in `skills/<slug>/` separates **creative grammar**, **motio
 ### For Humans (Understanding & Customizing a Skill in 5 Minutes)
 1. Pick your category (**Motion Text** or **Preset Edit**) from the **Categorized & Numbered Skill Catalog** in root [`README.md`](README.md).
 2. Open the skill's `README.md` and inspect `showcase/preview_hero.jpg` + the rendered `.mp4` showcase.
-3. Skim `DEPENDENCIES_AND_STACK.md` to confirm runtime requirements (Python + FFmpeg; OpenGL 3.3 driver for GPU skills `#04`, `#05`, and `#06`).
+3. Skim `DEPENDENCIES_AND_STACK.md` to confirm runtime requirements (Python + FFmpeg; OpenGL 3.3 driver for GPU skills `#04`, `#05`, `#06`, and `#07`).
 4. Read `FRAME_BY_FRAME_ANALYSIS.md` to understand *why* the lighting, typography, curves, and micro-details feel cinematic.
-5. Copy the starter template JSON (`engine/songs/template_song.json` or `engine/songs/template_edit.json`) to build your own video.
+5. Copy the starter template JSON (`engine/songs/template_song.json`, `engine/songs/template_edit.json`, or `engine/songs/template_preset.json`) to build your own video.
 
 ### For AI Agents (Claude Code, Codex, Cursor, Gemini, Hermes)
 1. **Load the Skill Contract First:** Read `skills/<slug>/SKILL.md` completely before touching any JSON or code.
@@ -63,7 +63,7 @@ Reference Video / Creative Concept
    │                     zero gratuitous UI shake, zero blank/checkerboard frames
    │
    ├─► [Code Engine Execution]  skills/<slug>/engine/
-   │        └─ Renders: CPU OpenCV/NumPy (#01–#03) or OpenGL 3.3 GPU (#04–#06)
+   │        └─ Renders: CPU OpenCV/NumPy (#01–#03) or OpenGL 3.3 GPU (#04–#07)
    │                    with 4×–6× shutter blur → 60 fps BT.709 H.264/AAC MP4
    │
    └─► [Automated & Visual QA]  engine/qa_tools.py + shared/tools/video_qa.py
@@ -81,7 +81,7 @@ See [`shared/reference-skills/READING_GUIDE.md`](shared/reference-skills/READING
 ```text
 /gainmotion
 ```
-*(Runs Gainmotion's 3-step song-first creation workflow: **(1)** pick `Motion Text` `#01–#04, #06` or `Preset Edit` `#05`, **(2)** choose your own song or let AI suggest a fitting song, and **(3)** adapt visuals/backgrounds/copy strictly to that song and select the assets to use. Calling any individual skill `#01`–`#06` bare also triggers its built-in Phase 0 Song-First intake.)*
+*(Runs Gainmotion's 3-step song-first creation workflow: **(1)** pick `Motion Text` `#01–#04, #06` or `Preset Edit` `#05, #07`, **(2)** choose your own song or let AI suggest a fitting song, and **(3)** adapt visuals/backgrounds/copy strictly to that song and select the assets to use. Calling any individual skill `#01`–`#07` bare also triggers its built-in Phase 0 Song-First intake.)*
 
 ### Category 1 — Motion Text (`motion-text`)
 ```text
@@ -123,6 +123,14 @@ and short clips in ./my_subject_media/ and ./audio.wav. Include the 3D Glass Clo
 matte, 2-stage cinema letterbox spinning CD-R, IG 2-up carousel, WhatsApp Dark Status rail,
 3x3 Library with isolated 1-tile column reels, and full-bleed B&W editorial climax. Inspect
 preview frames first and run full visual + numeric QA.
+```
+
+```text
+/gainmotion:cobalt-paper-pop
+Create a 14-second 1088x1344 60fps Cobalt Paper-Pop & Polaroid preset edit using ./audio.wav
+and the 5 portraits in ./photos/. Sync the 3D Spotify iris card, kinetic cobalt band + script
+pill, persistent 3D Polaroid gallery with zoom-out showcase, S-curve flicker headline, and
+giant dual-line rewind with white-on-blue inversion. Inspect previews first and run full QA.
 ```
 
 ---

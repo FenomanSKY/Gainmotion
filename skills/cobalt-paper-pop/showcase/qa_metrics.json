@@ -1,0 +1,193 @@
+{
+  "video": "lyla_cobalt_pop_sample.mp4",
+  "ffprobe": {
+    "width": 1088,
+    "height": 1344,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "nb_frames": 858,
+    "video_duration_s": 14.3,
+    "color_space": "bt709",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709",
+    "color_range": "tv",
+    "audio_codec": "aac",
+    "audio_sample_rate": 44100,
+    "audio_channels": 2,
+    "audio_bit_rate": 192814,
+    "audio_duration_s": 14.3,
+    "av_drift_ms": 0.0,
+    "size_mb": 8.11
+  },
+  "video_qa": {
+    "duration_s": 14.3,
+    "peak_db": -1.5,
+    "mean_db": -14.1,
+    "loud_part_db": -11.9,
+    "longest_silence_s": 0.0,
+    "silence_start_s": 0.0,
+    "silence_pct": 0.0,
+    "longest_still_s": 0.0,
+    "still_start_s": 0.0,
+    "cut_count": 69,
+    "longest_shot_s": 0.8,
+    "longest_shot_start_s": 1.8,
+    "limits": {
+      "longest_silence_s": 1.0,
+      "longest_still_s": 2.0,
+      "longest_shot_s": 12.0
+    },
+    "failed": []
+  },
+  "metrics_30fps": {
+    "frames_30fps": 429,
+    "duration_s": 14.3,
+    "mean_luma": 166.38,
+    "min_frame_luma": 101.93,
+    "max_frame_luma": 237.33,
+    "dark_lt10_frames": 0,
+    "white_gt242_frames": 0,
+    "right_edge_min_luma": 94.14,
+    "pct_slow_flow_lt1_5": 5.84,
+    "pct_slow_diff_lt3_0": 7.94,
+    "flow_p10": 2.039,
+    "flow_p25": 3.151,
+    "flow_p50": 6.847,
+    "flow_p75": 12.994,
+    "flow_p90": 19.817,
+    "flow_mean": 9.175,
+    "diff_mean": 20.46,
+    "diff_cv": 0.709,
+    "full_mean_jerk_30fps": 2.689,
+    "center_mean_jerk_30fps": 5.788,
+    "near_static_10fps_full_lt0_15_pct": 0.7,
+    "near_static_10fps_center_lt0_15_pct": 0.0,
+    "blue_hue_deg_min": 234.0,
+    "blue_hue_deg_med": 234.0,
+    "blue_hue_deg_max": 236.0,
+    "per_second": [
+      {
+        "sec": "00-01s",
+        "luma_mean": 156.62,
+        "flow_p50": 3.29,
+        "flow_max": 16.94,
+        "pct_slow_flow_lt1_5": 30.0,
+        "diff_mean": 9.24
+      },
+      {
+        "sec": "01-02s",
+        "luma_mean": 105.44,
+        "flow_p50": 9.53,
+        "flow_max": 11.3,
+        "pct_slow_flow_lt1_5": 0.0,
+        "diff_mean": 13.52
+      },
+      {
+        "sec": "02-03s",
+        "luma_mean": 104.68,
+        "flow_p50": 5.61,
+        "flow_max": 8.15,
+        "pct_slow_flow_lt1_5": 6.7,
+        "diff_mean": 7.86
+      },
+      {
+        "sec": "03-04s",
+        "luma_mean": 116.97,
+        "flow_p50": 5.5,
+        "flow_max": 7.93,
+        "pct_slow_flow_lt1_5": 16.7,
+        "diff_mean": 8.91
+      },
+      {
+        "sec": "04-05s",
+        "luma_mean": 178.77,
+        "flow_p50": 2.26,
+        "flow_max": 43.49,
+        "pct_slow_flow_lt1_5": 16.7,
+        "diff_mean": 7.86
+      },
+      {
+        "sec": "05-06s",
+        "luma_mean": 185.84,
+        "flow_p50": 3.7,
+        "flow_max": 19.14,
+        "pct_slow_flow_lt1_5": 13.3,
+        "diff_mean": 9.97
+      },
+      {
+        "sec": "06-07s",
+        "luma_mean": 186.44,
+        "flow_p50": 15.56,
+        "flow_max": 22.54,
+        "pct_slow_flow_lt1_5": 0.0,
+        "diff_mean": 26.97
+      },
+      {
+        "sec": "07-08s",
+        "luma_mean": 175.0,
+        "flow_p50": 11.02,
+        "flow_max": 23.11,
+        "pct_slow_flow_lt1_5": 0.0,
+        "diff_mean": 31.66
+      },
+      {
+        "sec": "08-09s",
+        "luma_mean": 193.69,
+        "flow_p50": 7.18,
+        "flow_max": 18.62,
+        "pct_slow_flow_lt1_5": 0.0,
+        "diff_mean": 20.32
+      },
+      {
+        "sec": "09-10s",
+        "luma_mean": 220.87,
+        "flow_p50": 2.56,
+        "flow_max": 2.97,
+        "pct_slow_flow_lt1_5": 0.0,
+        "diff_mean": 6.65
+      },
+      {
+        "sec": "10-11s",
+        "luma_mean": 173.63,
+        "flow_p50": 4.27,
+        "flow_max": 34.56,
+        "pct_slow_flow_lt1_5": 0.0,
+        "diff_mean": 30.19
+      },
+      {
+        "sec": "11-12s",
+        "luma_mean": 166.61,
+        "flow_p50": 25.88,
+        "flow_max": 33.02,
+        "pct_slow_flow_lt1_5": 0.0,
+        "diff_mean": 40.91
+      },
+      {
+        "sec": "12-13s",
+        "luma_mean": 178.05,
+        "flow_p50": 5.94,
+        "flow_max": 22.18,
+        "pct_slow_flow_lt1_5": 0.0,
+        "diff_mean": 30.08
+      },
+      {
+        "sec": "13-14s",
+        "luma_mean": 179.24,
+        "flow_p50": 11.22,
+        "flow_max": 23.62,
+        "pct_slow_flow_lt1_5": 0.0,
+        "diff_mean": 39.86
+      },
+      {
+        "sec": "14-15s",
+        "luma_mean": 191.09,
+        "flow_p50": 20.8,
+        "flow_max": 34.59,
+        "pct_slow_flow_lt1_5": 0.0,
+        "diff_mean": 29.63
+      }
+    ]
+  }
+}

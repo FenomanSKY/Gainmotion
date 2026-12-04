@@ -1,10 +1,10 @@
 ---
 name: gainmotion
-description: Interactive studio launcher and skill router for Gainmotion. Use whenever the user invokes /gainmotion, $gainmotion, or asks to create a motion-graphics, kinetic lyric, 3D kinetic typography sculpture, or social-UI portrait edit video without specifying which Gainmotion skill to use. Follows a mandatory 3-step song-first creation workflow — (1) pick category & skill (#01-#06), (2) choose song source (user's own song vs AI-selected song), and (3) adapt visuals to the requested song's lyrics/mood and select the assets to use — before handing off directly to the chosen Gainmotion skill engine.
+description: Interactive studio launcher and skill router for Gainmotion. Use whenever the user invokes /gainmotion, $gainmotion, or asks to create a motion-graphics, kinetic lyric, 3D kinetic typography sculpture, social-UI portrait edit, or Cobalt Paper-Pop Polaroid preset video without specifying which Gainmotion skill to use. Follows a mandatory 3-step song-first creation workflow — (1) pick category & skill (#01-#07), (2) choose song source (user's own song vs AI-selected song), and (3) adapt visuals to the requested song's lyrics/mood and select the assets to use — before handing off directly to the chosen Gainmotion skill engine.
 metadata:
   skill_id: "00"
   author: FenomanSKY
-  version: "1.2.0"
+  version: "1.3.0"
   repository: https://github.com/FenomanSKY/Gainmotion
   category: router
 ---
@@ -14,7 +14,7 @@ metadata:
 
 This is the single-command interactive entry point (**`/gainmotion`** / **`$gainmotion`**) for the entire **Gainmotion** video production suite. It guides the user through a crisp **3-step song-first creation flow** so every video's visuals, backgrounds, props, colors, typography, and pacing are tailored to the actual song rather than locked to a static showcase template:
 
-1. **Step 1 — Pick Category & Skill** (`Motion Text` `#01`–`#04`, `#06` vs `Preset Edit` `#05+`).
+1. **Step 1 — Pick Category & Skill** (`Motion Text` `#01`–`#04`, `#06` vs `Preset Edit` `#05`, `#07+`).
 2. **Step 2 — Choose Song Source** (**Use my own song** vs **Let AI choose a fitting song**).
 3. **Step 3 — Song-Adaptive Visual Direction & Asset Selection** (determine assets to use and tailor every visual motif to the chosen song's lyrics, emotion, and beat).
 
@@ -30,11 +30,11 @@ Use your platform's native multiple-choice UI tool whenever available (`AskUserQ
 
 ### Step 1 — Pick Category & Skill First
 
-*(Scan `references/CATALOG_MAP.md` and sibling `skills/*/SKILL.md` so any newly added `#07+` skills appear automatically.)*
+*(Scan `references/CATALOG_MAP.md` and sibling `skills/*/SKILL.md` so any newly added `#08+` skills appear automatically.)*
 
 #### Question 1A — Pick a Category
 1. **Motion Text (`motion-text`)** — Text- & lyric-focused kinetic videos (VSCode code-poetry, macro OLED coding, poetic literary serif spotlight, interactive 10-scene 3D OS worlds, or zero-pause 3D extruded kinetic typography sculptures).
-2. **Preset Edit (`preset-edit`)** — Portrait, footage & viral social-UI montage presets (iOS SMS, 3D Glass Clock with cutout, 2-stage Cinema Letterbox CD-R, IG Carousel, WhatsApp Dark Status, 3×3 Library column reels, and full-bleed Color/B&W editorial finales).
+2. **Preset Edit (`preset-edit`)** — Portrait, footage & viral editorial montage presets (phone/social-UI multi-app montages or Y2K Cobalt Paper-Pop & 3D Polaroid gallery edits).
 
 #### Question 1B — Pick the Visual Style / Skill
 - **If Category = `Motion Text` (`motion-text`):**
@@ -46,6 +46,7 @@ Use your platform's native multiple-choice UI tool whenever available (`AskUserQ
 
 - **If Category = `Preset Edit` (`preset-edit`):**
   1. **`#05 social-ui-edit`** — *Viral Phone/Social-UI & Portrait Montage* (`1440×1080` 4:3 or custom, `60 fps` OpenGL 3.3 GPU): 11 social/editorial templates driven by 38 frame-sampled curves (`T01–T38`), 2-stage cinema letterbox CD-R, GL-scissored 1-tile Library column reels, GLSL page-peel/iris/warmGrade, native JPG/MP4/WebM support & 4× shutter blur.
+  2. **`#07 cobalt-paper-pop`** — *Cobalt Paper-Pop & 3D Polaroid Preset Edit* (`1088×1344` portrait or custom, `60 fps` OpenGL 3.3 GPU): fluid damped-extrema PCHIP camera across 5 seamless acts — circular iris + 3D tilted Spotify lyrics card, kinetic cobalt band + crossing double-helix + calligraphy pill, persistent 3D floating Polaroid gallery + multi-card zoom-out showcase, S-curve spline + 3-layer flicker headline, and giant dual-line pan + halo-free white-on-cobalt rewind inversion (`4× MSAA` + `6×` tent shutter).
 
 ---
 
@@ -64,7 +65,7 @@ Do **not** ask about visual mood, background worlds, or media assets until the s
 
 ### Step 3 — Song-Adaptive Visual Direction & Asset Selection
 
-> **Universal Song-Adaptation Law (All Skills `#01`–`#06+`):**
+> **Universal Song-Adaptation Law (All Skills `#01`–`#07+`):**
 > Every Gainmotion skill MUST adapt its backgrounds, props, color mood, code metaphors, UI copy, symbols, and scene pacing strictly to the **requested song's lyrics, situation, condition, and emotional arc**. Never blindly reuse legacy showcase themes (e.g., never put Christmas trees in a non-holiday song, never use heartbreak rain props for an uplifting love song, and never linger passively on one static scene when the lyric mood shifts).
 
 Present **one focused intake pass** tailored to the chosen skill **and** the chosen song to confirm the **assets to use** and creative options:
@@ -118,6 +119,17 @@ Present **one focused intake pass** tailored to the chosen skill **and** the cho
      - **Classic Cinema Reference Palette** (`#FFFFFF` white + `#E41026` crimson + `#4F6FFF` cobalt-blue optical flare on `#50565B → #0C1318` dome)
   3. **Output Canvas:** `16:9` (`1920×1080`, 60 fps) *(Recommended cinema widescreen)*, `9:16` (`1080×1920`, Reels/Shorts), or `1:1` (`1080×1080`).
   4. **Typography Font:** Auto-discover bold geometric sans-serif *(Recommended — Poppins Bold / Montserrat Bold / Segoe UI Bold / Helvetica Neue / DejaVu Sans Bold)* or supply a custom `.ttf`/`.otf` font path.
+
+#### If `#07 cobalt-paper-pop` was selected:
+- **Polaroid Media, Palette & Canvas Assets (choice):**
+  1. **Polaroid Gallery Assets (`polaroid_mode`):**
+     - **My own 4–6 Portrait Photos (`.jpg/.png/.webp`)** *(Recommended — automatic upper-center face cover crop, zero stretching/letterbox)*
+     - **Procedural Cobalt Editorial Posters (`media_path: null`)** *(Zero external images needed; crisp geometric cobalt/white artwork inside every Polaroid)*
+     - **Clean Template Placeholder Slots (`reference_slot`)** *(Matte charcoal `?` slots matching classic Y2K XML template previews)*
+  2. **Accent Color Palette:**
+     - **Signature Studio Paper & Royal Cobalt (`#FFFFFF` paper + `#4956E2` cobalt)** *(Recommended)*
+     - **Song-Matched Custom Accent** *(Adapts `cobalt_light/primary/deep` to match the song's mood while preserving crisp high-key studio paper contrast)*
+  3. **Output Canvas & Shutter:** `1088×1344` (~4:5 portrait, `60 fps`, `6×` tent shutter) *(Recommended)*, `1080×1920` (9:16), or `1080×1080` (1:1); optional `--subframes 12` for extra-smooth rewind blur.
 
 ---
 

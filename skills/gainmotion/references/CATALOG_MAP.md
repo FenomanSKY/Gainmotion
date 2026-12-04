@@ -7,7 +7,7 @@
 
 ## Universal Workflow Order (All Skills)
 
-1. **Skill First:** Choose Category (`Motion Text` vs `Preset Edit`) and Skill (`#01`–`#06+`).
+1. **Skill First:** Choose Category (`Motion Text` vs `Preset Edit`) and Skill (`#01`–`#07+`).
 2. **Song Second:** Choose **User's Own Song** (local file, link, or title + segment) vs **AI-Selected Song** (AI suggests 2–3 fitting tracks for approval), then analyze the lyrics, emotion, imagery, and dynamics.
 3. **Song-Adaptive Visuals & Assets Third:** Every skill adapts its backgrounds, colors, props, code metaphors, UI text, and scene pacing to the requested song, then confirms the assets to use before rendering.
 
@@ -30,9 +30,10 @@
 | ID | Slug | Best Used When User Wants... | Default Format | Engine | Song-Adaptive Visuals & Asset Intake (Step 3) |
 | :-: | :--- | :--- | :--- | :--- | :--- |
 | **`#05`** | `social-ui-edit` | Viral phone/social-UI portrait montage (iOS SMS, 3D Glass Clock behind cutout, 2-stage Cinema Letterbox CD-R, 4-strip collage, IG 2-up carousel, WhatsApp Dark Status, IG Stories, 3×3 Library isolated 1-tile column reels, full-bleed Color & B&W editorial climax) | `1440×1080` 4:3 (any even dims) · `60 fps` | **OpenGL 3.3 GPU** (`ModernGL`, 38 curves, 4× shutter, JPG/MP4/WebM) | Media asset source (User Photos+Clips / User Photos Only / AI CC-BY solo media), 3D Clock cutout (Yes/No), preset length (Full 2-Cycle 30s / Single-Cycle 15s / Custom), aspect ratio (`4:3`/`1:1`/`9:16`), subject identity & in-app text synced to chosen song |
+| **`#07`** | `cobalt-paper-pop` | Fluid high-key studio paper & royal cobalt Y2K Polaroid preset edit (circular iris + 3D tilted Spotify lyrics card, kinetic cobalt band + crossing double-helix + calligraphy script pill, persistent 3D floating Polaroid gallery + multi-card zoom-out showcase, S-curve spline + 3-layer flicker headline, giant dual-line pan + halo-free white-on-cobalt rewind inversion) | `1088×1344` portrait (any even dims) · `60 fps` | **OpenGL 3.3 GPU** (`ModernGL`, `4× MSAA`, `6×` tent shutter, SDF shaders) | Polaroid mode (4–6 User Portraits full-bleed cover crop / Procedural Cobalt Posters / Template `?` slots), signature cobalt vs song-matched custom accent palette, canvas aspect (`1088×1344`/`9:16`/`1:1`), and 5-act lyric splits synced to chosen song |
 
 ---
 
-## Dynamic Discovery for Future Skills (`#07+`)
+## Dynamic Discovery for Future Skills (`#08+`)
 
-Whenever running inside a cloned Gainmotion repository or full plugin installation, also check `skills/*/SKILL.md` for any newer skills beyond `#06` and group them automatically under their `metadata.category` (`motion-text` or `preset-edit`) before displaying Step 1 of the picker.
+Whenever running inside a cloned Gainmotion repository or full plugin installation, also check `skills/*/SKILL.md` for any newer skills beyond `#07` and group them automatically under their `metadata.category` (`motion-text` or `preset-edit`) before displaying Step 1 of the picker.
