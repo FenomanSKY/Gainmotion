@@ -16,6 +16,12 @@ This file is automatically loaded by **Claude Code** when working inside the `Ga
 
 All first-class skills live under `skills/<skill-slug>/` following the [Agent Skills open standard](https://agentskills.io) (`directory name == SKILL.md frontmatter name`, with `metadata.category` set to `motion-text` or `preset-edit`):
 
+### Interactive Launcher (`router`)
+
+| # | Skill Slug | Slash Command | Path | Summary |
+| :-: | :--- | :--- | :--- | :--- |
+| **`00`** | `gainmotion` | `/gainmotion` *(or `/gainmotion:gainmotion`)* | `skills/gainmotion/SKILL.md` | Interactive studio launcher: guides the user to choose Motion Text vs Preset Edit, pick a style (`#01`–`#05`), and set edit options before routing to the target engine |
+
 ### Category 1 — Motion Text (`motion-text`)
 
 | # | Skill Slug | Slash Command (Plugin) | Path | Summary |

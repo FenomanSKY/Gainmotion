@@ -6,7 +6,8 @@ This repository follows the **Agent Skills open standard** (`agentskills.io`) an
 ## Repository Rules
 
 1. **Global English Only:** All documentation, code, comments, JSON keys, CLI output, and QA reports in this repository must be in English.
-2. **Two Top-Level Categories & Flat Skill Layout:** Every installable skill resides in `skills/<slug>/SKILL.md` where the folder name exactly matches the YAML frontmatter `name` field. Numbering (`#01`, `#02`, ...) is recorded in `metadata.skill_id`, and category assignment is recorded in `metadata.category`:
+2. **Interactive Launcher, Two Top-Level Categories & Flat Skill Layout:** Every installable skill resides in `skills/<slug>/SKILL.md` where the folder name exactly matches the YAML frontmatter `name` field. Numbering (`#00`, `#01`, `#02`, ...) is recorded in `metadata.skill_id`, and category assignment is recorded in `metadata.category`:
+   - **`router`** — Interactive studio launcher (`#00 gainmotion` — `/gainmotion` / `$gainmotion` interactive picker).
    - **`motion-text`** — Text- & lyric-driven kinetic video engines (`#01 motion-text`, `#02 vscode-oled-lyric`, `#03 poetic-spotlight-lyric`, `#04 os-world-lyric`).
    - **`preset-edit`** — Portrait, footage & social-UI video edit presets (`#05 social-ui-edit`).
 3. **Portability:** Zero absolute local paths, zero hardcoded OS-only font paths, and zero credentials or tokens anywhere in the repository.

@@ -23,7 +23,14 @@
 
 ## Categorized & Numbered Skill Catalog
 
-Every flagship skill in Gainmotion is assigned both a **category** (`motion-text` or `preset-edit` in `SKILL.md` frontmatter `metadata.category`) and a sequential catalog ID (`#01`, `#02`, `#03`, ...), while keeping a flat `skills/<slug>/SKILL.md` folder layout (`slug == name`) for 100% compatibility with **Claude Code plugins**, **`agentskills.io`**, and **`npx skills add`**.
+Every flagship skill in Gainmotion is assigned both a **category** (`router`, `motion-text`, or `preset-edit` in `SKILL.md` frontmatter `metadata.category`) and a sequential catalog ID (`#00`, `#01`, `#02`, ...), while keeping a flat `skills/<slug>/SKILL.md` folder layout (`slug == name`) for 100% compatibility with **Claude Code plugins**, **`agentskills.io`**, and **`npx skills add`**.
+
+### Interactive Studio Launcher (`router`)
+*Single-command interactive menu: pick your category (`Motion Text` vs `Preset Edit`), choose a visual style (`#01`–`#05`), configure edit options in one pass, and launch automatically.*
+
+| # | Skill | Shortcut | Purpose |
+| :-: | :--- | :--- | :--- |
+| **`00`** | [**`gainmotion`**](skills/gainmotion/README.md) | **`/gainmotion`** *(or `$gainmotion` / `/gainmotion:gainmotion`)* | Interactive studio picker that asks which category, visual style (`#01`–`#05`), and edit options you want, then seamlessly hands off to the matching Gainmotion skill engine. |
 
 ### Category 1 — Motion Text (`motion-text`)
 *Text- & lyric-driven kinetic typography, IDE code-poetry, literary spotlight cinema, and interactive multi-app OS lyric engines.*
@@ -58,15 +65,19 @@ Inside Claude Code, add this repository as a plugin marketplace and install the 
 /plugin install gainmotion@gainmotion
 ```
 
-Once installed, invoke any skill directly:
+Once installed, launch the **interactive menu** or invoke any skill directly:
+- **Interactive Menu (Recommended):** `/gainmotion:gainmotion` *(or `/gainmotion` with local install — lets you choose Motion Text vs Preset Edit, pick a style `#01`–`#05`, and configure options step by step)*
 - **Motion Text:** `/gainmotion:motion-text`, `/gainmotion:vscode-oled-lyric`, `/gainmotion:poetic-spotlight-lyric`, `/gainmotion:os-world-lyric`
-- **Preset Edit:** `/gainmotion:social-ui-edit`
+- **Preset Edit:** `/gainmotion:social-ui-edit` *(also includes a built-in interactive option picker when called bare)*
 
 ### Option 2 — Universal Agent Skills CLI (`npx skills`)
 
 Works across Claude Code, Cursor, Codex, Windsurf, OpenCode, Gemini CLI, Cline, and other `agentskills.io`-compliant agents:
 
 ```bash
+# Interactive Launcher (#00)
+npx skills add FenomanSKY/Gainmotion --skill gainmotion
+
 # Category 1 — Motion Text
 npx skills add FenomanSKY/Gainmotion --skill motion-text
 npx skills add FenomanSKY/Gainmotion --skill vscode-oled-lyric
@@ -149,6 +160,7 @@ Gainmotion/
 │       ├── extract_audio_features.py          # 60 fps RMS + optional Whisper word timestamps
 │       └── video_qa.py                        # Automated loudness, silence & stillness auditor
 └── skills/                                    # Flat agentskills.io layout; category tagged in SKILL.md
+    ├── gainmotion/                            # #00 [router] Interactive Studio Launcher (/gainmotion)
     ├── motion-text/                           # #01 [motion-text] VSCode 3D Kinetic Lyric Video
     ├── vscode-oled-lyric/                     # #02 [motion-text] Authentic 3D Macro-OLED VS Code Lyric
     ├── poetic-spotlight-lyric/                # #03 [motion-text] One-Take Poetic Spotlight Cinema Lyric

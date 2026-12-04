@@ -28,7 +28,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = REPO_ROOT / "skills"
 SHARED_SKILLS_DIR = REPO_ROOT / "shared" / "reference-skills"
-VALID_CATEGORIES = ("motion-text", "preset-edit")
+VALID_CATEGORIES = ("router", "motion-text", "preset-edit")
 
 
 def parse_skill_metadata(skill_dir: Path) -> dict[str, str]:
@@ -182,7 +182,7 @@ def main() -> int:
         "--category",
         action="append",
         choices=list(VALID_CATEGORIES),
-        help="Filter skills by Gainmotion category (repeatable: motion-text, preset-edit).",
+        help="Filter skills by Gainmotion category (repeatable: router, motion-text, preset-edit).",
     )
     parser.add_argument(
         "--skill",

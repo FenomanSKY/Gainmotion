@@ -77,6 +77,12 @@ See [`shared/reference-skills/READING_GUIDE.md`](shared/reference-skills/READING
 
 ## 5. Effective Prompt Patterns (Claude Code & Other Agents)
 
+### Interactive Studio Launcher (Single Shortcut for All Styles)
+```text
+/gainmotion
+```
+*(Opens an interactive category & style picker: choose `Motion Text` `#01–#04` or `Preset Edit` `#05`, select your edit options in one pass, and launch automatically. Calling `/social-ui-edit` bare also opens a built-in Phase 0 preset picker.)*
+
 ### Category 1 — Motion Text (`motion-text`)
 ```text
 /gainmotion:motion-text
