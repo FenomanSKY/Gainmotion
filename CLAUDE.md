@@ -10,7 +10,7 @@ This file is automatically loaded by **Claude Code** when working inside the `Ga
 2. **`Preset Edit` (`preset-edit`)** — Portrait, footage, and social-UI edit preset engines (`#05+`).
 
 - **Language Policy:** Everything in this repository — code, comments, documentation, manifests, and QA reports — must be written in **English**.
-- **License Policy:** This repository is MIT-licensed. Never copy GPL/AGPL source code into it. Keep all engine code portable with zero personal paths, credentials, or API keys.
+- **License Policy:** This repository is governed by the **Gainmotion Source-Available Non-Resale License v1.0** (`LICENSE` — free to use for creating videos; strictly no resale, no paid bundling, and no paid SaaS hosting). Never copy GPL/AGPL source code into it. Keep all engine code portable with zero personal paths, credentials, or API keys.
 
 ## Skill Discovery & Categorized Catalog
 

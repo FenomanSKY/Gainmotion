@@ -11,7 +11,7 @@ This repository follows the **Agent Skills open standard** (`agentskills.io`) an
    - **`motion-text`** — Text- & lyric-driven kinetic video engines (`#01 motion-text`, `#02 vscode-oled-lyric`, `#03 poetic-spotlight-lyric`, `#04 os-world-lyric`, `#06 kinetic-3d-sculpture`).
    - **`preset-edit`** — Portrait, footage & social-UI video edit presets (`#05 social-ui-edit`).
 3. **Portability:** Zero absolute local paths, zero hardcoded OS-only font paths, and zero credentials or tokens anywhere in the repository.
-4. **License Hygiene:** Repository code is MIT-licensed. Do not copy GPL/AGPL code into this repo. Track third-party attributions and media copyright notices in `THIRD_PARTY_NOTICES.md`.
+4. **License Hygiene:** Repository code is governed by the **Gainmotion Source-Available Non-Resale License v1.0** (`LICENSE` — free for creating videos; strictly no resale, paid bundling, or paid SaaS). Do not copy GPL/AGPL code into this repo. Track third-party attributions and media copyright notices in `THIRD_PARTY_NOTICES.md`.
 
 ## Reading Order
 

@@ -150,8 +150,8 @@ Gainmotion/
 ├── gemini-extension.json                      # Gemini CLI extension manifest
 ├── HOW_TO_READ_SKILLS.md                      # Master reading guide for humans & AI agents
 ├── CONTRIBUTING_SKILLS.md                     # Standard packaging guide for new skills & categories
-├── THIRD_PARTY_NOTICES.md                     # Third-party licenses & open-source release checklist
-├── LICENSE                                    # MIT License
+├── THIRD_PARTY_NOTICES.md                     # Third-party licenses & media copyright notices
+├── LICENSE                                    # Source-Available Non-Resale License (No Resale / No SaaS)
 ├── .claude-plugin/
 │   ├── marketplace.json                       # Claude Code marketplace catalog
 │   └── plugin.json                            # Claude Code plugin manifest
@@ -208,4 +208,9 @@ Expected outputs: `ALL ENGINE GENERICITY TESTS PASSED!`, `ALL ENGINE UNIT & SMOK
 
 ## License & Attribution
 
-All original source code and documentation in **Gainmotion** are released under the **[MIT License](LICENSE)**. See **[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)** for third-party library licenses and mandatory media copyright checks for showcase clips.
+All original source code, skills, engines, and documentation in **Gainmotion** are governed by the **[Gainmotion Source-Available Non-Resale License (v1.0)](LICENSE)** (`LicenseRef-Gainmotion-Non-Resale`):
+
+- **Allowed (Free):** Download, modify, and run Gainmotion locally to create and publish your own videos (your rendered output videos belong to you, subject to rights on your own input media/music).
+- **Strictly Prohibited (No Resale / Commercial Distribution):** You may **not** sell, resell, rent, sublicense, bundle into paid courses/template packs/paywalled communities, or offer Gainmotion (or derivatives) as a paid hosted service / SaaS / API without prior written commercial permission from **FenomanSKY**.
+
+See **[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)** for third-party library licenses and mandatory media copyright notices for showcase clips.

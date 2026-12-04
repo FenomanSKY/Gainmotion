@@ -1,7 +1,7 @@
 <!-- [Modified by Gemini - 2026-12-04] Standard Packaging Guide for Adding New Skills & Categories to Gainmotion -->
 # Contributing New Skills to Gainmotion (`CONTRIBUTING_SKILLS.md`)
 
-To keep **Gainmotion** clean, global, Claude-Code-ready, and open-source ready as the numbered skill collection grows (`#01`, `#02`, `#03`, ...), every new skill must follow this packaging standard.
+To keep **Gainmotion** clean, global, Claude-Code-ready, and distribution-ready as the numbered skill collection grows (`#01`, `#02`, `#03`, ...), every new skill must follow this packaging standard.
 
 ---
 
@@ -67,7 +67,7 @@ Every `skills/<skill-slug>/` directory **must** include:
 - [ ] Updated all multi-agent manifests (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.antigravity-plugin/`, `gemini-extension.json`, `AGENTS.md`, `GEMINI.md`).
 - [ ] Verified cross-agent & category discovery (`python scripts/install.py --list` and `python scripts/install.py --agent all --dry-run`).
 - [ ] Placed any reusable cross-skill playbook or script in `shared/` and documented it in [`shared/reference-skills/READING_GUIDE.md`](shared/reference-skills/READING_GUIDE.md) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
-- [ ] Verified license hygiene (no GPL/AGPL source code copied into this MIT repo).
+- [ ] Verified license hygiene (no GPL/AGPL source code copied into this source-available non-resale repo).
 - [ ] Ran clean leak scan: **0 secrets, 0 tokens, 0 personal paths, 0 temporary artifacts (`__pycache__`, `.runtime/`, `tmp/`, `.venv/`)**.
 - [ ] Executed the engine's standalone unit test suite and verified 100% pass from inside the repository.
 - [ ] Logged any copyrighted showcase media in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

@@ -1,9 +1,9 @@
-<!-- [Modified by Gemini - 2026-12-04] Third-Party Licenses and Open-Source Readiness Checklist (Motion Text #01–#04, #06 & Preset Edit #05) -->
+<!-- [Modified by Gemini - 2026-12-04] Third-Party Licenses and Media Copyright Notices (Gainmotion Source-Available Non-Resale License v1.0) -->
 # Third-Party Notices & Media Copyright Checklist
 
-All original code, engines, scripts, and documentation authored in **Gainmotion** are licensed under the **[MIT License](LICENSE)**.
+All original code, skills, engines, scripts, and documentation authored in **Gainmotion** are governed by the **[Gainmotion Source-Available Non-Resale License (v1.0)](LICENSE)** (`LicenseRef-Gainmotion-Non-Resale` — free to use for creating videos, strictly **no resale, no paid bundling, and no paid SaaS/hosted service** without written permission from **FenomanSKY**).
 
-This file tracks external libraries, referenced methodologies, and showcase media notes to keep Gainmotion legally clean for open-source distribution.
+This file tracks external libraries, referenced methodologies, and showcase media notes to keep Gainmotion legally transparent.
 
 ---
 
@@ -25,11 +25,11 @@ This file tracks external libraries, referenced methodologies, and showcase medi
 
 | Component | Location / Status | License / Attribution |
 | :--- | :--- | :--- |
-| **Kinetic Mograph Master** | Bundled in `shared/reference-skills/kinetic-mograph-master/` | MIT (authored internally for Gainmotion; Alight Motion cubic-bezier curve analysis derived from original user XML study) |
-| **Video QA & Audio Feature Tools** | Bundled in `shared/tools/` | MIT (authored internally for Gainmotion) |
+| **Kinetic Mograph Master** | Bundled in `shared/reference-skills/kinetic-mograph-master/` | Gainmotion Source-Available Non-Resale License (see `LICENSE`; authored internally for Gainmotion; Alight Motion cubic-bezier curve analysis derived from original user XML study) |
+| **Video QA & Audio Feature Tools** | Bundled in `shared/tools/` | Gainmotion Source-Available Non-Resale License (see `LICENSE`; authored internally for Gainmotion) |
 | **Reference Dissection Workflows (`rea-video`, `reverse-any-video`)** | **Referenced only** (documented in `shared/reference-skills/READING_GUIDE.md`; no source code vendored) | Apache-2.0 — compatible reference methodologies for frame-by-frame motion dissection |
 
-*Hard License Policy:* No GPL or AGPL source code is copied into this MIT repository.
+*Hard License Policy:* No GPL or AGPL source code is copied into this repository. All Gainmotion-authored files are strictly non-resale (`LICENSE`).
 
 ---
 
