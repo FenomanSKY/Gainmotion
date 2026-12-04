@@ -35,7 +35,7 @@ User invokes:  /gainmotion  (or $gainmotion in Codex)
 | **Claude Code** *(Plugin Marketplace)* | **`/gainmotion:gainmotion`** | `/gainmotion:motion-text`, ..., `/gainmotion:social-ui-edit` |
 | **Codex** *(CLI / App)* | **`$gainmotion`** | `$motion-text`, ..., `$social-ui-edit` |
 | **Cursor** | **`/gainmotion`** | `/motion-text`, ..., `/social-ui-edit` |
-| **Antigravity / Gemini CLI** | **`/gainmotion`** *(in new session)* | `/motion-text`, ..., `/social-ui-edit` |
+| **Antigravity / Gemini CLI** | **`/gainmotion`** *(restart `agy` or `/skills reload`)* | `/motion-text`, ..., `/social-ui-edit` |
 | **Hermes / OpenCode** | Mention **`gainmotion`** in prompt | Mention any skill slug directly |
 
 ---

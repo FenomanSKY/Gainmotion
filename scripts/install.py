@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# [Modified by Gemini - 2026-12-04] Cross-platform multi-agent skill installer for Gainmotion (added --category motion-text|preset-edit & --list)
+# [Modified by Gemini - 2026-12-04] Cross-platform multi-agent skill installer for Gainmotion (added --category, --list, & Windows Antigravity skills.json registration)
 """
 Install Gainmotion skills into Claude Code, Codex, Cursor, Gemini/Antigravity,
 OpenCode, Hermes, or any custom Agent Skills directory.
@@ -8,6 +8,7 @@ Zero external dependencies (Python standard library only).
 
 Examples:
   python scripts/install.py --agent claude
+  python scripts/install.py --agent antigravity
   python scripts/install.py --agent claude --category motion-text
   python scripts/install.py --agent claude --category preset-edit
   python scripts/install.py --agent claude --project /path/to/my-repo
@@ -16,6 +17,7 @@ Examples:
   python scripts/install.py --list
 """
 import argparse
+import json
 import os
 import platform
 import re
@@ -168,6 +170,87 @@ def install_one(src: Path, dst: Path, mode: str, force: bool, dry_run: bool) -> 
         return f"LINK   {dst} -> {src}"
 
 
+def register_antigravity_skills_json(
+    config_path: Path,
+    selected: dict[str, dict],
+    available: dict[str, dict],
+    dry_run: bool,
+) -> list[str]:
+    """
+    Register Gainmotion's real skill source directories in Antigravity's skills.json.
+
+    Antigravity CLI (agy) on Windows skips NTFS directory junctions during directory
+    scans, so registering the real source directory in ~/.gemini/config/skills.json
+    (or <project>/.agents/skills.json) ensures live discovery of /gainmotion and all
+    selected skills without duplicating files on disk.
+    """
+    logs: list[str] = []
+    by_parent_selected: dict[Path, list[str]] = {}
+    by_parent_all: dict[Path, list[str]] = {}
+    for name, info in available.items():
+        parent = info["path"].parent.resolve()
+        by_parent_all.setdefault(parent, []).append(name)
+    for name, info in selected.items():
+        parent = info["path"].parent.resolve()
+        by_parent_selected.setdefault(parent, []).append(name)
+
+    desired_entries: list[dict] = []
+    for parent, names in by_parent_selected.items():
+        entry: dict = {"path": parent.as_posix()}
+        if sorted(names) != sorted(by_parent_all.get(parent, [])):
+            entry["include_only"] = sorted(names)
+        desired_entries.append(entry)
+
+    if dry_run:
+        for entry in desired_entries:
+            suffix = f" include_only={entry['include_only']}" if "include_only" in entry else ""
+            logs.append(f"DRYRUN JSON {config_path} += {entry['path']}{suffix}")
+        return logs
+
+    data: dict = {}
+    if config_path.is_file():
+        try:
+            loaded = json.loads(config_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                data = loaded
+        except (OSError, ValueError):
+            data = {}
+
+    existing = data.get("entries")
+    if not isinstance(existing, list):
+        existing = []
+
+    def _norm(p: str) -> str:
+        return os.path.normcase(os.path.normpath(p))
+
+    desired_by_key = {_norm(e["path"]): e for e in desired_entries}
+    merged: list[dict] = []
+    seen: set[str] = set()
+    for item in existing:
+        if isinstance(item, dict) and isinstance(item.get("path"), str):
+            key = _norm(item["path"])
+            if key in desired_by_key:
+                merged.append(desired_by_key[key])
+                seen.add(key)
+                continue
+        merged.append(item)
+
+    for entry in desired_entries:
+        key = _norm(entry["path"])
+        if key not in seen:
+            merged.append(entry)
+            seen.add(key)
+
+    data["entries"] = merged
+    config_path.parent.mkdir(parents=True, exist_ok=True)
+    config_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+    for entry in desired_entries:
+        suffix = f" include_only={entry['include_only']}" if "include_only" in entry else ""
+        logs.append(f"JSON   {config_path} += {entry['path']}{suffix}")
+    return logs
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Install Gainmotion skills into Claude Code and other AI coding agents."
@@ -254,6 +337,18 @@ def main() -> int:
         for skill_name, info in selected.items():
             dst_path = target_root / skill_name
             print(" ", install_one(info["path"], dst_path, args.mode, args.force, args.dry_run))
+        if (
+            platform.system() == "Windows"
+            and args.mode == "link"
+            and agent_name in ("gemini", "antigravity")
+        ):
+            skills_json = (
+                args.project.resolve() / ".agents" / "skills.json"
+                if args.project is not None
+                else Path.home() / ".gemini" / "config" / "skills.json"
+            )
+            for line in register_antigravity_skills_json(skills_json, selected, available, args.dry_run):
+                print(" ", line)
 
     print("\nDone.")
     return 0

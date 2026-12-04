@@ -109,9 +109,14 @@ python scripts/install.py --agent claude --category preset-edit
 # Or install into a specific project's .claude/skills/
 python scripts/install.py --agent claude --project /path/to/your-project
 
-# Or install across Claude, Codex/OpenCode, Cursor, Gemini, and Hermes at once
+# Or install for Antigravity CLI (auto-registers ~/.gemini/config/skills.json on Windows)
+python scripts/install.py --agent antigravity
+
+# Or install across Claude, Codex/OpenCode, Cursor, Gemini/Antigravity, and Hermes at once
 python scripts/install.py --agent all --include-shared
 ```
+
+> **Antigravity CLI (`agy`) note on Windows:** `agy` skips Windows NTFS directory junctions during directory scans. Running `python scripts/install.py --agent antigravity` (or `--agent all`) automatically registers Gainmotion's `skills/` directory inside `~/.gemini/config/skills.json` so `/gainmotion` and `#01`–`#05` appear immediately as slash commands after restarting `agy` (or running `/skills reload`). Alternatively, install the repository as an Antigravity plugin via `agy plugin install /path/to/Gainmotion`.
 
 ---
 

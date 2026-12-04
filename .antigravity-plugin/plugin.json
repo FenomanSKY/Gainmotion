@@ -1,16 +1,12 @@
 {
   "name": "gainmotion",
   "displayName": "Gainmotion",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Categorized collection of code-driven Motion Text (#01–#04) and Preset Edit (#05) skills with an interactive /gainmotion launcher (#00), portable rendering engines, and visual QA tools.",
   "suggestedPrompts": [
     "Launch the interactive /gainmotion studio picker so I can choose my video category and edit style.",
-    "Use the motion-text skill to create a 3D VSCode kinetic lyric video.",
-    "Use the vscode-oled-lyric skill to create an authentic macro-OLED VS Code lyric video with mirror reflection and terminal outro.",
-    "Use the poetic-spotlight-lyric skill to create a one-take poetic serif lyric video with a golden spotlight sweep and A24 atmospheric bokeh worlds.",
-    "Use the os-world-lyric skill to create an interactive 10-scene 3D OS world lyric video with OpenGL 3.3 and 6x motion blur.",
-    "Use the social-ui-edit skill to create a 60 fps phone/social-UI portrait edit preset with 3D Glass Clock, cinema letterbox CD-R, and 3x3 Library column reels.",
-    "Audit my rendered motion video with the Gainmotion QA tools."
+    "Use Gainmotion Motion Text (#01–#04) to create a 60 fps kinetic lyric video.",
+    "Use Gainmotion Preset Edit (#05 social-ui-edit) to create a 60 fps phone/social-UI portrait montage."
   ],
   "category": "Creative Tools",
   "keywords": [
