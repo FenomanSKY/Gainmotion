@@ -1,18 +1,19 @@
-<!-- [Modified by Gemini - 2026-12-04] Skill Reading Reference Guide for Humans and AI Agents (Motion Text & Preset Edit Categories) -->
+<!-- [Modified by Gemini - 2026-12-05] Skill Reading Reference Guide for Humans and AI Agents (Motion Text, Preset Edit & Product Launch Categories) -->
 # How to Read Gainmotion Skills (`HOW_TO_READ_SKILLS.md`)
 
-This guide explains **how to read, combine, and execute** every skill inside **Gainmotion** across its two top-level categories so both human creators and AI agents (**Claude Code**, **Codex**, **Cursor**, **Gemini**, **OpenCode**, **Hermes**) consistently produce studio-grade motion graphics and viral preset edits rather than stiff, slide-like animations.
+This guide explains **how to read, combine, and execute** every skill inside **Gainmotion** across its three top-level categories so both human creators and AI agents (**Claude Code**, **Codex**, **Cursor**, **Gemini**, **OpenCode**, **Hermes**) consistently produce studio-grade motion graphics, viral preset edits, and SaaS product launch commercials rather than stiff, slide-like animations.
 
 ---
 
-## 1. Two Skill Categories in Gainmotion
+## 1. Three Skill Categories in Gainmotion
 
 | Category (`metadata.category`) | Focus | Included Skills | Primary Input |
 | :--- | :--- | :--- | :--- |
 | **Category 1 — Motion Text (`motion-text`)** | Text- & lyric-driven kinetic video engines (IDE code-poetry, OLED macro coding, literary spotlight cinema, interactive 3D OS worlds, zero-pause 3D kinetic typography sculptures) | `#01 motion-text`, `#02 vscode-oled-lyric`, `#03 poetic-spotlight-lyric`, `#04 os-world-lyric`, `#06 kinetic-3d-sculpture` | Audio excerpt + word-level lyrics JSON |
 | **Category 2 — Preset Edit (`preset-edit`)** | Portrait, footage & social-UI montage edit presets driven by smooth curves and 3D GPU choreography | `#05 social-ui-edit`, `#07 cobalt-paper-pop` | Subject photos &/or short video clips + optional cutout PNG + audio/lyrics JSON |
+| **Category 3 — Product Launch (`product-launch`)** | Commercial SaaS, app & startup launch films combining minimalist editorial UI choreography, interactive maps, Bezier app trails, 3D phone mockups, pastel benefit cards, and tactile brand lockups | `#08 saas-product-launch` | Product narrative + brand manifest JSON + optional logo PNG + voiceover/ambient audio |
 
-*(All skills live in a flat `skills/<slug>/SKILL.md` directory so `agentskills.io`, Claude Code plugins, and `npx skills add` work seamlessly; `scripts/install.py --category motion-text|preset-edit` filters automatically via `metadata.category`.)*
+*(All skills live in a flat `skills/<slug>/SKILL.md` directory so `agentskills.io`, Claude Code plugins, and `npx skills add` work seamlessly; `scripts/install.py --category motion-text|preset-edit|product-launch` filters automatically via `metadata.category`.)*
 
 ---
 
@@ -22,7 +23,7 @@ Every numbered skill in `skills/<slug>/` separates **creative grammar**, **motio
 
 | File | Primary Reader | What It Gives You |
 | :--- | :--- | :--- |
-| **`README.md`** | Human | High-level summary: Skill ID (`#01`–`#07`), Category, Contents, Output specs, Purpose, Showcase gallery, and Quick Start. |
+| **`README.md`** | Human | High-level summary: Skill ID (`#01`–`#08`), Category, Contents, Output specs, Purpose, Showcase gallery, and Quick Start. |
 | **`SKILL.md`** | AI Agent | The executable contract (`agentskills.io` standard): trigger description, `metadata.category`, step-by-step workflow, parameter rules, and hard QA gates. |
 | **`references/MOTION_PHYSICS_CHEATSHEET.md`** | AI Agent (standalone) | Concise camera/curve physics & anti-static/anti-jitter rules bundled directly inside the skill folder so `npx skills add` installs work self-contained. |
 | **`DEPENDENCIES_AND_STACK.md`** | Human & Agent | Exact rendering platform/engine (CPU OpenCV or OpenGL 3.3 GPU), Python/CLI dependencies, font discovery rules, and supporting tools. |
@@ -35,11 +36,11 @@ Every numbered skill in `skills/<slug>/` separates **creative grammar**, **motio
 ## 3. Recommended Reading Order
 
 ### For Humans (Understanding & Customizing a Skill in 5 Minutes)
-1. Pick your category (**Motion Text** or **Preset Edit**) from the **Categorized & Numbered Skill Catalog** in root [`README.md`](README.md).
+1. Pick your category (**Motion Text**, **Preset Edit**, or **Product Launch**) from the **Categorized & Numbered Skill Catalog** in root [`README.md`](README.md).
 2. Open the skill's `README.md` and inspect `showcase/preview_hero.jpg` + the rendered `.mp4` showcase.
-3. Skim `DEPENDENCIES_AND_STACK.md` to confirm runtime requirements (Python + FFmpeg; OpenGL 3.3 driver for GPU skills `#04`, `#05`, `#06`, and `#07`).
+3. Skim `DEPENDENCIES_AND_STACK.md` to confirm runtime requirements (Python + FFmpeg; OpenGL 3.3 driver for GPU skills `#04`, `#05`, `#06`, `#07`, and `#08`).
 4. Read `FRAME_BY_FRAME_ANALYSIS.md` to understand *why* the lighting, typography, curves, and micro-details feel cinematic.
-5. Copy the starter template JSON (`engine/songs/template_song.json`, `engine/songs/template_edit.json`, or `engine/songs/template_preset.json`) to build your own video.
+5. Copy the starter template JSON (`engine/songs/template_song.json`, `engine/songs/template_edit.json`, `engine/songs/template_preset.json`, or `engine/manifests/template_launch.json`) to build your own video.
 
 ### For AI Agents (Claude Code, Codex, Cursor, Gemini, Hermes)
 1. **Load the Skill Contract First:** Read `skills/<slug>/SKILL.md` completely before touching any JSON or code.
@@ -56,15 +57,15 @@ Every numbered skill in `skills/<slug>/` separates **creative grammar**, **motio
 Reference Video / Creative Concept
    │
    ├─► [Reference Dissection]  rea-video / reverse-any-video (documented in READING_GUIDE.md)
-   │        └─ Produces: FRAME_BY_FRAME_ANALYSIS.md (measured palette, timing, 38 curves, effects map)
+   │        └─ Produces: FRAME_BY_FRAME_ANALYSIS.md (measured palette, timing, curves, effects map)
    │
    ├─► [Motion & Camera Physics]  shared/reference-skills/kinetic-mograph-master/
    │        └─ Enforces: Additive Keyframe Overlapping, roller-coaster transition curves,
    │                     zero gratuitous UI shake, zero blank/checkerboard frames
    │
    ├─► [Code Engine Execution]  skills/<slug>/engine/
-   │        └─ Renders: CPU OpenCV/NumPy (#01–#03) or OpenGL 3.3 GPU (#04–#07)
-   │                    with 4×–6× shutter blur → 60 fps BT.709 H.264/AAC MP4
+   │        └─ Renders: CPU OpenCV/NumPy (#01–#03) or OpenGL 3.3 GPU (#04–#08)
+   │                    with 4× MSAA / 4×–6× shutter blur → 60 fps BT.709 H.264/AAC MP4
    │
    └─► [Automated & Visual QA]  engine/qa_tools.py + shared/tools/video_qa.py
             └─ Verifies: Contact sheet (2 fps), micro-strips (10 fps), motion smoothness,
@@ -81,7 +82,7 @@ See [`shared/reference-skills/READING_GUIDE.md`](shared/reference-skills/READING
 ```text
 /gainmotion
 ```
-*(Runs Gainmotion's 3-step song-first creation workflow: **(1)** pick `Motion Text` `#01–#04, #06` or `Preset Edit` `#05, #07`, **(2)** choose your own song or let AI suggest a fitting song, and **(3)** adapt visuals/backgrounds/copy strictly to that song and select the assets to use. Calling any individual skill `#01`–`#07` bare also triggers its built-in Phase 0 Song-First intake.)*
+*(Runs Gainmotion's 3-step creation workflow: **(1)** pick `Motion Text` `#01–#04, #06`, `Preset Edit` `#05, #07`, or `Product Launch` `#08`, **(2)** choose your audio/narrative source — own song vs AI song, or product pitch + voiceover/music — and **(3)** adapt visuals/brand/copy and select assets. Calling any individual skill `#01`–`#08` bare also triggers its built-in Phase 0 intake.)*
 
 ### Category 1 — Motion Text (`motion-text`)
 ```text
@@ -133,12 +134,22 @@ pill, persistent 3D Polaroid gallery with zoom-out showcase, S-curve flicker hea
 giant dual-line rewind with white-on-blue inversion. Inspect previews first and run full QA.
 ```
 
+### Category 3 — Product Launch (`product-launch`)
+```text
+/gainmotion:saas-product-launch
+Create a 19-second 1920x1080 60fps minimalist SaaS product launch commercial for my app
+"Flowspace" (brand hex #2563EB, logo ./flowspace_logo.png, voiceover ./vo_mix.wav).
+Adapt all 9 scenes (opening reveal, radar-to-map iris, Bezier app trail, 6 browser tabs,
+kinetic zoom phrase, dark CRT interlude, 3D phone + 5 orbiting badges, 3 pastel benefit
+cards, and final brand lockup). Render previews first, inspect visually, then run full QA.
+```
+
 ---
 
 ## 6. Common Mistakes That Ruin Quality
 
 - **Skipping `SKILL.md` and writing raw animation code from scratch:** Leads to linear or rushed transitions that feel like a slideshow.
-- **Skipping preview frames (`--preview` / `--only-frames`):** Rendering 1,800+ frames at 60 fps before checking margins, cinema bars, or cutout framing wastes minutes per fix.
+- **Skipping preview frames (`--preview` / `--only-frames` / `--previews-only`):** Rendering 1,150–1,800+ frames at 60 fps before checking margins, cinema bars, logo framing, or cutout alignment wastes minutes per fix.
 - **Adding gratuitous high-frequency camera shake on steady UI cards:** Makes readable phone interfaces and portraits tremble instead of letting clean roller-coaster transitions carry the energy.
-- **Leaving exposed checkerboard borders or black dead frames on full-bleed shots:** Always inspect frame `0.00 s`, the `editorial` edges, and the final frame.
+- **Leaving exposed checkerboard borders or black dead frames on full-bleed shots:** Always inspect frame `0.00 s`, transition edges, and the final frame.
 - **Claiming audio sounds good without listening:** AI agents cannot hear audio — always report exact numeric metrics (`peak_db`, `mean_db`, `longest_silence_s`, `drift_ms`) and clearly state that human listening verification is recommended.

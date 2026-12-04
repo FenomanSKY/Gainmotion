@@ -1,40 +1,43 @@
 ---
 name: gainmotion
-description: Interactive studio launcher and skill router for Gainmotion. Use whenever the user invokes /gainmotion, $gainmotion, or asks to create a motion-graphics, kinetic lyric, 3D kinetic typography sculpture, social-UI portrait edit, or Cobalt Paper-Pop Polaroid preset video without specifying which Gainmotion skill to use. Follows a mandatory 3-step song-first creation workflow — (1) pick category & skill (#01-#07), (2) choose song source (user's own song vs AI-selected song), and (3) adapt visuals to the requested song's lyrics/mood and select the assets to use — before handing off directly to the chosen Gainmotion skill engine.
+description: Interactive studio launcher and skill router for Gainmotion. Use whenever the user invokes /gainmotion, $gainmotion, or asks to create a motion-graphics, kinetic lyric, 3D kinetic typography sculpture, social-UI portrait edit, Cobalt Paper-Pop Polaroid preset, or minimalist SaaS product launch commercial video without specifying which Gainmotion skill to use. Follows a mandatory 3-step source-first creation workflow — (1) pick category & skill (#01-#08 across Motion Text, Preset Edit, and Product Launch), (2) choose audio/narrative source (song source for Motion Text/Preset Edit, or product story + voiceover/audio for Product Launch), and (3) adapt visuals/brand/assets to the chosen track or product — before handing off directly to the chosen Gainmotion skill engine.
 metadata:
   skill_id: "00"
   author: FenomanSKY
-  version: "1.3.0"
+  version: "1.4.0"
   repository: https://github.com/FenomanSKY/Gainmotion
   category: router
 ---
 
-<!-- [Modified by Gemini - 2026-12-04] Gainmotion Interactive Master Router Skill (/gainmotion) — 3-Step Song-First Creation Flow (Skill -> Song -> Song-Adaptive Assets) -->
+<!-- [Modified by Gemini - 2026-12-05] Gainmotion Interactive Master Router Skill (/gainmotion) — 3 Categories (Motion Text, Preset Edit, Product Launch) + 3-Step Source-First Flow -->
 # Gainmotion Interactive Studio Launcher (`gainmotion`)
 
-This is the single-command interactive entry point (**`/gainmotion`** / **`$gainmotion`**) for the entire **Gainmotion** video production suite. It guides the user through a crisp **3-step song-first creation flow** so every video's visuals, backgrounds, props, colors, typography, and pacing are tailored to the actual song rather than locked to a static showcase template:
+This is the single-command interactive entry point (**`/gainmotion`** / **`$gainmotion`**) for the entire **Gainmotion** video production suite. It guides the user through a crisp **3-step creation flow** so every video's visuals, backgrounds, props, colors, typography, and pacing are tailored to the actual song or product rather than locked to a static showcase template:
 
-1. **Step 1 — Pick Category & Skill** (`Motion Text` `#01`–`#04`, `#06` vs `Preset Edit` `#05`, `#07+`).
-2. **Step 2 — Choose Song Source** (**Use my own song** vs **Let AI choose a fitting song**).
-3. **Step 3 — Song-Adaptive Visual Direction & Asset Selection** (determine assets to use and tailor every visual motif to the chosen song's lyrics, emotion, and beat).
+1. **Step 1 — Pick Category & Skill** (`Motion Text` `#01`–`#04`, `#06` vs `Preset Edit` `#05`, `#07` vs `Product Launch` `#08+`).
+2. **Step 2 — Choose Audio / Narrative Source**:
+   - *For `Motion Text` & `Preset Edit`:* **Song-First** (**Use my own song** vs **Let AI choose a fitting song**).
+   - *For `Product Launch`:* **Product-First** (**Product story, target tagline, & voiceover/audio source** — User's own VO/music vs AI TTS + procedural ambient bed).
+3. **Step 3 — Adaptive Visual Direction & Asset Selection** (determine assets to use and tailor every visual motif, color role, and UI copy strictly to the chosen song or product).
 
 > **Language Adaptation Rule:** Always present the interactive questions and explanations in the **user's language** (matching their latest message), while keeping all generated Gainmotion repository code and manifests in English.
 
-> **Skip-If-Specified Rule:** If the user already answered any step in their initial prompt (e.g., already named a skill, pasted a song link, or gave an asset folder), carry those answers forward and ask **only** the remaining steps in order. Never repeat answered questions.
+> **Skip-If-Specified Rule:** If the user already answered any step in their initial prompt (e.g., already named a skill, pasted a song link, named their SaaS app, or gave an asset folder), carry those answers forward and ask **only** the remaining steps in order. Never repeat answered questions.
 
 ---
 
-## Interactive 3-Step Song-First Workflow (Mandatory)
+## Interactive 3-Step Creation Workflow (Mandatory)
 
 Use your platform's native multiple-choice UI tool whenever available (`AskUserQuestion` in Claude Code, `ask_question` in Antigravity, or a clean numbered menu in terminal/CLI agents like Codex, Gemini CLI, Cursor, or Hermes).
 
 ### Step 1 — Pick Category & Skill First
 
-*(Scan `references/CATALOG_MAP.md` and sibling `skills/*/SKILL.md` so any newly added `#08+` skills appear automatically.)*
+*(Scan `references/CATALOG_MAP.md` and sibling `skills/*/SKILL.md` so any newly added `#09+` skills appear automatically.)*
 
 #### Question 1A — Pick a Category
 1. **Motion Text (`motion-text`)** — Text- & lyric-focused kinetic videos (VSCode code-poetry, macro OLED coding, poetic literary serif spotlight, interactive 10-scene 3D OS worlds, or zero-pause 3D extruded kinetic typography sculptures).
 2. **Preset Edit (`preset-edit`)** — Portrait, footage & viral editorial montage presets (phone/social-UI multi-app montages or Y2K Cobalt Paper-Pop & 3D Polaroid gallery edits).
+3. **Product Launch (`product-launch`)** — Commercial SaaS, app, and startup launch films (minimalist editorial 9-scene launch commercials with interactive UI, tactile browser tabs, 3D phone showcase, and signature brand lockup).
 
 #### Question 1B — Pick the Visual Style / Skill
 - **If Category = `Motion Text` (`motion-text`):**
@@ -48,10 +51,14 @@ Use your platform's native multiple-choice UI tool whenever available (`AskUserQ
   1. **`#05 social-ui-edit`** — *Viral Phone/Social-UI & Portrait Montage* (`1440×1080` 4:3 or custom, `60 fps` OpenGL 3.3 GPU): 11 social/editorial templates driven by 38 frame-sampled curves (`T01–T38`), 2-stage cinema letterbox CD-R, GL-scissored 1-tile Library column reels, GLSL page-peel/iris/warmGrade, native JPG/MP4/WebM support & 4× shutter blur.
   2. **`#07 cobalt-paper-pop`** — *Cobalt Paper-Pop & 3D Polaroid Preset Edit* (`1088×1344` portrait or custom, `60 fps` OpenGL 3.3 GPU): fluid damped-extrema PCHIP camera across 5 seamless acts — circular iris + 3D tilted Spotify lyrics card, kinetic cobalt band + crossing double-helix + calligraphy pill, persistent 3D floating Polaroid gallery + multi-card zoom-out showcase, S-curve spline + 3-layer flicker headline, and giant dual-line pan + halo-free white-on-cobalt rewind inversion (`4× MSAA` + `6×` tent shutter).
 
+- **If Category = `Product Launch` (`product-launch`):**
+  1. **`#08 saas-product-launch`** — *Minimalist SaaS & App Product Launch Film* (`1920×1080` 16:9, `60 fps` OpenGL 3.3 GPU + 4× MSAA): minimalist 9-scene launch commercial — opening word reveal → sonar radar iris into procedural vector city map → 3 tactile app cards on a live Bezier ribbon → 6 scattered browser tabs → kinetic scale-zoom typography → dark CRT phosphor scanline interlude → 3D-tilted smartphone mockup + 5 orbiting app badges → 3 stacked pastel benefit cards + headline → tactile brand icon & 2-word tagline lockup.
+
 ---
 
-### Step 2 — Choose Song Source (Before Visual Mood or Assets!)
+### Step 2 — Choose Audio / Narrative Source (Before Visual Mood or Assets!)
 
+#### Path A — For `Motion Text` (`#01`–`#04`, `#06`) & `Preset Edit` (`#05`, `#07`): Choose Song Source
 Do **not** ask about visual mood, background worlds, or media assets until the song is decided. Ask the user how they want to pick the music:
 
 1. **Use my own song** *(Recommended)* — User provides a local audio file path, a YouTube/TikTok link, or a song title & artist (plus optional timestamp range such as `2:13–end` or `chorus`).
@@ -61,14 +68,22 @@ Do **not** ask about visual mood, background worlds, or media assets until the s
 - Verify the audio source, trim cleanly around musical/breath boundaries (zero abrupt mid-word cuts and zero trailing digital silence), extract 60 fps RMS + verified word timestamps, and study the **actual lyrics, narrative imagery, emotional shifts, and musical climaxes**.
 - Every downstream visual decision in Step 3 MUST be anchored to this song's real meaning and mood.
 
+#### Path B — For `Product Launch` (`#08+`): Choose Product Story & Voiceover/Audio Source
+Do **not** reuse sample brand copy (e.g., Obsidian or Notion) for a different product. Ask the user for:
+
+1. **Product Identity & Core Pitch** — Product name, what problem it solves, and the signature launch promise (the 9-scene script adapts seamlessly to their product).
+2. **Voiceover & Music Source:**
+   - **Use my own voiceover / music track** *(provide local `.wav`/`.mp3` path)*
+   - **Generate narration + clean ambient/SFX bed** *(AI writes a tight 19.2 s ~45–55 word launch script synced to the 9 scenes and prepares/guides TTS + royalty-free audio mix)*
+
 ---
 
-### Step 3 — Song-Adaptive Visual Direction & Asset Selection
+### Step 3 — Adaptive Visual Direction & Asset Selection
 
-> **Universal Song-Adaptation Law (All Skills `#01`–`#07+`):**
-> Every Gainmotion skill MUST adapt its backgrounds, props, color mood, code metaphors, UI copy, symbols, and scene pacing strictly to the **requested song's lyrics, situation, condition, and emotional arc**. Never blindly reuse legacy showcase themes (e.g., never put Christmas trees in a non-holiday song, never use heartbreak rain props for an uplifting love song, and never linger passively on one static scene when the lyric mood shifts).
+> **Universal Adaptation Law (All Skills `#01`–`#08+`):**
+> Every Gainmotion skill MUST adapt its backgrounds, props, color mood, code metaphors, UI copy, icons, symbols, and scene pacing strictly to the **requested song's lyrics/emotion** (for `Motion Text` / `Preset Edit`) or **requested product's identity/value proposition** (for `Product Launch`). Never blindly reuse legacy showcase themes, brands, or static scenes.
 
-Present **one focused intake pass** tailored to the chosen skill **and** the chosen song to confirm the **assets to use** and creative options:
+Present **one focused intake pass** tailored to the chosen skill **and** the chosen song/product to confirm the **assets to use** and creative options:
 
 #### If `#01 motion-text` was selected:
 - **Code & Visual Assets (choice):**
@@ -131,6 +146,16 @@ Present **one focused intake pass** tailored to the chosen skill **and** the cho
      - **Song-Matched Custom Accent** *(Adapts `cobalt_light/primary/deep` to match the song's mood while preserving crisp high-key studio paper contrast)*
   3. **Output Canvas & Shutter:** `1088×1344` (~4:5 portrait, `60 fps`, `6×` tent shutter) *(Recommended)*, `1080×1920` (9:16), or `1080×1080` (1:1); optional `--subframes 12` for extra-smooth rewind blur.
 
+#### If `#08 saas-product-launch` was selected:
+- **Brand Assets, Palette & Copy (choice):**
+  1. **Brand Logo Asset:**
+     - **My own transparent PNG/SVG-rendered logo (`logo_image_path`)** *(Recommended for real brand launches — automatically matted inside the Scene 9 tactile rounded card)*
+     - **Procedural Brand Mark (`logo_type`)** — `monogram` *(auto-generated rounded brand tile from brand name & accent color)*, `obsidian_crystal`, or `notion_cube`
+  2. **Color Palette Direction:**
+     - **High-Key Editorial Studio + Custom Brand Accent** *(Recommended — soft studio neutral canvas + custom brand hex for radar/map/ribbon/accent word + harmonious pastel Scene 8 benefit cards)*
+     - **Classic Editorial Showcase Palette** *(soft studio violet/obsidian or cobalt editorial tones + dark `#06050A` CRT scanline interlude)*
+  3. **Scene Copy Adaptation:** Confirm the opening phrase (Scene 1), map headline & POI labels (Scene 2), 3 app trail icons (Scene 3), 6 browser-tab pain points (Scene 4), 3-word kinetic zoom phrase (Scene 5), dark CRT interlude phrase (Scene 6), 3D phone wallpaper & 5 orbiting badges (Scene 7), 3 stacked pastel benefit cards + headline (Scene 8), and final brand icon + 2-word tagline lockup (Scene 9).
+
 ---
 
 ### Step 4 — Resolve & Execute the Chosen Skill
@@ -146,4 +171,4 @@ Present **one focused intake pass** tailored to the chosen skill **and** the cho
 
 ## Reference Catalog
 
-See [`references/CATALOG_MAP.md`](references/CATALOG_MAP.md) for the complete self-contained capability matrix of every Gainmotion skill across both categories.
+See [`references/CATALOG_MAP.md`](references/CATALOG_MAP.md) for the complete self-contained capability matrix of every Gainmotion skill across all three categories (`Motion Text`, `Preset Edit`, and `Product Launch`).

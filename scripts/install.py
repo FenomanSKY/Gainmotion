@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# [Modified by Gemini - 2026-12-04] Cross-platform multi-agent skill installer for Gainmotion (added --category, --list, & Windows Antigravity skills.json registration)
+# [Modified by Gemini - 2026-12-05] Cross-platform multi-agent skill installer for Gainmotion (added product-launch Category 3 alongside router, motion-text & preset-edit)
 """
 Install Gainmotion skills into Claude Code, Codex, Cursor, Gemini/Antigravity,
 OpenCode, Hermes, or any custom Agent Skills directory.
@@ -11,6 +11,7 @@ Examples:
   python scripts/install.py --agent antigravity
   python scripts/install.py --agent claude --category motion-text
   python scripts/install.py --agent claude --category preset-edit
+  python scripts/install.py --agent claude --category product-launch
   python scripts/install.py --agent claude --project /path/to/my-repo
   python scripts/install.py --agent all --mode copy
   python scripts/install.py --agent claude --include-shared --dry-run
@@ -30,7 +31,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = REPO_ROOT / "skills"
 SHARED_SKILLS_DIR = REPO_ROOT / "shared" / "reference-skills"
-VALID_CATEGORIES = ("router", "motion-text", "preset-edit")
+VALID_CATEGORIES = ("router", "motion-text", "preset-edit", "product-launch")
 
 
 def parse_skill_metadata(skill_dir: Path) -> dict[str, str]:
@@ -265,7 +266,7 @@ def main() -> int:
         "--category",
         action="append",
         choices=list(VALID_CATEGORIES),
-        help="Filter skills by Gainmotion category (repeatable: router, motion-text, preset-edit).",
+        help="Filter skills by Gainmotion category (repeatable: router, motion-text, preset-edit, product-launch).",
     )
     parser.add_argument(
         "--skill",

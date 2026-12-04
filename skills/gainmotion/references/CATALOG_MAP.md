@@ -1,15 +1,17 @@
-<!-- [Modified by Gemini - 2026-12-04] Self-Contained Catalog Routing Matrix for Gainmotion Launcher (/gainmotion) — Song-First Flow & 21 Poetic Worlds -->
+<!-- [Modified by Gemini - 2026-12-05] Self-Contained Catalog Routing Matrix for Gainmotion Launcher (/gainmotion) — 3 Categories (#01–#08) -->
 # Gainmotion Catalog & Routing Map (`CATALOG_MAP.md`)
 
-> Self-contained quick-reference matrix used by `skills/gainmotion/SKILL.md` so AI agents can run the **3-Step Song-First Workflow** (`Pick Skill → Pick Song (Own vs AI) → Adapt Visuals to Song & Pick Assets`) accurately across every skill, even when installed standalone.
+> Self-contained quick-reference matrix used by `skills/gainmotion/SKILL.md` so AI agents can run the **3-Step Creation Workflow** (`Pick Skill → Pick Audio/Narrative Source → Adapt Visuals & Pick Assets`) accurately across all three categories, even when installed standalone.
 
 ---
 
 ## Universal Workflow Order (All Skills)
 
-1. **Skill First:** Choose Category (`Motion Text` vs `Preset Edit`) and Skill (`#01`–`#07+`).
-2. **Song Second:** Choose **User's Own Song** (local file, link, or title + segment) vs **AI-Selected Song** (AI suggests 2–3 fitting tracks for approval), then analyze the lyrics, emotion, imagery, and dynamics.
-3. **Song-Adaptive Visuals & Assets Third:** Every skill adapts its backgrounds, colors, props, code metaphors, UI text, and scene pacing to the requested song, then confirms the assets to use before rendering.
+1. **Skill First:** Choose Category (`Motion Text`, `Preset Edit`, or `Product Launch`) and Skill (`#01`–`#08+`).
+2. **Source Second:**
+   - *Motion Text & Preset Edit:* Choose **User's Own Song** (local file, link, or title + segment) vs **AI-Selected Song** (AI suggests 2–3 fitting tracks for approval), then analyze the lyrics, emotion, imagery, and dynamics.
+   - *Product Launch:* Define the **Product Identity & Core Pitch** plus **Voiceover/Music Source** (user's own audio vs AI script + TTS/ambient bed).
+3. **Adaptive Visuals & Assets Third:** Every skill adapts its backgrounds, colors, props, code metaphors, UI text, icons, and scene pacing to the requested song or product, then confirms the assets to use before rendering.
 
 ---
 
@@ -34,6 +36,14 @@
 
 ---
 
-## Dynamic Discovery for Future Skills (`#08+`)
+## Category 3 — `Product Launch` (`product-launch`)
 
-Whenever running inside a cloned Gainmotion repository or full plugin installation, also check `skills/*/SKILL.md` for any newer skills beyond `#07` and group them automatically under their `metadata.category` (`motion-text` or `preset-edit`) before displaying Step 1 of the picker.
+| ID | Slug | Best Used When User Wants... | Default Format | Engine | Product-Adaptive Visuals & Asset Intake (Step 3) |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| **`#08`** | `saas-product-launch` | Minimalist 9-scene SaaS/app launch commercial: 2-word opening reveal → sonar radar iris into procedural vector city map → 3 tactile app tiles on a live Bezier ribbon → 6 scattered browser tabs → kinetic scale-zoom typography → dark CRT phosphor scanline interlude → 3D-tilted smartphone mockup + 5 orbiting badges → 3 stacked pastel value cards + headline → tactile brand icon & 2-word tagline lockup | `1920×1080` 16:9 · `60 fps` | **OpenGL 3.3 GPU** (`ModernGL`, `4× MSAA`, procedural radar iris/CRT/3D perspective shaders) | Brand logo (`logo_image_path` PNG vs procedural `monogram`/`obsidian_crystal`/`notion_cube`), brand accent & pastel card palette, voiceover/music track (`audio_path`), and custom 9-scene UI/feature copy tailored to the launched product |
+
+---
+
+## Dynamic Discovery for Future Skills (`#09+`)
+
+Whenever running inside a cloned Gainmotion repository or full plugin installation, also check `skills/*/SKILL.md` for any newer skills beyond `#08` and group them automatically under their `metadata.category` (`motion-text`, `preset-edit`, or `product-launch`) before displaying Step 1 of the picker.

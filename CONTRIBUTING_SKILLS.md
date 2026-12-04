@@ -1,4 +1,4 @@
-<!-- [Modified by Gemini - 2026-12-04] Standard Packaging Guide for Adding New Skills & Categories to Gainmotion -->
+<!-- [Modified by Gemini - 2026-12-05] Standard Packaging Guide for Adding New Skills & Categories to Gainmotion (3 Categories: motion-text, preset-edit, product-launch) -->
 # Contributing New Skills to Gainmotion (`CONTRIBUTING_SKILLS.md`)
 
 To keep **Gainmotion** clean, global, Claude-Code-ready, and distribution-ready as the numbered skill collection grows (`#01`, `#02`, `#03`, ...), every new skill must follow this packaging standard.
@@ -7,19 +7,21 @@ To keep **Gainmotion** clean, global, Claude-Code-ready, and distribution-ready 
 
 ## 1. Categories, Directory & Naming Rules (`agentskills.io` + Claude Code Compatible)
 
-1. **Assign One Top-Level Category (`metadata.category`):** Every flagship skill belongs to one of Gainmotion's two primary categories:
-   - **`motion-text`** — Text- & lyric-driven kinetic video engines (code-poetry, OLED coding, literary spotlight cinema, interactive OS lyric worlds).
+1. **Assign One Top-Level Category (`metadata.category`):** Every flagship skill belongs to one of Gainmotion's three primary categories:
+   - **`motion-text`** — Text- & lyric-driven kinetic video engines (code-poetry, OLED coding, literary spotlight cinema, interactive OS lyric worlds, 3D extruded kinetic typography sculptures).
    - **`preset-edit`** — Portrait, footage & social-UI video edit presets where swapping photos, short video clips, handle, and audio produces a finished 60 fps montage.
+   - **`product-launch`** — Commercial SaaS, app, and startup launch film engines driven by a portable brand JSON manifest, custom UI copy, optional logo PNG, and voiceover/ambient audio.
 2. **Flat Folder Slug == Frontmatter `name`:** Always place every flagship skill directly inside `skills/<skill-slug>/` (do **not** nest under category subdirectories, which would break Claude Code plugins and `npx skills add`). `<skill-slug>` must use lowercase letters, digits, and hyphens only (`^[a-z0-9]+(-[a-z0-9]+)*$`) and **exactly match** the `name:` field in `SKILL.md` YAML frontmatter.
 3. **Sequential Catalog Numbering (`#01`, `#02`, `#03`, ...):** Assign the next sequential two-digit ID inside:
-   - `SKILL.md` YAML frontmatter (`metadata.skill_id: "07"`, `metadata.category: "motion-text"` or `"preset-edit"`)
-   - `skills/<skill-slug>/README.md` (`# Skill #07 — <Title>`)
-   - Root [`README.md`](README.md) under the matching category table (**Category 1 — Motion Text** or **Category 2 — Preset Edit**)
+   - `SKILL.md` YAML frontmatter (`metadata.skill_id: "09"`, `metadata.category: "motion-text" | "preset-edit" | "product-launch"`)
+   - `skills/<skill-slug>/README.md` (`# Skill #09 — <Title>`)
+   - Root [`README.md`](README.md) under the matching category table (**Category 1 — Motion Text**, **Category 2 — Preset Edit**, or **Category 3 — Product Launch**)
    - Root [`CLAUDE.md`](CLAUDE.md) Skill Discovery table under the matching category
 4. **100% English Everywhere:** All documentation, code comments, JSON keys, CLI messages, test assertions, and QA reports must be written in clear English.
 
 ```text
 skills/
+├── gainmotion/               # Skill #00 [router]
 ├── motion-text/              # Skill #01 [motion-text]
 ├── vscode-oled-lyric/        # Skill #02 [motion-text]
 ├── poetic-spotlight-lyric/   # Skill #03 [motion-text]
@@ -27,7 +29,8 @@ skills/
 ├── social-ui-edit/           # Skill #05 [preset-edit]
 ├── kinetic-3d-sculpture/     # Skill #06 [motion-text]
 ├── cobalt-paper-pop/         # Skill #07 [preset-edit]
-└── <next-skill-slug>/        # Skill #08 [motion-text | preset-edit]
+├── saas-product-launch/      # Skill #08 [product-launch]
+└── <next-skill-slug>/        # Skill #09 [motion-text | preset-edit | product-launch]
 ```
 
 ---
@@ -37,13 +40,13 @@ skills/
 Every `skills/<skill-slug>/` directory **must** include:
 
 1. **`README.md`** — Human overview containing:
-   - Skill number (`#07`, ...), category (`Motion Text` or `Preset Edit`), and name
+   - Skill number (`#09`, ...), category (`Motion Text`, `Preset Edit`, or `Product Launch`), and name
    - **Contents** (techniques, templates, visual layers)
    - **Output** (format, FPS, resolution, measured metrics, hero preview)
    - **Purpose** (creative/production problem solved)
    - **Reading Order**
    - **Quick Start** (reproducible commands on a fresh machine)
-2. **`SKILL.md`** — Valid `agentskills.io` & Claude Code contract starting with `---` on line 1, YAML frontmatter (`name`, `description`, `metadata.skill_id`, `metadata.category`, `metadata.version`), mandatory reading order, **Phase 0 Song-First Interactive Intake** (`Song Source: User's Own Song vs AI-Selected Song` → `Song-Adaptive Visual Direction & Asset Selection`), step-by-step workflow, hard aesthetic/motion constraints, and QA gates.
+2. **`SKILL.md`** — Valid `agentskills.io` & Claude Code contract starting with `---` on line 1, YAML frontmatter (`name`, `description`, `metadata.skill_id`, `metadata.category`, `metadata.version`), mandatory reading order, **Phase 0 Source-First Interactive Intake** (`Song-First` for `motion-text`/`preset-edit`, or `Product-First` for `product-launch`), step-by-step workflow, hard aesthetic/motion constraints, and QA gates.
 3. **`DEPENDENCIES_AND_STACK.md`** — Transparent inventory of:
    - Exact rendering platform/engine (e.g., Python + OpenCV + FFmpeg, OpenGL 3.3 ModernGL, Remotion + WebGL2, Three.js)
    - Supporting reference skills from `shared/reference-skills/` or external references
@@ -62,13 +65,13 @@ Every `skills/<skill-slug>/` directory **must** include:
 
 ## 3. Pre-Commit Verification Checklist
 
-- [ ] Added a numbered row under the correct category (**Motion Text** or **Preset Edit**) in root [`README.md`](README.md) and [`CLAUDE.md`](CLAUDE.md).
-- [ ] Confirmed `skills/<slug>/SKILL.md` starts with `---` on line 1, `name:` exactly matches `<slug>`, and `metadata.category` is `motion-text` or `preset-edit`.
+- [ ] Added a numbered row under the correct category (**Motion Text**, **Preset Edit**, or **Product Launch**) in root [`README.md`](README.md) and [`CLAUDE.md`](CLAUDE.md).
+- [ ] Confirmed `skills/<slug>/SKILL.md` starts with `---` on line 1, `name:` exactly matches `<slug>`, and `metadata.category` is `motion-text`, `preset-edit`, or `product-launch`.
 - [ ] Confirmed **100% English** across all markdown, code, comments, and CLI output.
-- [ ] Updated all multi-agent manifests (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.antigravity-plugin/`, `gemini-extension.json`, `AGENTS.md`, `GEMINI.md`).
+- [ ] Updated all multi-agent manifests (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.antigravity-plugin/`, `gemini-extension.json`, `AGENTS.md`, `GEMINI.md`, `skills/gainmotion/`).
 - [ ] Verified cross-agent & category discovery (`python scripts/install.py --list` and `python scripts/install.py --agent all --dry-run`).
 - [ ] Placed any reusable cross-skill playbook or script in `shared/` and documented it in [`shared/reference-skills/READING_GUIDE.md`](shared/reference-skills/READING_GUIDE.md) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 - [ ] Verified license hygiene (no GPL/AGPL source code copied into this source-available non-resale repo).
 - [ ] Ran clean leak scan: **0 secrets, 0 tokens, 0 personal paths, 0 temporary artifacts (`__pycache__`, `.runtime/`, `tmp/`, `.venv/`)**.
 - [ ] Executed the engine's standalone unit test suite and verified 100% pass from inside the repository.
-- [ ] Logged any copyrighted showcase media in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+- [ ] Logged any showcase media & third-party attribution notes in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "id": "template_saas_launch",
+    "brand_name": "Flowspace",
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "duration_s": 19.1667,
+    "audio_path": "./audio.wav"
+  },
+  "palette": {
+    "studio_bg_top": "#F5F8F7",
+    "studio_bg_mid": "#ECF2F0",
+    "studio_bg_cloud": "#E1EAE7",
+    "ink_dark": "#0F171A",
+    "accent_primary": "#0D9488",
+    "ribbon_blue": "#14B8A6",
+    "dark_bg": "#04080A",
+    "dark_text": "#FFFFFF",
+    "dark_ghost": "#5EEAD4"
+  },
+  "scene1_opening": {
+    "words": [
+      { "text": "Modern", "start": 0.08, "end": 0.22 },
+      { "text": "teams", "start": 0.20, "end": 0.34 }
+    ],
+    "exit_start": 0.68,
+    "exit_end": 0.78
+  },
+  "scene2_everywhere": {
+    "radar_enter": 0.71,
+    "iris_start": 1.03,
+    "iris_end": 1.24,
+    "glitch_start": 1.25,
+    "glitch_end": 1.36,
+    "hold_end": 2.24,
+    "exit_end": 2.40,
+    "radar_outer_hex": "#10B981",
+    "radar_ring_hex": "#2DD4BF",
+    "radar_dot_hex": "#0F766E",
+    "headline": "Everywhere",
+    "map_theme": "london_bright",
+    "map_labels": ["PRODUCT", "DESIGN", "ENG HQ", "SPRINTS", "DOCS", "RELEASES"]
+  },
+  "scene3_trail": {
+    "start": 2.40,
+    "end": 5.33,
+    "ribbon_hex": "#14B8A6",
+    "icons": [
+      {
+        "type": "notes_pad",
+        "label": "Specs",
+        "header_hex": "#5EEAD4",
+        "body_hex": "#FFFFFF",
+        "arrive_t": 2.40,
+        "leave_t": 3.25
+      },
+      {
+        "type": "reminders_list",
+        "label": "Sprints",
+        "dots": ["#0D9488", "#F59E0B", "#3B82F6"],
+        "arrive_t": 3.68,
+        "leave_t": 4.38
+      },
+      {
+        "type": "graph_node",
+        "label": "Roadmap",
+        "top_hex": "#5EEAD4",
+        "bot_hex": "#0F766E",
+        "arrive_t": 4.84,
+        "shrink_start": 5.13,
+        "shrink_end": 5.33
+      }
+    ]
+  },
+  "scene4_tabs": {
+    "enter_start": 5.30,
+    "enter_end": 5.58,
+    "whip_start": 6.23,
+    "whip_end": 6.67,
+    "cards": [
+      {
+        "slot": "top_left",
+        "bg_top": "#5EEAD4",
+        "bg_bot": "#99F6E4",
+        "title": "Design Reviews",
+        "subtitle": "14 open comment threads",
+        "cta": "Open Spec",
+        "cta_hex": "#0F766E",
+        "style": "browser_stack",
+        "light_text": false
+      },
+      {
+        "slot": "top_center",
+        "bg_top": "#134E4A",
+        "bg_bot": "#0F766E",
+        "title": "Live Velocity",
+        "subtitle": "Zero status meetings",
+        "cta": "View Metrics",
+        "cta_hex": "#2DD4BF",
+        "style": "dashboard_bars",
+        "light_text": true
+      },
+      {
+        "slot": "top_right",
+        "bg_top": "#0F766E",
+        "bg_bot": "#0EA5E9",
+        "title": "Release Tickets,",
+        "subtitle": "shipped on time",
+        "cta": "Ship v2.0",
+        "cta_hex": "#FFFFFF",
+        "style": "floating_tickets",
+        "light_text": true,
+        "dof_blur": 2.2
+      },
+      {
+        "slot": "bot_left",
+        "bg_top": "#071318",
+        "bg_bot": "#0E2933",
+        "title": "Real-time sync",
+        "subtitle": "across every timezone.",
+        "cta": "Connect",
+        "cta_hex": "#14B8A6",
+        "style": "neon_arc",
+        "light_text": true
+      },
+      {
+        "slot": "bot_center",
+        "bg_top": "#1E5B63",
+        "bg_bot": "#52A4A8",
+        "title": "Clean workflows",
+        "subtitle": "built for speed.",
+        "cta": "Start Free",
+        "cta_hex": "#FFFFFF",
+        "style": "wind_turbines",
+        "light_text": true
+      },
+      {
+        "slot": "bot_right",
+        "bg_top": "#082F49",
+        "bg_bot": "#041624",
+        "title": "Ship Faster",
+        "subtitle": "One Unified Core",
+        "cta": "Launch App",
+        "cta_hex": "#0EA5E9",
+        "style": "concentric_rings",
+        "light_text": true
+      }
+    ]
+  },
+  "scene5_slows": {
+    "words": [
+      { "text": "So,", "start": 6.93, "end": 7.07, "accent": false },
+      { "text": "shipping", "start": 7.10, "end": 7.24, "accent": false },
+      { "text": "slows", "start": 7.27, "end": 7.41, "accent": true }
+    ],
+    "zoom_start": 7.95,
+    "zoom_peak": 8.20,
+    "creep_end": 8.88,
+    "pullback_end": 9.24
+  },
+  "scene6_dark": {
+    "smash_start": 9.23,
+    "land_t": 9.37,
+    "exit_start": 9.90,
+    "exit_end": 10.22,
+    "text": "focus disappears",
+    "scanline_period_px": 10,
+    "glow_strength": 1.0
+  },
+  "scene7_phone": {
+    "enter_start": 10.23,
+    "orbit_burst_start": 11.13,
+    "orbit_burst_end": 11.50,
+    "vacuum_start": 12.08,
+    "vacuum_end": 12.35,
+    "whip_start": 13.12,
+    "whip_end": 13.56,
+    "status_time": "09:41",
+    "wallpaper_style": "notion_blue_mesh",
+    "badges": { "mail": "218", "reminders": "4", "home": "9", "phone": "2", "msg": "31" },
+    "orbit_icons": [
+      { "type": "code_braces", "label": "{}", "bg": "#0EA5E9", "pos": [-0.54, 0.44], "rot_deg": -14 },
+      { "type": "docs_sheet", "label": "Doc", "bg": "#14B8A6", "pos": [-0.56, -0.14], "rot_deg": 4 },
+      { "type": "canvas_grid", "label": "Grid", "bg": "#10B981", "pos": [0.46, 0.34], "rot_deg": -4 },
+      { "type": "link_nodes", "label": "API", "bg": "#6366F1", "pos": [0.64, -0.02], "rot_deg": 2 },
+      { "type": "pdf_sheet", "label": "Spec", "bg": "#F59E0B", "pos": [0.34, -0.52], "rot_deg": 4 }
+    ]
+  },
+  "scene8_cards": {
+    "start": 13.68,
+    "pullback_start": 15.26,
+    "pullback_end": 15.67,
+    "burst_start": 16.24,
+    "burst_end": 16.39,
+    "headline": "Ship together",
+    "cards": [
+      {
+        "title": "Sprint Planning",
+        "subtitle": "Auto-Prioritized",
+        "bg_hex": "#CCFBF1",
+        "title_hex": "#115E59",
+        "sub_hex": "#0F766E",
+        "icon_hex": "#0D9488",
+        "icon_type": "checklist",
+        "enter_t": 13.68
+      },
+      {
+        "title": "Live Docs",
+        "subtitle": "Synced to Issues",
+        "bg_hex": "#DBEAFE",
+        "title_hex": "#1E40AF",
+        "sub_hex": "#2563EB",
+        "icon_hex": "#1D4ED8",
+        "icon_type": "document",
+        "enter_t": 14.12
+      },
+      {
+        "title": "Release Radar",
+        "subtitle": "Zero Bottlenecks",
+        "bg_hex": "#FEF3C7",
+        "title_hex": "#92400E",
+        "sub_hex": "#B45309",
+        "icon_hex": "#D97706",
+        "icon_type": "lightbulb",
+        "enter_t": 14.56
+      }
+    ]
+  },
+  "scene9_lockup": {
+    "enter_start": 16.47,
+    "slide_start": 17.18,
+    "slide_end": 17.45,
+    "end_t": 19.1667,
+    "logo_type": "monogram",
+    "logo_text": "F",
+    "logo_primary_hex": "#0D9488",
+    "logo_secondary_hex": "#FFFFFF",
+    "tile_bg_hex": "#F2F7F6",
+    "tagline_words": [
+      { "text": "Work.", "start": 17.20, "end": 17.43 },
+      { "text": "In Sync.", "start": 17.47, "end": 17.68 }
+    ]
+  }
+}

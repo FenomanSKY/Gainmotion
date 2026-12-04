@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "id": "obsidian_launch_showcase",
+    "brand_name": "Obsidian",
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "duration_s": 19.1667,
+    "audio_path": "./obsidian_audio.wav"
+  },
+  "palette": {
+    "studio_bg_top": "#F7F6FA",
+    "studio_bg_mid": "#EFEDF5",
+    "studio_bg_cloud": "#E5E2EE",
+    "ink_dark": "#12101A",
+    "accent_primary": "#7C3AED",
+    "ribbon_blue": "#7C3AED",
+    "dark_bg": "#06050A",
+    "dark_text": "#FFFFFF",
+    "dark_ghost": "#A78BFA"
+  },
+  "scene1_opening": {
+    "words": [
+      { "text": "Every", "start": 0.06, "end": 0.20 },
+      { "text": "day", "start": 0.18, "end": 0.32 }
+    ],
+    "exit_start": 0.68,
+    "exit_end": 0.78
+  },
+  "scene2_everywhere": {
+    "radar_enter": 0.71,
+    "iris_start": 1.03,
+    "iris_end": 1.24,
+    "glitch_start": 1.25,
+    "glitch_end": 1.36,
+    "hold_end": 2.24,
+    "exit_end": 2.40,
+    "radar_outer_hex": "#8B5CF6",
+    "radar_ring_hex": "#A78BFA",
+    "radar_dot_hex": "#6D28D9",
+    "headline": "Everywhere",
+    "map_theme": "obsidian_violet",
+    "map_labels": ["DAILY NOTES", "SECOND BRAIN", "VAULT 01", "BACKLINKS", "CANVAS", "PLUGINS"]
+  },
+  "scene3_trail": {
+    "start": 2.40,
+    "end": 5.33,
+    "ribbon_hex": "#7C3AED",
+    "icons": [
+      {
+        "type": "markdown_doc",
+        "label": "Markdown",
+        "header_hex": "#A78BFA",
+        "body_hex": "#FFFFFF",
+        "arrive_t": 2.40,
+        "leave_t": 3.25
+      },
+      {
+        "type": "tags_bookmarks",
+        "label": "Drafts",
+        "dots": ["#7C3AED", "#EC4899", "#06B6D4"],
+        "arrive_t": 3.68,
+        "leave_t": 4.38
+      },
+      {
+        "type": "graph_node",
+        "label": "Research",
+        "top_hex": "#C4B5FD",
+        "bot_hex": "#6D28D9",
+        "arrive_t": 4.84,
+        "shrink_start": 5.13,
+        "shrink_end": 5.33
+      }
+    ]
+  },
+  "scene4_tabs": {
+    "enter_start": 5.30,
+    "enter_end": 5.58,
+    "whip_start": 6.23,
+    "whip_end": 6.67,
+    "cards": [
+      {
+        "slot": "top_left",
+        "bg_top": "#8B7CE8",
+        "bg_bot": "#B9B0F5",
+        "title": "Research Papers",
+        "subtitle": "48 unread PDF highlights",
+        "cta": "Open Library",
+        "cta_hex": "#5B21B6",
+        "style": "browser_stack",
+        "light_text": false
+      },
+      {
+        "slot": "top_center",
+        "bg_top": "#2D1B69",
+        "bg_bot": "#5B3CA8",
+        "title": "Local-First Markdown",
+        "subtitle": "Plain text forever",
+        "cta": "Sync Vault",
+        "cta_hex": "#A78BFA",
+        "style": "dashboard_bars",
+        "light_text": true
+      },
+      {
+        "slot": "top_right",
+        "bg_top": "#5B21B6",
+        "bg_bot": "#9333EA",
+        "title": "Web Clippers,",
+        "subtitle": "bookmarks & drafts",
+        "cta": "Save Clipping",
+        "cta_hex": "#FFFFFF",
+        "style": "floating_tickets",
+        "light_text": true,
+        "dof_blur": 2.2
+      },
+      {
+        "slot": "bot_left",
+        "bg_top": "#0F0A1E",
+        "bg_bot": "#26174A",
+        "title": "The graph behind",
+        "subtitle": "every thought.",
+        "cta": "Graph View",
+        "cta_hex": "#8B5CF6",
+        "style": "neon_arc",
+        "light_text": true
+      },
+      {
+        "slot": "bot_center",
+        "bg_top": "#2A6B78",
+        "bg_bot": "#63A9B2",
+        "title": "Capture every lecture",
+        "subtitle": "and fleeting idea fast.",
+        "cta": "Daily Note",
+        "cta_hex": "#FFFFFF",
+        "style": "wind_turbines",
+        "light_text": true
+      },
+      {
+        "slot": "bot_right",
+        "bg_top": "#2E1065",
+        "bg_bot": "#0F0722",
+        "title": "Own Your Knowledge",
+        "subtitle": "Offline by Design",
+        "cta": "Create Vault",
+        "cta_hex": "#7C3AED",
+        "style": "concentric_rings",
+        "light_text": true
+      }
+    ]
+  },
+  "scene5_slows": {
+    "words": [
+      { "text": "So,", "start": 6.93, "end": 7.07, "accent": false },
+      { "text": "thinking", "start": 7.10, "end": 7.24, "accent": false },
+      { "text": "slows", "start": 7.27, "end": 7.41, "accent": true }
+    ],
+    "zoom_start": 7.95,
+    "zoom_peak": 8.20,
+    "creep_end": 8.88,
+    "pullback_end": 9.24
+  },
+  "scene6_dark": {
+    "smash_start": 9.23,
+    "land_t": 9.37,
+    "exit_start": 9.90,
+    "exit_end": 10.22,
+    "text": "context disappears",
+    "scanline_period_px": 10,
+    "glow_strength": 1.0
+  },
+  "scene7_phone": {
+    "enter_start": 10.23,
+    "orbit_burst_start": 11.13,
+    "orbit_burst_end": 11.50,
+    "vacuum_start": 12.08,
+    "vacuum_end": 12.35,
+    "whip_start": 13.12,
+    "whip_end": 13.56,
+    "status_time": "09:41",
+    "wallpaper_style": "obsidian_purple_graph",
+    "badges": { "mail": "412", "reminders": "7", "home": "12", "phone": "5", "msg": "89" },
+    "orbit_icons": [
+      { "type": "md_badge", "label": "MD", "bg": "#7C3AED", "pos": [-0.54, 0.44], "rot_deg": -14 },
+      { "type": "pdf_sheet", "label": "PDF", "bg": "#E11D48", "pos": [-0.56, -0.14], "rot_deg": 4 },
+      { "type": "code_braces", "label": "{}", "bg": "#0EA5E9", "pos": [0.46, 0.34], "rot_deg": -4 },
+      { "type": "link_nodes", "label": "Link", "bg": "#8B5CF6", "pos": [0.64, -0.02], "rot_deg": 2 },
+      { "type": "canvas_grid", "label": "Grid", "bg": "#10B981", "pos": [0.34, -0.52], "rot_deg": 4 }
+    ]
+  },
+  "scene8_cards": {
+    "start": 13.68,
+    "pullback_start": 15.26,
+    "pullback_end": 15.67,
+    "burst_start": 16.24,
+    "burst_end": 16.39,
+    "headline": "Grow together",
+    "cards": [
+      {
+        "title": "Daily Notes",
+        "subtitle": "Synced Locally",
+        "bg_hex": "#E4D8FF",
+        "title_hex": "#4C1D95",
+        "sub_hex": "#6D28D9",
+        "icon_hex": "#5B21B6",
+        "icon_type": "checklist",
+        "enter_t": 13.68
+      },
+      {
+        "title": "Backlinks",
+        "subtitle": "42 Connections",
+        "bg_hex": "#CBEFFF",
+        "title_hex": "#0E5A7A",
+        "sub_hex": "#2B7A9E",
+        "icon_hex": "#0369A1",
+        "icon_type": "link_chain",
+        "enter_t": 14.12
+      },
+      {
+        "title": "Graph View",
+        "subtitle": "Second Brain",
+        "bg_hex": "#FFEAB8",
+        "title_hex": "#854D0E",
+        "sub_hex": "#A16207",
+        "icon_hex": "#B45309",
+        "icon_type": "graph_cluster",
+        "enter_t": 14.56
+      }
+    ]
+  },
+  "scene9_lockup": {
+    "enter_start": 16.47,
+    "slide_start": 17.18,
+    "slide_end": 17.45,
+    "end_t": 19.1667,
+    "logo_type": "obsidian_crystal",
+    "logo_primary_hex": "#7C3AED",
+    "logo_secondary_hex": "#C4B5FD",
+    "tile_bg_hex": "#F4F2FA",
+    "tagline_words": [
+      { "text": "Think.", "start": 17.20, "end": 17.43 },
+      { "text": "Connected.", "start": 17.47, "end": 17.68 }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-<!-- [Modified by Gemini - 2026-12-04] Reading Map for Shared Supporting Skills & Tools (Skill #01–#07 across Motion Text & Preset Edit) -->
+<!-- [Modified by Gemini - 2026-12-05] Reading Map for Shared Supporting Skills & Tools (Skills #01–#08 across Motion Text, Preset Edit & Product Launch) -->
 # Supporting Skills & Tools Reading Guide (`READING_GUIDE.md`)
 
 Gainmotion skills share a common foundation of motion-physics playbooks, reference-dissection methodologies, and automated QA scripts under `shared/`. This map explains **what to read, when to read it, and how each piece affects final render quality**.
@@ -23,12 +23,12 @@ Gainmotion skills share a common foundation of motion-physics playbooks, referen
 
 ## 2. External Reference-Dissection Methodologies (Referenced Only — Apache-2.0)
 
-During the original R&D phases of **Category 1 (`Motion Text`)** skills (`#01 motion-text`, `#02 vscode-oled-lyric`, `#03 poetic-spotlight-lyric`, `#04 os-world-lyric`, `#06 kinetic-3d-sculpture`) and **Category 2 (`Preset Edit`)** skills (`#05 social-ui-edit`, `#07 cobalt-paper-pop`), two external reverse-engineering workflows guided the frame-by-frame reference breakdowns (`skills/*/FRAME_BY_FRAME_ANALYSIS.md`). They are **referenced by methodology only** (zero source code vendored):
+During the original R&D phases of **Category 1 (`Motion Text`)** skills (`#01 motion-text`, `#02 vscode-oled-lyric`, `#03 poetic-spotlight-lyric`, `#04 os-world-lyric`, `#06 kinetic-3d-sculpture`), **Category 2 (`Preset Edit`)** skills (`#05 social-ui-edit`, `#07 cobalt-paper-pop`), and **Category 3 (`Product Launch`)** skills (`#08 saas-product-launch`), two external reverse-engineering workflows guided the frame-by-frame reference breakdowns (`skills/*/FRAME_BY_FRAME_ANALYSIS.md`). They are **referenced by methodology only** (zero source code vendored):
 
 | Methodology | License | Contribution to Gainmotion |
 | :--- | :---: | :--- |
 | **`rea-video`** | Apache-2.0 | Shot classification (`code/template render` vs. live action/3D/AI), overlay layering audit, and audio-event alignment. |
-| **`reverse-any-video`** | Apache-2.0 | Multi-rate frame extraction (`2 fps` global sheet + `12 fps` transition micro-strips) and frame-by-frame visual parity verification against the reference. |
+| **`reverse-any-video`** | Apache-2.0 | Multi-rate frame extraction (`2 fps` global sheet + `10–30 fps` transition micro-strips) and frame-by-frame visual parity verification against the reference. |
 
 ---
 
@@ -37,4 +37,4 @@ During the original R&D phases of **Category 1 (`Motion Text`)** skills (`#01 mo
 | Script | Purpose | Example Usage |
 | :--- | :--- | :--- |
 | **[`extract_audio_features.py`](../tools/extract_audio_features.py)** | Extracts normalized `60 fps` (or custom FPS) audio RMS envelopes to JSON and optionally runs local `faster-whisper` via direct FFmpeg 16 kHz PCM → NumPy (avoids PyAV codec issues). | `python shared/tools/extract_audio_features.py --audio clip.wav --out-rms rms_60fps.json --out-words words.json` |
-| **[`video_qa.py`](../tools/video_qa.py)** | Audits any rendered MP4 for duration, peak dB headroom, mean loudness, longest silence, silence %, longest frozen segment, and shot count/length. | `python shared/tools/video_qa.py skills/motion-text/showcase/about_you_sample.mp4` |
+| **[`video_qa.py`](../tools/video_qa.py)** | Audits any rendered MP4 for duration, peak dB headroom, mean loudness, longest silence, silence %, longest frozen segment, and shot count/length. | `python shared/tools/video_qa.py skills/saas-product-launch/showcase/obsidian_launch_sample.mp4` |

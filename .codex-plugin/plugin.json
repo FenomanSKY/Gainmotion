@@ -1,7 +1,7 @@
 {
   "name": "gainmotion",
-  "version": "1.8.0",
-  "description": "Categorized collection of code-driven Motion Text and Preset Edit skills, portable video engines, and visual QA playbooks for AI coding agents.",
+  "version": "1.9.0",
+  "description": "Categorized collection of code-driven Motion Text, Preset Edit, and Product Launch skills, portable video engines, and visual QA playbooks for AI coding agents.",
   "author": {
     "name": "FenomanSKY",
     "url": "https://github.com/FenomanSKY"
@@ -14,6 +14,8 @@
     "motion-graphics",
     "motion-text",
     "preset-edit",
+    "product-launch",
+    "saas-product-launch",
     "kinetic-typography",
     "vscode-oled",
     "poetic-lyric",
@@ -31,8 +33,8 @@
   "hooks": {},
   "interface": {
     "displayName": "Gainmotion",
-    "shortDescription": "Code-driven Motion Text and Preset Edit video skills, engines, and QA workflows for AI agents",
-    "longDescription": "Install Gainmotion to unlock categorized, portable video production skills — Category 1 Motion Text (#01 motion-text, #02 vscode-oled-lyric, #03 poetic-spotlight-lyric, #04 os-world-lyric, #06 kinetic-3d-sculpture) and Category 2 Preset Edit (#05 social-ui-edit, #07 cobalt-paper-pop) — complete with OpenGL 3.3 and CPU engines, 38 frame-sampled curves, fluid PCHIP 3D Polaroid galleries, zero-pause C² camera physics, and automated visual QA.",
+    "shortDescription": "Code-driven Motion Text, Preset Edit, and Product Launch video skills, engines, and QA workflows for AI agents",
+    "longDescription": "Install Gainmotion to unlock categorized, portable video production skills — Category 1 Motion Text (#01 motion-text, #02 vscode-oled-lyric, #03 poetic-spotlight-lyric, #04 os-world-lyric, #06 kinetic-3d-sculpture), Category 2 Preset Edit (#05 social-ui-edit, #07 cobalt-paper-pop), and Category 3 Product Launch (#08 saas-product-launch) — complete with OpenGL 3.3 and CPU engines, 38 frame-sampled curves, fluid PCHIP 3D Polaroid galleries, minimalist 9-scene SaaS launch commercials, zero-pause C² camera physics, and automated visual QA.",
     "developerName": "FenomanSKY",
     "category": "Creative Tools",
     "capabilities": [
@@ -41,14 +43,15 @@
       "Write"
     ],
     "defaultPrompt": [
-      "Launch the interactive Gainmotion picker ($gainmotion) so I can choose between Motion Text and Preset Edit styles.",
+      "Launch the interactive Gainmotion picker ($gainmotion) so I can choose between Motion Text, Preset Edit, and Product Launch styles.",
       "Use the motion-text skill to create a 3D VSCode-style kinetic lyric video from my audio file.",
       "Use the vscode-oled-lyric skill to create an authentic macro-OLED VS Code coding lyric video with IntelliSense and Integrated Terminal outro.",
       "Use the poetic-spotlight-lyric skill to create a one-take poetic serif lyric video with a sweeping golden spotlight and atmospheric A24 bokeh worlds.",
       "Use the os-world-lyric skill to create an interactive 10-scene 3D OS world lyric video with OpenGL 3.3 and 6x full-shutter motion blur.",
       "Use the kinetic-3d-sculpture skill to create a 60 fps zero-pause one-take 3D extruded kinetic typography sculpture lyric video with OpenGL 3.3, 6x shutter blur, and optical lens flares.",
       "Use the social-ui-edit skill to create a 60 fps viral phone/social-UI portrait montage preset from my photos, short clips, and audio.",
-      "Use the cobalt-paper-pop skill to create a 60 fps Y2K Cobalt Paper-Pop & persistent 3D Polaroid preset edit from my portraits and audio."
+      "Use the cobalt-paper-pop skill to create a 60 fps Y2K Cobalt Paper-Pop & persistent 3D Polaroid preset edit from my portraits and audio.",
+      "Use the saas-product-launch skill to create a 60 fps minimalist 9-scene 16:9 SaaS product launch commercial from my brand manifest, logo, and voiceover."
     ],
     "websiteURL": "https://github.com/FenomanSKY/Gainmotion"
   }

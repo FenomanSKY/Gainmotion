@@ -1,4 +1,4 @@
-<!-- [Modified by Gemini - 2026-12-04] Third-Party Licenses and Media Copyright Notices (Gainmotion Source-Available Non-Resale License v1.0) -->
+<!-- [Modified by Gemini - 2026-12-05] Third-Party Licenses and Media Copyright Notices (Gainmotion Source-Available Non-Resale License v1.0, Skills #01–#08) -->
 # Third-Party Notices & Media Copyright Checklist
 
 All original code, skills, engines, scripts, and documentation authored in **Gainmotion** are governed by the **[Gainmotion Source-Available Non-Resale License (v1.0)](LICENSE)** (`LicenseRef-Gainmotion-Non-Resale` — free to use for creating videos, strictly **no resale, no paid bundling, and no paid SaaS/hosted service** without written permission from **FenomanSKY**).
@@ -11,11 +11,11 @@ This file tracks external libraries, referenced methodologies, and showcase medi
 
 | Dependency | License | Usage |
 | :--- | :--- | :--- |
-| **Python 3** | PSF License | Core runtime for all `Motion Text` skills (`#01–#04`, `#06 kinetic-3d-sculpture`), `Preset Edit` skills (`#05 social-ui-edit`, `#07 cobalt-paper-pop`), installer, and QA scripts |
-| **ModernGL (`moderngl`) & `glcontext`** | MIT | Hardware-accelerated OpenGL 3.3 Core standalone perspective compositor, SDF + extruded 3D typography, transition shaders (`page-peel`, `iris-spin`, `warmGrade`), analytical SDF stars/ribbons, GL screen-space scissoring, 4× MSAA, and 4×–6× subframe shutter resolve for `#04 os-world-lyric`, `#05 social-ui-edit`, `#06 kinetic-3d-sculpture`, and `#07 cobalt-paper-pop` |
-| **NumPy** | BSD-3-Clause | Optical bloom, procedural bokeh worlds, diffraction rainbow CD-R textures, affine/homography transforms, OLED sub-pixel modulation, vinyl specular fields, and audio RMS envelopes |
-| **OpenCV (`opencv-python`)** | Apache-2.0 | 3D perspective warping (`warpPerspective`), analytical DOF (`blendLinear`), frame-addressed MP4/WebM video decoding (`media.py`), Gaussian/motion blur, and QA contact-sheet / smoothness auditing |
-| **Pillow (`PIL`)** | HPND (MIT-style) | HiDPI FreeType monospace, literary serif, native macOS/iOS app chrome plates, 3D beveled glass lettering, UI icons, procedural CD-R artwork, and labeled QA contact sheets |
+| **Python 3** | PSF License | Core runtime for all `Motion Text` skills (`#01–#04`, `#06 kinetic-3d-sculpture`), `Preset Edit` skills (`#05 social-ui-edit`, `#07 cobalt-paper-pop`), `Product Launch` skills (`#08 saas-product-launch`), installer, and QA scripts |
+| **ModernGL (`moderngl`) & `glcontext`** | MIT | Hardware-accelerated OpenGL 3.3 Core standalone perspective compositor, SDF + extruded 3D typography, transition shaders (`page-peel`, `iris-spin`, `warmGrade`, radar iris, CRT scanline/halation), analytical SDF stars/ribbons, GL screen-space scissoring, 4× MSAA, and 4×–6× subframe shutter resolve for `#04 os-world-lyric`, `#05 social-ui-edit`, `#06 kinetic-3d-sculpture`, `#07 cobalt-paper-pop`, and `#08 saas-product-launch` |
+| **NumPy** | BSD-3-Clause | Optical bloom, procedural bokeh worlds, diffraction rainbow CD-R textures, affine/homography transforms, OLED sub-pixel modulation, vinyl specular fields, procedural city maps, and audio RMS envelopes |
+| **OpenCV (`opencv-python`)** | Apache-2.0 | 3D perspective warping (`warpPerspective`), analytical DOF (`blendLinear`), frame-addressed MP4/WebM video decoding (`media.py`), Gaussian/motion blur, Farneback optical flow, and QA contact-sheet / smoothness auditing |
+| **Pillow (`PIL`)** | HPND (MIT-style) | HiDPI FreeType monospace, literary serif, geometric sans-serif typography, native macOS/iOS app chrome plates, 3D beveled glass lettering, UI icons, tactile smartphone & browser cards, procedural CD-R artwork, and labeled QA contact sheets |
 | **FFmpeg** | LGPL / GPL (invoked as external CLI binary only) | Video encoding (`libx264` BT.709), audio limiting/muxing (`aac`), duration probing, and frame extraction |
 | **Faster-Whisper** *(optional)* | MIT | Optional local word-level vocal timestamp extraction in `shared/tools/extract_audio_features.py` |
 
@@ -35,8 +35,9 @@ This file tracks external libraries, referenced methodologies, and showcase medi
 
 ## 3. Mandatory Showcase Media Copyright & Attribution Notice
 
-> **IMPORTANT — Showcase Media Notice (Commercial Audio Excerpts & CC-BY Visuals)**
+> **IMPORTANT — Showcase Media Notice (Commercial Audio Excerpts, CC-BY Visuals & Original Procedural Showcases)**
 >
+> **A. Commercial Audio / CC-BY Benchmark Showcases (`#01`–`#07`):**
 > The following showcase videos currently contain short excerpts of commercial copyrighted music used strictly for R&D benchmarking and reference fidelity testing:
 > 1. [`skills/motion-text/showcase/about_you_sample.mp4`](skills/motion-text/showcase/about_you_sample.mp4) — 29.0 s excerpt (*The 1975 — About You*).
 > 2. [`skills/vscode-oled-lyric/showcase/shape_of_my_heart_sample.mp4`](skills/vscode-oled-lyric/showcase/shape_of_my_heart_sample.mp4) — 40.95 s excerpt (*Backstreet Boys — Shape of My Heart*).
@@ -46,6 +47,9 @@ This file tracks external libraries, referenced methodologies, and showcase medi
 > 6. [`skills/kinetic-3d-sculpture/showcase/somebody_to_you_3d_stacko.mp4`](skills/kinetic-3d-sculpture/showcase/somebody_to_you_3d_stacko.mp4) and [`skills/kinetic-3d-sculpture/showcase/somebody_to_you_3d_open.mp4`](skills/kinetic-3d-sculpture/showcase/somebody_to_you_3d_open.mp4) — 22.90 s excerpts (*The Vamps feat. Demi Lovato — Somebody To You*) showcasing both the structured `stacko` and free-flow `open` 3D layout modes; all 3D extruded typography, volumetric dome, bokeh particles, and optical lens flares are 100% procedurally generated in Python/OpenGL with zero external media assets.
 > 7. [`skills/cobalt-paper-pop/showcase/lyla_cobalt_pop_sample.mp4`](skills/cobalt-paper-pop/showcase/lyla_cobalt_pop_sample.mp4) — 14.30 s excerpt (*Lyla — Kamu Cantik Kamu Baik [Speed Up]*); the 5 portrait photographs rendered inside Act 3's persistent 3D Polaroid gallery are public photographs of **Jang Won-young** sourced from **Wikimedia Commons under Creative Commons Attribution (`CC-BY`) licenses** (raw source portraits are not redistributed in this repository; zero third-party creator watermarks are included).
 >
-> **For unrestricted public open-source distribution of showcase media:**
-> 1. Replace the showcase MP4s above with showcases rendered using **100% royalty-free / CC0 / original audio** (and update the corresponding manifests in `skills/*/engine/songs/`).
+> **B. 100% Original / Royalty-Free Showcase (`#08`):**
+> 8. [`skills/saas-product-launch/showcase/obsidian_launch_sample.mp4`](skills/saas-product-launch/showcase/obsidian_launch_sample.mp4) — 19.17 s original SaaS product launch demonstration showcasing **Obsidian** (all visuals — studio canvas, radar iris, procedural vector map, Bezier app tiles, 6 browser cards, kinetic zoom typography, CRT scanline interlude, 3D smartphone mockup, pastel feature cards, and crystal icon lockup — are 100% procedurally generated in Python/OpenGL; the soundtrack consists of original TTS narration and procedural ambient/SFX synthesis with **zero** third-party copyrighted audio or video excerpts). *"Obsidian"* is a trademark of its respective owner and is used here strictly as an illustrative demonstration concept with no affiliation or endorsement implied.
+>
+> **For unrestricted public open-source distribution of `#01`–`#07` showcase media:**
+> 1. Replace the commercial-excerpt showcase MP4s above with showcases rendered using **100% royalty-free / CC0 / original audio** (and update the corresponding manifests in `skills/*/engine/songs/`).
 > 2. Rewrite Git history (e.g., fresh orphan commit or `git filter-repo`) if you want to ensure no copyrighted audio binary remains in public Git history.
