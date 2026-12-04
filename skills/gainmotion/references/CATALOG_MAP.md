@@ -7,7 +7,7 @@
 
 ## Universal Workflow Order (All Skills)
 
-1. **Skill First:** Choose Category (`Motion Text` vs `Preset Edit`) and Skill (`#01`–`#05+`).
+1. **Skill First:** Choose Category (`Motion Text` vs `Preset Edit`) and Skill (`#01`–`#06+`).
 2. **Song Second:** Choose **User's Own Song** (local file, link, or title + segment) vs **AI-Selected Song** (AI suggests 2–3 fitting tracks for approval), then analyze the lyrics, emotion, imagery, and dynamics.
 3. **Song-Adaptive Visuals & Assets Third:** Every skill adapts its backgrounds, colors, props, code metaphors, UI text, and scene pacing to the requested song, then confirms the assets to use before rendering.
 
@@ -21,6 +21,7 @@
 | **`#02`** | `vscode-oled-lyric` | Authentic macro-filmed OLED VS Code screen with RGB sub-pixels, mirror reflection, red squiggles, and Integrated Terminal outro | `1080×1920` · `60/120 fps` | CPU (Python + OpenCV AVX2 Homography + DOF) | Coding language (`Rust`, `TS`, `Python`, `Go`), target FPS (`60`/`120`), song-adapted filename/workspace, conflict squiggles, IntelliSense choices & Terminal outro |
 | **`#03`** | `poetic-spotlight-lyric` | Romantic/literary one-take serif lyric video with **zero coding UI**, sweeping golden spotlight, and **21 A24 atmospheric bokeh worlds** switching rapidly (`2.5–5.0 s`) to match each lyric | `1080×1920` · `60 fps` | CPU (Python + OpenCV + NumPy Float32 Bokeh) | Dynamic lyric-reactive world choreography across 21 built-in A24 worlds (13 universal + 8 classic, or custom worlds), song-matched serif ink roles & highlight length |
 | **`#04`** | `os-world-lyric` | World-building multi-app 3D macOS/iOS journey across 10 interactive surfaces (VS Code, iMessage, Pages, Notes, Vinyl EQ, Calendar, Control Center sliders, Symbolic Poster, Lock Screen) | `1080×1080` (any even dims) · `60 fps` | **OpenGL 3.3 GPU** (`ModernGL`, 6× full-shutter) | Procedural song-matched sprites vs user-supplied album cover / custom PNG icon overrides, aspect ratio (`1:1`/`9:16`/`16:9`), and semantic adaptation across all 10 OS apps |
+| **`#06`** | `kinetic-3d-sculpture` | Zero-pause one-take 3D extruded kinetic typography sculpture (true SDF + triangular 3D contour walls, 18 overlapping C² camera moves, floor-tilt, 180° backside orbit, 3-row echo stacks, Z-fly-through climax, Cobalt-Blue optical flares) | `1920×1080` 16:9 (any even dims) · `60 fps` | **OpenGL 3.3 GPU** (`ModernGL`, 6× shutter blur) | Song-matched dual-tone ink/dome/flare palette vs classic cinema crimson+cobalt palette, canvas aspect ratio (`16:9`/`9:16`/`1:1`), and optional custom bold geometric font |
 
 ---
 
@@ -32,6 +33,6 @@
 
 ---
 
-## Dynamic Discovery for Future Skills (`#06+`)
+## Dynamic Discovery for Future Skills (`#07+`)
 
-Whenever running inside a cloned Gainmotion repository or full plugin installation, also check `skills/*/SKILL.md` for any newer skills beyond `#05` and group them automatically under their `metadata.category` (`motion-text` or `preset-edit`) before displaying Step 1 of the picker.
+Whenever running inside a cloned Gainmotion repository or full plugin installation, also check `skills/*/SKILL.md` for any newer skills beyond `#06` and group them automatically under their `metadata.category` (`motion-text` or `preset-edit`) before displaying Step 1 of the picker.

@@ -1,0 +1,698 @@
+{
+  "title": "Somebody To You",
+  "artist": "The Vamps ft. Demi Lovato",
+  "audio": "../../showcase/somebody_to_you_3d_sample.mp4",
+  "fps": 60,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "duration": 22.9,
+  "seed": 512,
+  "subframes": 6,
+  "shutter": 0.73,
+  "particle_count": 238,
+  "fov": 44,
+  "theme": {
+    "primary": "#FFFFFF",
+    "accent": "#E41026",
+    "dome": "#50565B",
+    "dark": "#0C1318",
+    "flare": "#4F6FFF",
+    "ghost_warm": "#9A4A35",
+    "ghost_cool": "#3D687A",
+    "dust": [
+      "#A689E8",
+      "#7CB0F0",
+      "#FFFFFF",
+      "#D98CB8",
+      "#6A4235",
+      "#3A576C"
+    ]
+  },
+  "phrases": [
+    {
+      "id": 1,
+      "text": "ALL I WANNA BE",
+      "case": "caps",
+      "role": "primary",
+      "stack_echo": 1,
+      "camera_move": "hero_open",
+      "flare_burst": false,
+      "start": 0.34,
+      "end": 1.3,
+      "words": [
+        {
+          "word": "All",
+          "start": 0.34,
+          "end": 0.62
+        },
+        {
+          "word": "I",
+          "start": 0.62,
+          "end": 0.76
+        },
+        {
+          "word": "wanna",
+          "start": 0.76,
+          "end": 1.0
+        },
+        {
+          "word": "be",
+          "start": 1.0,
+          "end": 1.3
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "YEAH",
+      "case": "caps",
+      "role": "accent",
+      "stack_echo": 1,
+      "camera_move": "roll_90_cw",
+      "flare_burst": true,
+      "start": 1.36,
+      "end": 1.5,
+      "words": [
+        {
+          "word": "yeah",
+          "start": 1.36,
+          "end": 1.5
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "text": "all I",
+      "case": "lower",
+      "role": "primary",
+      "stack_echo": 1,
+      "camera_move": "pitch_down",
+      "flare_burst": false,
+      "start": 1.5,
+      "end": 1.78,
+      "words": [
+        {
+          "word": "all",
+          "start": 1.5,
+          "end": 1.64
+        },
+        {
+          "word": "I",
+          "start": 1.64,
+          "end": 1.78
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "text": "ever wanna be",
+      "case": "lower",
+      "role": "primary",
+      "stack_echo": 1,
+      "camera_move": "yaw_orbit",
+      "flare_burst": false,
+      "start": 1.78,
+      "end": 2.82,
+      "words": [
+        {
+          "word": "ever",
+          "start": 1.78,
+          "end": 2.02
+        },
+        {
+          "word": "wanna",
+          "start": 2.02,
+          "end": 2.34
+        },
+        {
+          "word": "be",
+          "start": 2.34,
+          "end": 2.82
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "text": "YEAH YEAH",
+      "case": "caps",
+      "role": "accent",
+      "stack_echo": 3,
+      "camera_move": "spiral_whip",
+      "flare_burst": true,
+      "start": 2.84,
+      "end": 3.8,
+      "words": [
+        {
+          "word": "yeah",
+          "start": 2.84,
+          "end": 3.18
+        },
+        {
+          "word": "yeah",
+          "start": 3.42,
+          "end": 3.8
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "text": "is somebody",
+      "case": "lower",
+      "role": "primary",
+      "stack_echo": 1,
+      "camera_move": "roll_90_ccw",
+      "flare_burst": false,
+      "start": 3.8,
+      "end": 4.74,
+      "words": [
+        {
+          "word": "Is",
+          "start": 3.8,
+          "end": 4.3
+        },
+        {
+          "word": "somebody",
+          "start": 4.3,
+          "end": 4.74
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "text": "TO YOU",
+      "case": "caps",
+      "role": "accent",
+      "stack_echo": 1,
+      "camera_move": "punch_dolly",
+      "flare_burst": false,
+      "start": 4.74,
+      "end": 5.58,
+      "words": [
+        {
+          "word": "to",
+          "start": 4.74,
+          "end": 5.12
+        },
+        {
+          "word": "you",
+          "start": 5.12,
+          "end": 5.58
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "text": "ALL I WANNA BE",
+      "case": "caps",
+      "role": "primary",
+      "stack_echo": 1,
+      "camera_move": "orbit_180",
+      "flare_burst": true,
+      "start": 5.58,
+      "end": 6.84,
+      "words": [
+        {
+          "word": "All",
+          "start": 5.58,
+          "end": 6.12
+        },
+        {
+          "word": "I",
+          "start": 6.12,
+          "end": 6.3
+        },
+        {
+          "word": "wanna",
+          "start": 6.3,
+          "end": 6.52
+        },
+        {
+          "word": "be",
+          "start": 6.52,
+          "end": 6.84
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "text": "YEAH",
+      "case": "caps",
+      "role": "accent",
+      "stack_echo": 1,
+      "camera_move": "roll_90_cw",
+      "flare_burst": false,
+      "start": 6.88,
+      "end": 7.04,
+      "words": [
+        {
+          "word": "yeah",
+          "start": 6.88,
+          "end": 7.04
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "text": "all I ever",
+      "case": "lower",
+      "role": "primary",
+      "stack_echo": 1,
+      "camera_move": "pitch_floor",
+      "flare_burst": false,
+      "start": 7.04,
+      "end": 7.56,
+      "words": [
+        {
+          "word": "all",
+          "start": 7.04,
+          "end": 7.18
+        },
+        {
+          "word": "I",
+          "start": 7.18,
+          "end": 7.32
+        },
+        {
+          "word": "ever",
+          "start": 7.32,
+          "end": 7.56
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "text": "wanna be",
+      "case": "lower",
+      "role": "primary",
+      "stack_echo": 1,
+      "camera_move": "glide_right",
+      "flare_burst": false,
+      "start": 7.56,
+      "end": 8.38,
+      "words": [
+        {
+          "word": "wanna",
+          "start": 7.56,
+          "end": 7.9
+        },
+        {
+          "word": "be",
+          "start": 7.9,
+          "end": 8.38
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "text": "YEAH YEAH",
+      "case": "caps",
+      "role": "accent",
+      "stack_echo": 3,
+      "camera_move": "spiral_whip",
+      "flare_burst": true,
+      "start": 8.42,
+      "end": 9.3,
+      "words": [
+        {
+          "word": "yeah",
+          "start": 8.42,
+          "end": 8.66
+        },
+        {
+          "word": "yeah",
+          "start": 8.66,
+          "end": 9.3
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "text": "is somebody",
+      "case": "lower",
+      "role": "primary",
+      "stack_echo": 1,
+      "camera_move": "roll_90_ccw",
+      "flare_burst": false,
+      "start": 9.3,
+      "end": 10.2,
+      "words": [
+        {
+          "word": "Is",
+          "start": 9.3,
+          "end": 9.76
+        },
+        {
+          "word": "somebody",
+          "start": 9.76,
+          "end": 10.2
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "text": "TO YOU",
+      "case": "caps",
+      "role": "accent",
+      "stack_echo": 1,
+      "camera_move": "yaw_swing",
+      "flare_burst": false,
+      "start": 10.2,
+      "end": 11.16,
+      "words": [
+        {
+          "word": "to",
+          "start": 10.2,
+          "end": 10.62
+        },
+        {
+          "word": "you",
+          "start": 10.62,
+          "end": 11.16
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "text": "EVERYBODY'S",
+      "case": "caps",
+      "role": "primary",
+      "stack_echo": 1,
+      "camera_move": "orbit_135",
+      "flare_burst": true,
+      "start": 11.16,
+      "end": 12.18,
+      "words": [
+        {
+          "word": "Everybody's",
+          "start": 11.16,
+          "end": 12.18
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "text": "tryna be a",
+      "case": "lower",
+      "role": "primary",
+      "stack_echo": 1,
+      "camera_move": "pitch_up",
+      "flare_burst": false,
+      "start": 12.18,
+      "end": 12.86,
+      "words": [
+        {
+          "word": "tryna",
+          "start": 12.18,
+          "end": 12.36
+        },
+        {
+          "word": "be",
+          "start": 12.36,
+          "end": 12.68
+        },
+        {
+          "word": "a",
+          "start": 12.68,
+          "end": 12.86
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "text": "BILLIONAIRE",
+      "case": "caps",
+      "role": "accent",
+      "stack_echo": 1,
+      "camera_move": "dramatic_roll",
+      "flare_burst": true,
+      "start": 12.86,
+      "end": 13.38,
+      "words": [
+        {
+          "word": "billionaire",
+          "start": 12.86,
+          "end": 13.38
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "text": "but every time",
+      "case": "lower",
+      "role": "primary",
+      "stack_echo": 1,
+      "camera_move": "track_glide",
+      "flare_burst": false,
+      "start": 13.98,
+      "end": 14.76,
+      "words": [
+        {
+          "word": "But",
+          "start": 13.98,
+          "end": 14.26
+        },
+        {
+          "word": "every",
+          "start": 14.26,
+          "end": 14.48
+        },
+        {
+          "word": "time",
+          "start": 14.48,
+          "end": 14.76
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "text": "I look at you",
+      "case": "lower",
+      "role": "primary",
+      "stack_echo": 1,
+      "camera_move": "pitch_floor",
+      "flare_burst": false,
+      "start": 14.76,
+      "end": 15.44,
+      "words": [
+        {
+          "word": "I",
+          "start": 14.76,
+          "end": 14.9
+        },
+        {
+          "word": "look",
+          "start": 14.9,
+          "end": 15.08
+        },
+        {
+          "word": "at",
+          "start": 15.08,
+          "end": 15.22
+        },
+        {
+          "word": "you",
+          "start": 15.22,
+          "end": 15.44
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "text": "I JUST DON'T CARE",
+      "case": "caps",
+      "role": "accent",
+      "stack_echo": 1,
+      "camera_move": "whip_snap",
+      "flare_burst": true,
+      "start": 15.46,
+      "end": 16.56,
+      "words": [
+        {
+          "word": "I",
+          "start": 15.46,
+          "end": 15.58
+        },
+        {
+          "word": "just",
+          "start": 15.58,
+          "end": 15.8
+        },
+        {
+          "word": "don't",
+          "start": 15.8,
+          "end": 16.18
+        },
+        {
+          "word": "care",
+          "start": 16.18,
+          "end": 16.56
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "text": "'cause all I wanna be",
+      "case": "lower",
+      "role": "primary",
+      "stack_echo": 1,
+      "camera_move": "orbit_180",
+      "flare_burst": false,
+      "start": 16.56,
+      "end": 17.88,
+      "words": [
+        {
+          "word": "Cause",
+          "start": 16.56,
+          "end": 16.86
+        },
+        {
+          "word": "all",
+          "start": 16.86,
+          "end": 17.2
+        },
+        {
+          "word": "I",
+          "start": 17.2,
+          "end": 17.32
+        },
+        {
+          "word": "wanna",
+          "start": 17.32,
+          "end": 17.56
+        },
+        {
+          "word": "be",
+          "start": 17.56,
+          "end": 17.88
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "text": "YEAH",
+      "case": "caps",
+      "role": "accent",
+      "stack_echo": 1,
+      "camera_move": "roll_90_cw",
+      "flare_burst": false,
+      "start": 18.02,
+      "end": 18.06,
+      "words": [
+        {
+          "word": "yeah",
+          "start": 18.02,
+          "end": 18.06
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "text": "all I ever wanna be",
+      "case": "lower",
+      "role": "primary",
+      "stack_echo": 1,
+      "camera_move": "track_glide",
+      "flare_burst": true,
+      "start": 18.08,
+      "end": 19.36,
+      "words": [
+        {
+          "word": "all",
+          "start": 18.08,
+          "end": 18.2
+        },
+        {
+          "word": "I",
+          "start": 18.2,
+          "end": 18.32
+        },
+        {
+          "word": "ever",
+          "start": 18.32,
+          "end": 18.56
+        },
+        {
+          "word": "wanna",
+          "start": 18.56,
+          "end": 18.88
+        },
+        {
+          "word": "be",
+          "start": 18.88,
+          "end": 19.36
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "text": "YEAH YEAH",
+      "case": "caps",
+      "role": "accent",
+      "stack_echo": 3,
+      "camera_move": "spiral_whip",
+      "flare_burst": true,
+      "start": 19.44,
+      "end": 20.32,
+      "words": [
+        {
+          "word": "yeah",
+          "start": 19.44,
+          "end": 19.6
+        },
+        {
+          "word": "yeah",
+          "start": 19.6,
+          "end": 20.32
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "text": "is somebody",
+      "case": "lower",
+      "role": "primary",
+      "stack_echo": 1,
+      "camera_move": "pullback_setup",
+      "flare_burst": false,
+      "start": 20.32,
+      "end": 21.26,
+      "words": [
+        {
+          "word": "Is",
+          "start": 20.32,
+          "end": 20.82
+        },
+        {
+          "word": "somebody",
+          "start": 20.82,
+          "end": 21.26
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "text": "TO YOU",
+      "case": "caps",
+      "role": "accent",
+      "stack_echo": 1,
+      "camera_move": "z_flythrough_climax",
+      "flare_burst": true,
+      "start": 21.26,
+      "end": 22.02,
+      "words": [
+        {
+          "word": "to",
+          "start": 21.26,
+          "end": 21.66
+        },
+        {
+          "word": "you",
+          "start": 21.66,
+          "end": 22.02
+        }
+      ]
+    }
+  ]
+}

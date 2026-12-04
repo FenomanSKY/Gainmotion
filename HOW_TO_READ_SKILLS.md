@@ -9,7 +9,7 @@ This guide explains **how to read, combine, and execute** every skill inside **G
 
 | Category (`metadata.category`) | Focus | Included Skills | Primary Input |
 | :--- | :--- | :--- | :--- |
-| **Category 1 — Motion Text (`motion-text`)** | Text- & lyric-driven kinetic video engines (IDE code-poetry, OLED macro coding, literary spotlight cinema, interactive 3D OS worlds) | `#01 motion-text`, `#02 vscode-oled-lyric`, `#03 poetic-spotlight-lyric`, `#04 os-world-lyric` | Audio excerpt + word-level lyrics JSON |
+| **Category 1 — Motion Text (`motion-text`)** | Text- & lyric-driven kinetic video engines (IDE code-poetry, OLED macro coding, literary spotlight cinema, interactive 3D OS worlds, zero-pause 3D kinetic typography sculptures) | `#01 motion-text`, `#02 vscode-oled-lyric`, `#03 poetic-spotlight-lyric`, `#04 os-world-lyric`, `#06 kinetic-3d-sculpture` | Audio excerpt + word-level lyrics JSON |
 | **Category 2 — Preset Edit (`preset-edit`)** | Portrait, footage & social-UI montage edit presets driven by frame-sampled transition curves | `#05 social-ui-edit` | Subject photos &/or short video clips + optional cutout PNG + audio/lyrics JSON |
 
 *(All skills live in a flat `skills/<slug>/SKILL.md` directory so `agentskills.io`, Claude Code plugins, and `npx skills add` work seamlessly; `scripts/install.py --category motion-text|preset-edit` filters automatically via `metadata.category`.)*
@@ -22,7 +22,7 @@ Every numbered skill in `skills/<slug>/` separates **creative grammar**, **motio
 
 | File | Primary Reader | What It Gives You |
 | :--- | :--- | :--- |
-| **`README.md`** | Human | High-level summary: Skill ID (`#01`–`#05`), Category, Contents, Output specs, Purpose, Showcase gallery, and Quick Start. |
+| **`README.md`** | Human | High-level summary: Skill ID (`#01`–`#06`), Category, Contents, Output specs, Purpose, Showcase gallery, and Quick Start. |
 | **`SKILL.md`** | AI Agent | The executable contract (`agentskills.io` standard): trigger description, `metadata.category`, step-by-step workflow, parameter rules, and hard QA gates. |
 | **`references/MOTION_PHYSICS_CHEATSHEET.md`** | AI Agent (standalone) | Concise camera/curve physics & anti-static/anti-jitter rules bundled directly inside the skill folder so `npx skills add` installs work self-contained. |
 | **`DEPENDENCIES_AND_STACK.md`** | Human & Agent | Exact rendering platform/engine (CPU OpenCV or OpenGL 3.3 GPU), Python/CLI dependencies, font discovery rules, and supporting tools. |
@@ -37,7 +37,7 @@ Every numbered skill in `skills/<slug>/` separates **creative grammar**, **motio
 ### For Humans (Understanding & Customizing a Skill in 5 Minutes)
 1. Pick your category (**Motion Text** or **Preset Edit**) from the **Categorized & Numbered Skill Catalog** in root [`README.md`](README.md).
 2. Open the skill's `README.md` and inspect `showcase/preview_hero.jpg` + the rendered `.mp4` showcase.
-3. Skim `DEPENDENCIES_AND_STACK.md` to confirm runtime requirements (Python + FFmpeg; OpenGL 3.3 driver for GPU skills `#04` and `#05`).
+3. Skim `DEPENDENCIES_AND_STACK.md` to confirm runtime requirements (Python + FFmpeg; OpenGL 3.3 driver for GPU skills `#04`, `#05`, and `#06`).
 4. Read `FRAME_BY_FRAME_ANALYSIS.md` to understand *why* the lighting, typography, curves, and micro-details feel cinematic.
 5. Copy the starter template JSON (`engine/songs/template_song.json` or `engine/songs/template_edit.json`) to build your own video.
 
@@ -63,7 +63,7 @@ Reference Video / Creative Concept
    │                     zero gratuitous UI shake, zero blank/checkerboard frames
    │
    ├─► [Code Engine Execution]  skills/<slug>/engine/
-   │        └─ Renders: CPU OpenCV/NumPy (#01–#03) or OpenGL 3.3 GPU (#04–#05)
+   │        └─ Renders: CPU OpenCV/NumPy (#01–#03) or OpenGL 3.3 GPU (#04–#06)
    │                    with 4×–6× shutter blur → 60 fps BT.709 H.264/AAC MP4
    │
    └─► [Automated & Visual QA]  engine/qa_tools.py + shared/tools/video_qa.py
@@ -81,7 +81,7 @@ See [`shared/reference-skills/READING_GUIDE.md`](shared/reference-skills/READING
 ```text
 /gainmotion
 ```
-*(Runs Gainmotion's 3-step song-first creation workflow: **(1)** pick `Motion Text` `#01–#04` or `Preset Edit` `#05`, **(2)** choose your own song or let AI suggest a fitting song, and **(3)** adapt visuals/backgrounds/copy strictly to that song and select the assets to use. Calling any individual skill `#01`–`#05` bare also triggers its built-in Phase 0 Song-First intake.)*
+*(Runs Gainmotion's 3-step song-first creation workflow: **(1)** pick `Motion Text` `#01–#04, #06` or `Preset Edit` `#05`, **(2)** choose your own song or let AI suggest a fitting song, and **(3)** adapt visuals/backgrounds/copy strictly to that song and select the assets to use. Calling any individual skill `#01`–`#06` bare also triggers its built-in Phase 0 Song-First intake.)*
 
 ### Category 1 — Motion Text (`motion-text`)
 ```text
@@ -106,6 +106,13 @@ Create a 33-second 1080x1920 60fps one-take poetic spotlight lyric video (zero c
 /gainmotion:os-world-lyric
 Create a 53-second 1080x1080 60fps interactive 10-scene 3D OS world lyric video with OpenGL 3.3
 and 6x full-shutter motion blur using ./my_song.wav, aligned to the true meaning of the lyrics.
+```
+
+```text
+/gainmotion:kinetic-3d-sculpture
+Create a 23-second 1920x1080 60fps one-take 3D kinetic typography sculpture lyric video with
+OpenGL 3.3 extruded SDF text, zero-pause C2 camera orbits, floor-tilt, 3-row echo stacks,
+Cobalt-Blue optical lens flares, and Z-fly-through climax using ./my_song.wav.
 ```
 
 ### Category 2 — Preset Edit (`preset-edit`)

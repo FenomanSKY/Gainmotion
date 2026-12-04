@@ -1,6 +1,6 @@
 {
   "name": "gainmotion",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Categorized collection of code-driven Motion Text and Preset Edit skills, portable video engines, and visual QA playbooks for AI coding agents.",
   "author": {
     "name": "FenomanSKY",
@@ -18,6 +18,7 @@
     "vscode-oled",
     "poetic-lyric",
     "os-world-lyric",
+    "kinetic-3d-sculpture",
     "social-ui-edit",
     "opengl",
     "video-generation",
@@ -29,7 +30,7 @@
   "interface": {
     "displayName": "Gainmotion",
     "shortDescription": "Code-driven Motion Text and Preset Edit video skills, engines, and QA workflows for AI agents",
-    "longDescription": "Install Gainmotion to unlock categorized, portable video production skills — Category 1 Motion Text (#01 motion-text, #02 vscode-oled-lyric, #03 poetic-spotlight-lyric, #04 os-world-lyric) and Category 2 Preset Edit (#05 social-ui-edit) — complete with OpenGL 3.3 and CPU engines, 38 frame-sampled curves, camera physics playbooks, and automated visual QA.",
+    "longDescription": "Install Gainmotion to unlock categorized, portable video production skills — Category 1 Motion Text (#01 motion-text, #02 vscode-oled-lyric, #03 poetic-spotlight-lyric, #04 os-world-lyric, #06 kinetic-3d-sculpture) and Category 2 Preset Edit (#05 social-ui-edit) — complete with OpenGL 3.3 and CPU engines, 38 frame-sampled curves, zero-pause C² 3D camera physics, and automated visual QA.",
     "developerName": "FenomanSKY",
     "category": "Creative Tools",
     "capabilities": [
@@ -43,6 +44,7 @@
       "Use the vscode-oled-lyric skill to create an authentic macro-OLED VS Code coding lyric video with IntelliSense and Integrated Terminal outro.",
       "Use the poetic-spotlight-lyric skill to create a one-take poetic serif lyric video with a sweeping golden spotlight and atmospheric A24 bokeh worlds.",
       "Use the os-world-lyric skill to create an interactive 10-scene 3D OS world lyric video with OpenGL 3.3 and 6x full-shutter motion blur.",
+      "Use the kinetic-3d-sculpture skill to create a 60 fps zero-pause one-take 3D extruded kinetic typography sculpture lyric video with OpenGL 3.3, 6x shutter blur, and optical lens flares.",
       "Use the social-ui-edit skill to create a 60 fps viral phone/social-UI portrait montage preset from my photos, short clips, and audio."
     ],
     "websiteURL": "https://github.com/FenomanSKY/Gainmotion"

@@ -1,4 +1,4 @@
-<!-- [Modified by Gemini - 2026-12-04] Gemini CLI Extension Entry Context (Launcher #00 + Motion Text #01–#04 + Preset Edit #05) -->
+<!-- [Modified by Gemini - 2026-12-04] Gemini CLI Extension Entry Context (Launcher #00 + Motion Text #01–#04, #06 + Preset Edit #05) -->
 @./AGENTS.md
 @./HOW_TO_READ_SKILLS.md
 @./skills/gainmotion/SKILL.md
@@ -7,3 +7,4 @@
 @./skills/poetic-spotlight-lyric/SKILL.md
 @./skills/os-world-lyric/SKILL.md
 @./skills/social-ui-edit/SKILL.md
+@./skills/kinetic-3d-sculpture/SKILL.md

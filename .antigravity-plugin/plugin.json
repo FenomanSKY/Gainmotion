@@ -1,11 +1,11 @@
 {
   "name": "gainmotion",
   "displayName": "Gainmotion",
-  "version": "1.6.0",
-  "description": "Categorized collection of code-driven Motion Text (#01–#04) and Preset Edit (#05) skills with an interactive /gainmotion launcher (#00), portable rendering engines, and visual QA tools.",
+  "version": "1.7.0",
+  "description": "Categorized collection of code-driven Motion Text (#01–#04, #06) and Preset Edit (#05) skills with an interactive /gainmotion launcher (#00), portable rendering engines, and visual QA tools.",
   "suggestedPrompts": [
     "Launch the interactive /gainmotion studio picker so I can choose my video category and edit style.",
-    "Use Gainmotion Motion Text (#01–#04) to create a 60 fps kinetic lyric video.",
+    "Use Gainmotion Motion Text (#01–#04, #06) to create a 60 fps kinetic lyric or 3D typography sculpture video.",
     "Use Gainmotion Preset Edit (#05 social-ui-edit) to create a 60 fps phone/social-UI portrait montage."
   ],
   "category": "Creative Tools",
@@ -19,6 +19,7 @@
     "vscode-oled",
     "poetic-lyric",
     "os-world-lyric",
+    "kinetic-3d-sculpture",
     "social-ui-edit",
     "opengl",
     "ffmpeg",

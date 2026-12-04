@@ -1,0 +1,41 @@
+{
+  "ffprobe": {
+    "bytes": 22075333,
+    "mib": 21.05,
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "nb_frames": 1374,
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "color_transfer": "bt709",
+    "color_primaries": "bt709",
+    "color_range": "tv",
+    "video_dur_s": 22.9,
+    "audio_dur_s": 22.9,
+    "av_drift_ms": 0.0,
+    "audio_codec": "aac",
+    "audio_sr": 44100,
+    "audio_channels": 2,
+    "audio_br_k": 192.2
+  },
+  "motion": {
+    "n_pairs_30fps": 686,
+    "pct_slow_flow_lt_1_5": 2.62,
+    "pct_slow_diff_lt_3_0": 17.06,
+    "flow_p10": 2.25,
+    "flow_p25": 3.53,
+    "flow_p50": 5.56,
+    "flow_p75": 7.86,
+    "flow_p90": 10.77,
+    "diff_cv": 0.621,
+    "full_jerk30": 0.542,
+    "ctr_jerk30": 1.134,
+    "near_static_10fps_full_pct": 0.0,
+    "near_static_10fps_ctr_pct": 0.0,
+    "mean_luma": 38.33,
+    "min_luma": 28.89,
+    "dark_lt10_frames_30fps": 0
+  }
+}

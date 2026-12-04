@@ -1,0 +1,103 @@
+{
+  "title": "Starter Kinetic 3D Sculpture",
+  "artist": "Your Artist",
+  "audio": "./my_song_clip.wav",
+  "fps": 60,
+  "resolution": [1920, 1080],
+  "duration": 10.0,
+  "seed": 512,
+  "subframes": 6,
+  "shutter": 0.73,
+  "particle_count": 238,
+  "fov": 44,
+  "theme": {
+    "primary": "#FFFFFF",
+    "accent": "#E41026",
+    "dome": "#50565B",
+    "dark": "#0C1318",
+    "flare": "#4F6FFF",
+    "ghost_warm": "#9A4A35",
+    "ghost_cool": "#3D687A",
+    "dust": ["#A689E8", "#7CB0F0", "#FFFFFF", "#D98CB8", "#6A4235", "#3A576C"]
+  },
+  "phrases": [
+    {
+      "text": "BEFORE",
+      "case": "caps",
+      "role": "primary",
+      "camera_move": "hero_open",
+      "flare_burst": false,
+      "start": 0.2,
+      "end": 1.6,
+      "words": [{"word": "before", "start": 0.2, "end": 1.5}]
+    },
+    {
+      "text": "the lights fade",
+      "case": "lower",
+      "role": "primary",
+      "camera_move": "roll_90_cw",
+      "flare_burst": true,
+      "start": 1.6,
+      "end": 3.4,
+      "words": [
+        {"word": "the", "start": 1.6, "end": 2.0},
+        {"word": "lights", "start": 2.0, "end": 2.7},
+        {"word": "fade", "start": 2.7, "end": 3.3}
+      ]
+    },
+    {
+      "text": "ECHO ECHO",
+      "case": "caps",
+      "role": "accent",
+      "stack_echo": 3,
+      "camera_move": "spiral_whip",
+      "flare_burst": true,
+      "start": 3.4,
+      "end": 5.2,
+      "words": [
+        {"word": "echo", "start": 3.4, "end": 4.2},
+        {"word": "echo", "start": 4.2, "end": 5.1}
+      ]
+    },
+    {
+      "text": "falling forward",
+      "case": "lower",
+      "role": "primary",
+      "camera_move": "pitch_floor",
+      "flare_burst": false,
+      "start": 5.2,
+      "end": 7.0,
+      "words": [
+        {"word": "falling", "start": 5.2, "end": 6.0},
+        {"word": "forward", "start": 6.0, "end": 6.9}
+      ]
+    },
+    {
+      "text": "I still reach",
+      "case": "lower",
+      "role": "primary",
+      "camera_move": "pullback_setup",
+      "flare_burst": true,
+      "start": 7.0,
+      "end": 8.4,
+      "words": [
+        {"word": "I", "start": 7.0, "end": 7.3},
+        {"word": "still", "start": 7.3, "end": 7.8},
+        {"word": "reach", "start": 7.8, "end": 8.3}
+      ]
+    },
+    {
+      "text": "FOR YOU",
+      "case": "caps",
+      "role": "accent",
+      "camera_move": "z_flythrough_climax",
+      "flare_burst": true,
+      "start": 8.4,
+      "end": 9.95,
+      "words": [
+        {"word": "for", "start": 8.4, "end": 9.0},
+        {"word": "you", "start": 9.0, "end": 9.9}
+      ]
+    }
+  ]
+}

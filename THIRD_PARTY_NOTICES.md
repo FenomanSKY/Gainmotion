@@ -1,4 +1,4 @@
-<!-- [Modified by Gemini - 2026-12-04] Third-Party Licenses and Open-Source Readiness Checklist (Motion Text #01–#04 & Preset Edit #05) -->
+<!-- [Modified by Gemini - 2026-12-04] Third-Party Licenses and Open-Source Readiness Checklist (Motion Text #01–#04, #06 & Preset Edit #05) -->
 # Third-Party Notices & Media Copyright Checklist
 
 All original code, engines, scripts, and documentation authored in **Gainmotion** are licensed under the **[MIT License](LICENSE)**.
@@ -11,8 +11,8 @@ This file tracks external libraries, referenced methodologies, and showcase medi
 
 | Dependency | License | Usage |
 | :--- | :--- | :--- |
-| **Python 3** | PSF License | Core runtime for all `Motion Text` skills (`#01–#04`), `Preset Edit` skills (`#05 social-ui-edit`), installer, and QA scripts |
-| **ModernGL (`moderngl`) & `glcontext`** | MIT | Hardware-accelerated OpenGL 3.3 Core standalone perspective compositor, transition shaders (`page-peel`, `iris-spin`, `warmGrade`), GL screen-space scissoring, and 4×–6× subframe shutter resolve for `#04 os-world-lyric` and `#05 social-ui-edit` |
+| **Python 3** | PSF License | Core runtime for all `Motion Text` skills (`#01–#04`, `#06 kinetic-3d-sculpture`), `Preset Edit` skills (`#05 social-ui-edit`), installer, and QA scripts |
+| **ModernGL (`moderngl`) & `glcontext`** | MIT | Hardware-accelerated OpenGL 3.3 Core standalone perspective compositor, SDF + extruded 3D typography, transition shaders (`page-peel`, `iris-spin`, `warmGrade`), GL screen-space scissoring, and 4×–6× subframe shutter resolve for `#04 os-world-lyric`, `#05 social-ui-edit`, and `#06 kinetic-3d-sculpture` |
 | **NumPy** | BSD-3-Clause | Optical bloom, procedural bokeh worlds, diffraction rainbow CD-R textures, affine/homography transforms, OLED sub-pixel modulation, vinyl specular fields, and audio RMS envelopes |
 | **OpenCV (`opencv-python`)** | Apache-2.0 | 3D perspective warping (`warpPerspective`), analytical DOF (`blendLinear`), frame-addressed MP4/WebM video decoding (`media.py`), Gaussian/motion blur, and QA contact-sheet / smoothness auditing |
 | **Pillow (`PIL`)** | HPND (MIT-style) | HiDPI FreeType monospace, literary serif, native macOS/iOS app chrome plates, 3D beveled glass lettering, UI icons, procedural CD-R artwork, and labeled QA contact sheets |
@@ -43,6 +43,7 @@ This file tracks external libraries, referenced methodologies, and showcase medi
 > 3. [`skills/poetic-spotlight-lyric/showcase/merry_christmas_poetic_sample.mp4`](skills/poetic-spotlight-lyric/showcase/merry_christmas_poetic_sample.mp4) — 33.50 s excerpt (*Bleachers — Merry Christmas, Please Don't Call*).
 > 4. [`skills/os-world-lyric/showcase/perfection_sample.mp4`](skills/os-world-lyric/showcase/perfection_sample.mp4) — 53.60 s excerpt (*BBIBEEB — Perfection | Sempurna English Version*).
 > 5. [`skills/social-ui-edit/showcase/somebody_to_you_sample.mp4`](skills/social-ui-edit/showcase/somebody_to_you_sample.mp4) — 30.20 s excerpt (*The Vamps feat. Demi Lovato — Somebody To You*); portrait photographs and short public appearance video clips of **Jang Won-young** used inside the showcase render are sourced from **Wikimedia Commons under Creative Commons Attribution (`CC-BY`) licenses** (raw source portraits/clips are not redistributed in this repository).
+> 6. [`skills/kinetic-3d-sculpture/showcase/somebody_to_you_3d_sample.mp4`](skills/kinetic-3d-sculpture/showcase/somebody_to_you_3d_sample.mp4) — 22.90 s excerpt (*The Vamps feat. Demi Lovato — Somebody To You*); all 3D extruded typography, volumetric dome, bokeh particles, and optical lens flares are 100% procedurally generated in Python/OpenGL with zero external media assets.
 >
 > **For unrestricted public open-source distribution of showcase media:**
 > 1. Replace the showcase MP4s above with showcases rendered using **100% royalty-free / CC0 / original audio** (and update the corresponding manifests in `skills/*/engine/songs/`).

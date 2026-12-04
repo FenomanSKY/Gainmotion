@@ -1,4 +1,4 @@
-<!-- [Modified by Gemini - 2026-12-04] Root Claude Code Instructions for Gainmotion (Motion Text #01–#04 & Preset Edit #05) -->
+<!-- [Modified by Gemini - 2026-12-04] Root Claude Code Instructions for Gainmotion (Motion Text #01–#04, #06 & Preset Edit #05) -->
 # CLAUDE.md — Gainmotion Repository Guide
 
 This file is automatically loaded by **Claude Code** when working inside the `Gainmotion` repository.
@@ -6,7 +6,7 @@ This file is automatically loaded by **Claude Code** when working inside the `Ga
 ## Repository Purpose
 
 **Gainmotion** is a categorized, numbered collection of **code-driven motion-graphics skills**, **portable rendering engines**, **camera physics playbooks**, and **verified visual showcases** designed for Claude Code and other AI coding agents — split into two clear categories:
-1. **`Motion Text` (`motion-text`)** — Text- and lyric-driven kinetic video engines (`#01–#04`).
+1. **`Motion Text` (`motion-text`)** — Text- and lyric-driven kinetic video engines (`#01–#04`, `#06`).
 2. **`Preset Edit` (`preset-edit`)** — Portrait, footage, and social-UI edit preset engines (`#05+`).
 
 - **Language Policy:** Everything in this repository — code, comments, documentation, manifests, and QA reports — must be written in **English**.
@@ -20,7 +20,7 @@ All first-class skills live under `skills/<skill-slug>/` following the [Agent Sk
 
 | # | Skill Slug | Slash Command | Path | Summary |
 | :-: | :--- | :--- | :--- | :--- |
-| **`00`** | `gainmotion` | `/gainmotion` *(or `/gainmotion:gainmotion`)* | `skills/gainmotion/SKILL.md` | Interactive 3-step song-first studio launcher: (1) pick category & skill (`#01`–`#05`), (2) choose own song vs AI-selected song, (3) adapt visuals to the song's lyrics/mood and pick assets before routing to the target engine |
+| **`00`** | `gainmotion` | `/gainmotion` *(or `/gainmotion:gainmotion`)* | `skills/gainmotion/SKILL.md` | Interactive 3-step song-first studio launcher: (1) pick category & skill (`#01`–`#06`), (2) choose own song vs AI-selected song, (3) adapt visuals to the song's lyrics/mood and pick assets before routing to the target engine |
 
 ### Category 1 — Motion Text (`motion-text`)
 
@@ -30,6 +30,7 @@ All first-class skills live under `skills/<skill-slug>/` following the [Agent Sk
 | **`02`** | `vscode-oled-lyric` | `/gainmotion:vscode-oled-lyric` | `skills/vscode-oled-lyric/SKILL.md` | 60/120 fps authentic 3D macro-OLED VS Code lyric engine with RGB sub-pixels, mirror reflection, IntelliSense & Integrated Terminal outro |
 | **`03`** | `poetic-spotlight-lyric` | `/gainmotion:poetic-spotlight-lyric` | `skills/poetic-spotlight-lyric/SKILL.md` | 60 fps one-take literary serif poetic spotlight lyric engine (zero coding UI, moving golden spotlight, filigree + ember, 21 dynamic lyric-reactive A24 atmospheric worlds) |
 | **`04`** | `os-world-lyric` | `/gainmotion:os-world-lyric` | `skills/os-world-lyric/SKILL.md` | 60 fps GPU-accelerated OpenGL 3.3 multi-app 3D OS world lyric engine (10 interactive macOS/iOS surfaces, 6× full-shutter motion blur, screen-space icon match-cut, dual live sliders, kintsugi poster & 11:11 Lock Screen) |
+| **`06`** | `kinetic-3d-sculpture` | `/gainmotion:kinetic-3d-sculpture` | `skills/kinetic-3d-sculpture/SKILL.md` | 60 fps GPU-accelerated OpenGL 3.3 zero-pause one-take 3D kinetic typography sculpture engine (SDF + extruded 3D contour walls, 18 overlapping C² camera moves, floor-tilt, 180° backside orbit, Z-fly-through climax, Cobalt-Blue optical flares & 6× shutter blur) |
 
 ### Category 2 — Preset Edit (`preset-edit`)
 
@@ -54,12 +55,13 @@ Before generating a video or modifying a skill:
 ## Essential Commands
 
 ```bash
-# Install Python dependencies for any skill (#01–#05)
+# Install Python dependencies for any skill (#01–#06)
 pip install -r skills/motion-text/engine/requirements.txt
 pip install -r skills/vscode-oled-lyric/engine/requirements.txt
 pip install -r skills/poetic-spotlight-lyric/engine/requirements.txt
 pip install -r skills/os-world-lyric/engine/requirements.txt
 pip install -r skills/social-ui-edit/engine/requirements.txt
+pip install -r skills/kinetic-3d-sculpture/engine/requirements.txt
 
 # Run the self-contained unit & genericity test suites
 python skills/motion-text/engine/test_engine.py
@@ -67,13 +69,15 @@ python skills/vscode-oled-lyric/engine/test_engine.py
 python skills/poetic-spotlight-lyric/engine/test_engine.py
 python skills/os-world-lyric/engine/test_engine.py
 python -I -B skills/social-ui-edit/engine/test_engine.py
+python -I -B skills/kinetic-3d-sculpture/engine/test_engine.py
 
-# Render quick preview stills for Skill #01–#05
+# Render quick preview stills for Skill #01–#06
 python skills/motion-text/engine/render.py --song skills/motion-text/engine/songs/about_you.json --preview 4.9 12.6 22.8 --out ./tmp_previews
 python skills/vscode-oled-lyric/engine/renderer.py --config skills/vscode-oled-lyric/engine/songs/shape_of_my_heart.json --preview-times 2.4,14.8,17.95,20.88,40.5 --preview-dir ./tmp_previews_oled
 python skills/poetic-spotlight-lyric/engine/render.py --song skills/poetic-spotlight-lyric/engine/songs/merry_christmas_poetic.json --preview 2.4 8.4 11.8 17.2 25.6 32.1 --preview-dir ./tmp_previews_poetic
 python skills/os-world-lyric/engine/render.py skills/os-world-lyric/engine/songs/perfection.json --previews ./tmp_previews_os
 python skills/social-ui-edit/engine/render.py ./my_edit.json --preview --only-frames 0.0 1.18 2.80 6.45 9.15 13.85 28.90 --frames-dir ./tmp_previews_social
+python skills/kinetic-3d-sculpture/engine/render.py --manifest skills/kinetic-3d-sculpture/engine/songs/somebody_to_you.json --previews ./tmp_previews_kinetic3d
 
 # Render a full 60 fps BT.709 MP4 (Skill #05 example)
 python skills/social-ui-edit/engine/render.py ./my_edit.json --output ./output_social_edit.mp4
@@ -93,4 +97,4 @@ python scripts/install.py --agent claude --category preset-edit --dry-run
 1. **Zero Static Center Frames (Motion Text) / Zero Blank & Checkerboard Frames (Preset Edit):** Verify `CENTER near_static < 1.0%` for text engines and `dark_frames == 0`, `white_frames == 0`, `clear_color_delta == 0` (zero checkerboard borders, zero gratuitous steady-UI shake) for preset edits.
 2. **Always Visually Inspect Contact Sheets:** Never declare a render finished without inspecting preview frames and the 2 fps contact sheet.
 3. **Never Claim Audio Was Heard:** AI agents verify audio numerically (peak dB, silence %, duration match) and must state that clearly.
-4. **Adding a New Skill (`#06`, ...):** Strictly follow `CONTRIBUTING_SKILLS.md`, assign `metadata.category` (`motion-text` or `preset-edit`), and keep all manifests (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.antigravity-plugin/`, `gemini-extension.json`, `README.md`, `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) synchronized.
+4. **Adding a New Skill (`#07`, ...):** Strictly follow `CONTRIBUTING_SKILLS.md`, assign `metadata.category` (`motion-text` or `preset-edit`), and keep all manifests (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.antigravity-plugin/`, `gemini-extension.json`, `README.md`, `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) synchronized.

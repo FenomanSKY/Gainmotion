@@ -12,8 +12,8 @@ To keep **Gainmotion** clean, global, Claude-Code-ready, and open-source ready a
    - **`preset-edit`** — Portrait, footage & social-UI video edit presets where swapping photos, short video clips, handle, and audio produces a finished 60 fps montage.
 2. **Flat Folder Slug == Frontmatter `name`:** Always place every flagship skill directly inside `skills/<skill-slug>/` (do **not** nest under category subdirectories, which would break Claude Code plugins and `npx skills add`). `<skill-slug>` must use lowercase letters, digits, and hyphens only (`^[a-z0-9]+(-[a-z0-9]+)*$`) and **exactly match** the `name:` field in `SKILL.md` YAML frontmatter.
 3. **Sequential Catalog Numbering (`#01`, `#02`, `#03`, ...):** Assign the next sequential two-digit ID inside:
-   - `SKILL.md` YAML frontmatter (`metadata.skill_id: "06"`, `metadata.category: "motion-text"` or `"preset-edit"`)
-   - `skills/<skill-slug>/README.md` (`# Skill #06 — <Title>`)
+   - `SKILL.md` YAML frontmatter (`metadata.skill_id: "07"`, `metadata.category: "motion-text"` or `"preset-edit"`)
+   - `skills/<skill-slug>/README.md` (`# Skill #07 — <Title>`)
    - Root [`README.md`](README.md) under the matching category table (**Category 1 — Motion Text** or **Category 2 — Preset Edit**)
    - Root [`CLAUDE.md`](CLAUDE.md) Skill Discovery table under the matching category
 4. **100% English Everywhere:** All documentation, code comments, JSON keys, CLI messages, test assertions, and QA reports must be written in clear English.
@@ -25,7 +25,8 @@ skills/
 ├── poetic-spotlight-lyric/   # Skill #03 [motion-text]
 ├── os-world-lyric/           # Skill #04 [motion-text]
 ├── social-ui-edit/           # Skill #05 [preset-edit]
-└── <next-skill-slug>/        # Skill #06 [motion-text | preset-edit]
+├── kinetic-3d-sculpture/     # Skill #06 [motion-text]
+└── <next-skill-slug>/        # Skill #07 [motion-text | preset-edit]
 ```
 
 ---
@@ -35,7 +36,7 @@ skills/
 Every `skills/<skill-slug>/` directory **must** include:
 
 1. **`README.md`** — Human overview containing:
-   - Skill number (`#06`, ...), category (`Motion Text` or `Preset Edit`), and name
+   - Skill number (`#07`, ...), category (`Motion Text` or `Preset Edit`), and name
    - **Contents** (techniques, templates, visual layers)
    - **Output** (format, FPS, resolution, measured metrics, hero preview)
    - **Purpose** (creative/production problem solved)
