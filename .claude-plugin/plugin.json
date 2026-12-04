@@ -1,7 +1,7 @@
 {
   "name": "gainmotion",
-  "description": "Categorized, numbered collection of code-driven Motion Text (#01–#04, #06), Preset Edit (#05, #07), and Product Launch (#08) skills with an interactive /gainmotion launcher (#00), portable rendering engines, camera physics playbooks, and visual QA tools for Claude Code and multi-agent workflows.",
-  "version": "1.9.0",
+  "description": "Categorized, numbered collection of code-driven Motion Text (#01–#04, #06, #09), Preset Edit (#05, #07), and Product Launch (#08) skills with an interactive /gainmotion launcher (#00), portable rendering engines, camera physics playbooks, and visual QA tools for Claude Code and multi-agent workflows.",
+  "version": "1.10.0",
   "author": {
     "name": "FenomanSKY",
     "url": "https://github.com/FenomanSKY"
@@ -16,6 +16,7 @@
     "preset-edit",
     "product-launch",
     "saas-product-launch",
+    "editorial-loop-lyric",
     "kinetic-typography",
     "kinetic-3d-sculpture",
     "3d-typography",

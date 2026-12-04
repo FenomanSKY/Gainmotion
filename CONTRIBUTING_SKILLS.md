@@ -13,8 +13,8 @@ To keep **Gainmotion** clean, global, Claude-Code-ready, and distribution-ready 
    - **`product-launch`** — Commercial SaaS, app, and startup launch film engines driven by a portable brand JSON manifest, custom UI copy, optional logo PNG, and voiceover/ambient audio.
 2. **Flat Folder Slug == Frontmatter `name`:** Always place every flagship skill directly inside `skills/<skill-slug>/` (do **not** nest under category subdirectories, which would break Claude Code plugins and `npx skills add`). `<skill-slug>` must use lowercase letters, digits, and hyphens only (`^[a-z0-9]+(-[a-z0-9]+)*$`) and **exactly match** the `name:` field in `SKILL.md` YAML frontmatter.
 3. **Sequential Catalog Numbering (`#01`, `#02`, `#03`, ...):** Assign the next sequential two-digit ID inside:
-   - `SKILL.md` YAML frontmatter (`metadata.skill_id: "09"`, `metadata.category: "motion-text" | "preset-edit" | "product-launch"`)
-   - `skills/<skill-slug>/README.md` (`# Skill #09 — <Title>`)
+   - `SKILL.md` YAML frontmatter (`metadata.skill_id: "10"`, `metadata.category: "motion-text" | "preset-edit" | "product-launch"`)
+   - `skills/<skill-slug>/README.md` (`# Skill #10 — <Title>`)
    - Root [`README.md`](README.md) under the matching category table (**Category 1 — Motion Text**, **Category 2 — Preset Edit**, or **Category 3 — Product Launch**)
    - Root [`CLAUDE.md`](CLAUDE.md) Skill Discovery table under the matching category
 4. **100% English Everywhere:** All documentation, code comments, JSON keys, CLI messages, test assertions, and QA reports must be written in clear English.
@@ -30,7 +30,8 @@ skills/
 ├── kinetic-3d-sculpture/     # Skill #06 [motion-text]
 ├── cobalt-paper-pop/         # Skill #07 [preset-edit]
 ├── saas-product-launch/      # Skill #08 [product-launch]
-└── <next-skill-slug>/        # Skill #09 [motion-text | preset-edit | product-launch]
+├── editorial-loop-lyric/     # Skill #09 [motion-text]
+└── <next-skill-slug>/        # Skill #10 [motion-text | preset-edit | product-launch]
 ```
 
 ---

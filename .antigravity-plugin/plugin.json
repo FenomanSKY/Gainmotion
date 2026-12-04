@@ -1,11 +1,11 @@
 {
   "name": "gainmotion",
   "displayName": "Gainmotion",
-  "version": "1.9.0",
-  "description": "Categorized collection of code-driven Motion Text (#01–#04, #06), Preset Edit (#05, #07), and Product Launch (#08) skills with an interactive /gainmotion launcher (#00), portable rendering engines, and visual QA tools.",
+  "version": "1.10.0",
+  "description": "Categorized collection of code-driven Motion Text (#01–#04, #06, #09), Preset Edit (#05, #07), and Product Launch (#08) skills with an interactive /gainmotion launcher (#00), portable rendering engines, and visual QA tools.",
   "suggestedPrompts": [
     "Launch the interactive /gainmotion studio picker so I can choose my video category and edit style.",
-    "Use Gainmotion Motion Text (#01–#04, #06) to create a 60 fps kinetic lyric or 3D typography sculpture video.",
+    "Use Gainmotion Motion Text (#01–#04, #06, #09) to create a 60 fps kinetic lyric, 3D typography sculpture, or auto-theme 7-act theatrical editorial loop video.",
     "Use Gainmotion Preset Edit (#05 social-ui-edit, #07 cobalt-paper-pop) to create a 60 fps portrait montage preset.",
     "Use Gainmotion Product Launch (#08 saas-product-launch) to create a 60 fps minimalist 9-scene SaaS product launch commercial."
   ],
@@ -17,6 +17,7 @@
     "preset-edit",
     "product-launch",
     "saas-product-launch",
+    "editorial-loop-lyric",
     "kinetic-typography",
     "lyric-video",
     "vscode-oled",

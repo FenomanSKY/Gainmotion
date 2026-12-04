@@ -7,8 +7,8 @@
   "plugins": [
     {
       "name": "gainmotion",
-      "description": "Categorized collection of portable code-driven video skills — Interactive Launcher (#00 gainmotion), Motion Text (#01 motion-text, #02 vscode-oled-lyric, #03 poetic-spotlight-lyric, #04 os-world-lyric, #06 kinetic-3d-sculpture), Preset Edit (#05 social-ui-edit, #07 cobalt-paper-pop), and Product Launch (#08 saas-product-launch) — complete with camera physics playbooks and visual QA tools.",
-      "version": "1.9.0",
+      "description": "Categorized collection of portable code-driven video skills — Interactive Launcher (#00 gainmotion), Motion Text (#01 motion-text, #02 vscode-oled-lyric, #03 poetic-spotlight-lyric, #04 os-world-lyric, #06 kinetic-3d-sculpture, #09 editorial-loop-lyric), Preset Edit (#05 social-ui-edit, #07 cobalt-paper-pop), and Product Launch (#08 saas-product-launch) — complete with camera physics playbooks and visual QA tools.",
+      "version": "1.10.0",
       "source": "./",
       "author": {
         "name": "FenomanSKY"

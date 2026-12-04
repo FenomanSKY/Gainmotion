@@ -1,10 +1,10 @@
 ---
 name: gainmotion
-description: Interactive studio launcher and skill router for Gainmotion. Use whenever the user invokes /gainmotion, $gainmotion, or asks to create a motion-graphics, kinetic lyric, 3D kinetic typography sculpture, social-UI portrait edit, Cobalt Paper-Pop Polaroid preset, or minimalist SaaS product launch commercial video without specifying which Gainmotion skill to use. Follows a mandatory 3-step source-first creation workflow — (1) pick category & skill (#01-#08 across Motion Text, Preset Edit, and Product Launch), (2) choose audio/narrative source (song source for Motion Text/Preset Edit, or product story + voiceover/audio for Product Launch), and (3) adapt visuals/brand/assets to the chosen track or product — before handing off directly to the chosen Gainmotion skill engine.
+description: Interactive studio launcher and skill router for Gainmotion. Use whenever the user invokes /gainmotion, $gainmotion, or asks to create a motion-graphics, kinetic lyric, 3D kinetic typography sculpture, theatrical 7-act editorial loop lyric, social-UI portrait edit, Cobalt Paper-Pop Polaroid preset, or minimalist SaaS product launch commercial video without specifying which Gainmotion skill to use. Follows a mandatory 3-step source-first creation workflow — (1) pick category & skill (#01-#09 across Motion Text, Preset Edit, and Product Launch), (2) choose audio/narrative source (song source for Motion Text/Preset Edit, or product story + voiceover/audio for Product Launch), and (3) adapt visuals/brand/assets to the chosen track or product — before handing off directly to the chosen Gainmotion skill engine.
 metadata:
   skill_id: "00"
   author: FenomanSKY
-  version: "1.4.0"
+  version: "1.5.0"
   repository: https://github.com/FenomanSKY/Gainmotion
   category: router
 ---
@@ -14,7 +14,7 @@ metadata:
 
 This is the single-command interactive entry point (**`/gainmotion`** / **`$gainmotion`**) for the entire **Gainmotion** video production suite. It guides the user through a crisp **3-step creation flow** so every video's visuals, backgrounds, props, colors, typography, and pacing are tailored to the actual song or product rather than locked to a static showcase template:
 
-1. **Step 1 — Pick Category & Skill** (`Motion Text` `#01`–`#04`, `#06` vs `Preset Edit` `#05`, `#07` vs `Product Launch` `#08+`).
+1. **Step 1 — Pick Category & Skill** (`Motion Text` `#01`–`#04`, `#06`, `#09` vs `Preset Edit` `#05`, `#07` vs `Product Launch` `#08+`).
 2. **Step 2 — Choose Audio / Narrative Source**:
    - *For `Motion Text` & `Preset Edit`:* **Song-First** (**Use my own song** vs **Let AI choose a fitting song**).
    - *For `Product Launch`:* **Product-First** (**Product story, target tagline, & voiceover/audio source** — User's own VO/music vs AI TTS + procedural ambient bed).
@@ -32,10 +32,10 @@ Use your platform's native multiple-choice UI tool whenever available (`AskUserQ
 
 ### Step 1 — Pick Category & Skill First
 
-*(Scan `references/CATALOG_MAP.md` and sibling `skills/*/SKILL.md` so any newly added `#09+` skills appear automatically.)*
+*(Scan `references/CATALOG_MAP.md` and sibling `skills/*/SKILL.md` so any newly added `#10+` skills appear automatically.)*
 
 #### Question 1A — Pick a Category
-1. **Motion Text (`motion-text`)** — Text- & lyric-focused kinetic videos (VSCode code-poetry, macro OLED coding, poetic literary serif spotlight, interactive 10-scene 3D OS worlds, or zero-pause 3D extruded kinetic typography sculptures).
+1. **Motion Text (`motion-text`)** — Text- & lyric-focused kinetic videos (VSCode code-poetry, macro OLED coding, poetic literary serif spotlight, interactive 10-scene 3D OS worlds, zero-pause 3D extruded kinetic typography sculptures, or auto-theme 7-act theatrical editorial loops).
 2. **Preset Edit (`preset-edit`)** — Portrait, footage & viral editorial montage presets (phone/social-UI multi-app montages or Y2K Cobalt Paper-Pop & 3D Polaroid gallery edits).
 3. **Product Launch (`product-launch`)** — Commercial SaaS, app, and startup launch films (minimalist editorial 9-scene launch commercials with interactive UI, tactile browser tabs, 3D phone showcase, and signature brand lockup).
 
@@ -46,6 +46,7 @@ Use your platform's native multiple-choice UI tool whenever available (`AskUserQ
   3. **`#03 poetic-spotlight-lyric`** — *One-Take Poetic Literary Serif* (`1080×1920`, `60 fps` CPU, zero coding UI): Garamond Regular + Italic, sweeping golden candlelight spotlight, filigree ember hairline, and **21 procedural A24 dark-luxury atmospheric worlds** switching dynamically (`2.5–5.0 s`) to match every lyric shift.
   4. **`#04 os-world-lyric`** — *Interactive 10-Scene 3D OS World* (`1080×1080` or custom, `60 fps` OpenGL 3.3 GPU): 6× full-shutter motion blur flowing across VS Code Dark+, iMessage, Apple Pages + 3D petals, Notes, Spinning Vinyl + 40-bar EQ, Calendar, Control Center dual sliders, Symbolic Poster & Lock Screen.
   5. **`#06 kinetic-3d-sculpture`** — *Zero-Pause One-Take 3D Kinetic Typography Sculpture* (`1920×1080` or custom, `60 fps` OpenGL 3.3 GPU): true SDF + solid triangular extruded 3D text monument, overlapping C² quintic camera across 18 moves (90° rolls, floor-tilt, 180° backside orbit, 3-row echo stacks & Z-fly-through climax), anticipation-overlapped wave reveal, 3D bokeh dust, Cobalt-Blue optical flares & 6× shutter blur.
+  6. **`#09 editorial-loop-lyric`** — *Auto-Theme 7-Act Theatrical Editorial Loop* (`1440×1080` 4:3 or custom, `60 fps` OpenGL 3.3 Float16 HDR GPU): seamless Act 1↔Act 7 orbital loop featuring dark-to-light card flip inversion, 6 code-only procedural corridors, 3 portal facades + 6 animated emblems, `-10°` GPU shutter, stacked monument + organic film burn, 3D Z-woven ribbons with snap zoom-out, and 38 DoF 3D props — automatically matching 1 of 6 code-only worlds strictly from lyrics with zero AI image generation.
 
 - **If Category = `Preset Edit` (`preset-edit`):**
   1. **`#05 social-ui-edit`** — *Viral Phone/Social-UI & Portrait Montage* (`1440×1080` 4:3 or custom, `60 fps` OpenGL 3.3 GPU): 11 social/editorial templates driven by 38 frame-sampled curves (`T01–T38`), 2-stage cinema letterbox CD-R, GL-scissored 1-tile Library column reels, GLSL page-peel/iris/warmGrade, native JPG/MP4/WebM support & 4× shutter blur.
@@ -58,7 +59,7 @@ Use your platform's native multiple-choice UI tool whenever available (`AskUserQ
 
 ### Step 2 — Choose Audio / Narrative Source (Before Visual Mood or Assets!)
 
-#### Path A — For `Motion Text` (`#01`–`#04`, `#06`) & `Preset Edit` (`#05`, `#07`): Choose Song Source
+#### Path A — For `Motion Text` (`#01`–`#04`, `#06`, `#09`) & `Preset Edit` (`#05`, `#07`): Choose Song Source
 Do **not** ask about visual mood, background worlds, or media assets until the song is decided. Ask the user how they want to pick the music:
 
 1. **Use my own song** *(Recommended)* — User provides a local audio file path, a YouTube/TikTok link, or a song title & artist (plus optional timestamp range such as `2:13–end` or `chorus`).
@@ -80,7 +81,7 @@ Do **not** reuse sample brand copy (e.g., Obsidian or Notion) for a different pr
 
 ### Step 3 — Adaptive Visual Direction & Asset Selection
 
-> **Universal Adaptation Law (All Skills `#01`–`#08+`):**
+> **Universal Adaptation Law (All Skills `#01`–`#09+`):**
 > Every Gainmotion skill MUST adapt its backgrounds, props, color mood, code metaphors, UI copy, icons, symbols, and scene pacing strictly to the **requested song's lyrics/emotion** (for `Motion Text` / `Preset Edit`) or **requested product's identity/value proposition** (for `Product Launch`). Never blindly reuse legacy showcase themes, brands, or static scenes.
 
 Present **one focused intake pass** tailored to the chosen skill **and** the chosen song/product to confirm the **assets to use** and creative options:
@@ -155,6 +156,13 @@ Present **one focused intake pass** tailored to the chosen skill **and** the cho
      - **High-Key Editorial Studio + Custom Brand Accent** *(Recommended — soft studio neutral canvas + custom brand hex for radar/map/ribbon/accent word + harmonious pastel Scene 8 benefit cards)*
      - **Classic Editorial Showcase Palette** *(soft studio violet/obsidian or cobalt editorial tones + dark `#06050A` CRT scanline interlude)*
   3. **Scene Copy Adaptation:** Confirm the opening phrase (Scene 1), map headline & POI labels (Scene 2), 3 app trail icons (Scene 3), 6 browser-tab pain points (Scene 4), 3-word kinetic zoom phrase (Scene 5), dark CRT interlude phrase (Scene 6), 3D phone wallpaper & 5 orbiting badges (Scene 7), 3 stacked pastel benefit cards + headline (Scene 8), and final brand icon + 2-word tagline lockup (Scene 9).
+
+#### If `#09 editorial-loop-lyric` was selected:
+- **Auto-Theme Code-Only World & Canvas Options (choice):**
+  1. **Concept World Resolution (`theme_mode`):**
+     - **Automatic Lyric-Driven Concept World (`"theme_mode": "auto"`)** *(Recommended — automatically chooses 1 of 6 100% code-drawn worlds: `golden_romance_youth`, `haunted_noir_winter`, `celestial_midnight_dream`, `nostalgic_analog_memory`, `heartbreak_crimson_rain`, or `neon_cyber_pulse`, matching palette, Act 3A corridor, Act 3B portal/emblem, and Act 6 3D props with zero AI image generation; supply English `mood_hint` for non-English songs)*
+     - **Pin a Specific Code-Only World** *(plus optional `theme_overrides` for custom HEX accent or 3D prop label)*
+  2. **Canvas & Motion Cadence:** `4:3` (`1440×1080`, `60 fps` native 4×–8× shutter blur) *(Recommended)*, `16:9` (`1920×1080`), `1:1` (`1080×1080`), or `9:16` (`1080×1920`); optional `posterize_fps: 15` for stylized stop-motion cadence.
 
 ---
 

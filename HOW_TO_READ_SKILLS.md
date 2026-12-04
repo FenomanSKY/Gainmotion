@@ -9,7 +9,7 @@ This guide explains **how to read, combine, and execute** every skill inside **G
 
 | Category (`metadata.category`) | Focus | Included Skills | Primary Input |
 | :--- | :--- | :--- | :--- |
-| **Category 1 — Motion Text (`motion-text`)** | Text- & lyric-driven kinetic video engines (IDE code-poetry, OLED macro coding, literary spotlight cinema, interactive 3D OS worlds, zero-pause 3D kinetic typography sculptures) | `#01 motion-text`, `#02 vscode-oled-lyric`, `#03 poetic-spotlight-lyric`, `#04 os-world-lyric`, `#06 kinetic-3d-sculpture` | Audio excerpt + word-level lyrics JSON |
+| **Category 1 — Motion Text (`motion-text`)** | Text- & lyric-driven kinetic video engines (IDE code-poetry, OLED macro coding, literary spotlight cinema, interactive 3D OS worlds, zero-pause 3D kinetic typography sculptures, auto-theme 7-act theatrical editorial loops) | `#01 motion-text`, `#02 vscode-oled-lyric`, `#03 poetic-spotlight-lyric`, `#04 os-world-lyric`, `#06 kinetic-3d-sculpture`, `#09 editorial-loop-lyric` | Audio excerpt + word-level lyrics JSON |
 | **Category 2 — Preset Edit (`preset-edit`)** | Portrait, footage & social-UI montage edit presets driven by smooth curves and 3D GPU choreography | `#05 social-ui-edit`, `#07 cobalt-paper-pop` | Subject photos &/or short video clips + optional cutout PNG + audio/lyrics JSON |
 | **Category 3 — Product Launch (`product-launch`)** | Commercial SaaS, app & startup launch films combining minimalist editorial UI choreography, interactive maps, Bezier app trails, 3D phone mockups, pastel benefit cards, and tactile brand lockups | `#08 saas-product-launch` | Product narrative + brand manifest JSON + optional logo PNG + voiceover/ambient audio |
 
@@ -23,7 +23,7 @@ Every numbered skill in `skills/<slug>/` separates **creative grammar**, **motio
 
 | File | Primary Reader | What It Gives You |
 | :--- | :--- | :--- |
-| **`README.md`** | Human | High-level summary: Skill ID (`#01`–`#08`), Category, Contents, Output specs, Purpose, Showcase gallery, and Quick Start. |
+| **`README.md`** | Human | High-level summary: Skill ID (`#01`–`#09`), Category, Contents, Output specs, Purpose, Showcase gallery, and Quick Start. |
 | **`SKILL.md`** | AI Agent | The executable contract (`agentskills.io` standard): trigger description, `metadata.category`, step-by-step workflow, parameter rules, and hard QA gates. |
 | **`references/MOTION_PHYSICS_CHEATSHEET.md`** | AI Agent (standalone) | Concise camera/curve physics & anti-static/anti-jitter rules bundled directly inside the skill folder so `npx skills add` installs work self-contained. |
 | **`DEPENDENCIES_AND_STACK.md`** | Human & Agent | Exact rendering platform/engine (CPU OpenCV or OpenGL 3.3 GPU), Python/CLI dependencies, font discovery rules, and supporting tools. |
@@ -38,9 +38,9 @@ Every numbered skill in `skills/<slug>/` separates **creative grammar**, **motio
 ### For Humans (Understanding & Customizing a Skill in 5 Minutes)
 1. Pick your category (**Motion Text**, **Preset Edit**, or **Product Launch**) from the **Categorized & Numbered Skill Catalog** in root [`README.md`](README.md).
 2. Open the skill's `README.md` and inspect `showcase/preview_hero.jpg` + the rendered `.mp4` showcase.
-3. Skim `DEPENDENCIES_AND_STACK.md` to confirm runtime requirements (Python + FFmpeg; OpenGL 3.3 driver for GPU skills `#04`, `#05`, `#06`, `#07`, and `#08`).
+3. Skim `DEPENDENCIES_AND_STACK.md` to confirm runtime requirements (Python + FFmpeg; OpenGL 3.3 driver for GPU skills `#04`, `#05`, `#06`, `#07`, `#08`, and `#09`).
 4. Read `FRAME_BY_FRAME_ANALYSIS.md` to understand *why* the lighting, typography, curves, and micro-details feel cinematic.
-5. Copy the starter template JSON (`engine/songs/template_song.json`, `engine/songs/template_edit.json`, `engine/songs/template_preset.json`, or `engine/manifests/template_launch.json`) to build your own video.
+5. Copy the starter template JSON (`engine/songs/template_song.json`, `engine/songs/template_edit.json`, `engine/songs/template_preset.json`, `engine/songs/template_editorial_loop.json`, or `engine/manifests/template_launch.json`) to build your own video.
 
 ### For AI Agents (Claude Code, Codex, Cursor, Gemini, Hermes)
 1. **Load the Skill Contract First:** Read `skills/<slug>/SKILL.md` completely before touching any JSON or code.
@@ -64,8 +64,8 @@ Reference Video / Creative Concept
    │                     zero gratuitous UI shake, zero blank/checkerboard frames
    │
    ├─► [Code Engine Execution]  skills/<slug>/engine/
-   │        └─ Renders: CPU OpenCV/NumPy (#01–#03) or OpenGL 3.3 GPU (#04–#08)
-   │                    with 4× MSAA / 4×–6× shutter blur → 60 fps BT.709 H.264/AAC MP4
+   │        └─ Renders: CPU OpenCV/NumPy (#01–#03) or OpenGL 3.3 GPU (#04–#09)
+   │                    with 4× MSAA / 4×–8× shutter blur → 60 fps BT.709 H.264/AAC MP4
    │
    └─► [Automated & Visual QA]  engine/qa_tools.py + shared/tools/video_qa.py
             └─ Verifies: Contact sheet (2 fps), micro-strips (10 fps), motion smoothness,
@@ -82,7 +82,7 @@ See [`shared/reference-skills/READING_GUIDE.md`](shared/reference-skills/READING
 ```text
 /gainmotion
 ```
-*(Runs Gainmotion's 3-step creation workflow: **(1)** pick `Motion Text` `#01–#04, #06`, `Preset Edit` `#05, #07`, or `Product Launch` `#08`, **(2)** choose your audio/narrative source — own song vs AI song, or product pitch + voiceover/music — and **(3)** adapt visuals/brand/copy and select assets. Calling any individual skill `#01`–`#08` bare also triggers its built-in Phase 0 intake.)*
+*(Runs Gainmotion's 3-step creation workflow: **(1)** pick `Motion Text` `#01–#04, #06, #09`, `Preset Edit` `#05, #07`, or `Product Launch` `#08`, **(2)** choose your audio/narrative source — own song vs AI song, or product pitch + voiceover/music — and **(3)** adapt visuals/brand/copy and select assets. Calling any individual skill `#01`–`#09` bare also triggers its built-in Phase 0 intake.)*
 
 ### Category 1 — Motion Text (`motion-text`)
 ```text
@@ -114,6 +114,14 @@ and 6x full-shutter motion blur using ./my_song.wav, aligned to the true meaning
 Create a 23-second 1920x1080 60fps one-take 3D kinetic typography sculpture lyric video with
 OpenGL 3.3 extruded SDF text, zero-pause C2 camera orbits, floor-tilt, 3-row echo stacks,
 Cobalt-Blue optical lens flares, and Z-fly-through climax using ./my_song.wav.
+```
+
+```text
+/gainmotion:editorial-loop-lyric
+Create a 45-second 1440x1080 60fps seamless 7-act theatrical editorial kinetic lyric loop
+using ./my_song.wav with theme_mode "auto" so the engine selects the matching code-only
+concept world, corridor architecture, portal emblem, and 3D vortex props directly from the
+lyrics (zero AI images). Render previews first, inspect visually, then run full QA.
 ```
 
 ### Category 2 — Preset Edit (`preset-edit`)
