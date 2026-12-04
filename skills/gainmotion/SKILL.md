@@ -110,11 +110,14 @@ Present **one focused intake pass** tailored to the chosen skill **and** the cho
 
 #### If `#06 kinetic-3d-sculpture` was selected:
 - **3D Sculpture & Optical Assets (choice):**
-  1. **Color Mood & Optical Lens Flare Palette:**
+  1. **3D Layout Style:**
+     - **`stacko` — Structured Interlocking 3D Stacko Tower** *(Recommended — neat `90°` orthogonal interlocking blocks forming a compact central tower)*
+     - **`open` — Free-Flow / Dynamic Scatter 3D** *(Expressive multi-angle flight across open 3D space with isolated active reading zone)*
+  2. **Color Mood & Optical Lens Flare Palette:**
      - **Auto-match palette & flares to the song's emotion** *(Recommended — adapts primary/accent extruded ink, overhead volumetric dome, bokeh dust & optical flare tint to the song)*
      - **Classic Cinema Reference Palette** (`#FFFFFF` white + `#E41026` crimson + `#4F6FFF` cobalt-blue optical flare on `#50565B → #0C1318` dome)
-  2. **Output Canvas:** `16:9` (`1920×1080`, 60 fps) *(Recommended cinema widescreen)*, `9:16` (`1080×1920`, Reels/Shorts), or `1:1` (`1080×1080`).
-  3. **Typography Font:** Auto-discover bold geometric sans-serif *(Recommended — Poppins Bold / Montserrat Bold / Segoe UI Bold / Helvetica Neue / DejaVu Sans Bold)* or supply a custom `.ttf`/`.otf` font path.
+  3. **Output Canvas:** `16:9` (`1920×1080`, 60 fps) *(Recommended cinema widescreen)*, `9:16` (`1080×1920`, Reels/Shorts), or `1:1` (`1080×1080`).
+  4. **Typography Font:** Auto-discover bold geometric sans-serif *(Recommended — Poppins Bold / Montserrat Bold / Segoe UI Bold / Helvetica Neue / DejaVu Sans Bold)* or supply a custom `.ttf`/`.otf` font path.
 
 ---
 

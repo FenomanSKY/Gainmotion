@@ -60,6 +60,9 @@ Run all commands from the repository root or `skills/kinetic-3d-sculpture/engine
 If the user invokes `/kinetic-3d-sculpture` (or `$kinetic-3d-sculpture`) directly without already supplying their song and style preferences (and did not come through `/gainmotion`), run **two quick sequential steps** in the user's language (skip anything already provided):
 1. **Song Source First:** Ask whether to **use their own song** *(local audio path, YouTube/TikTok link, or song title + optional timestamp segment)* or **let AI choose a fitting song** *(propose 2–3 high-impact chorus/bridge tracks and wait for approval)*. Extract audio cleanly at breath boundaries and study the actual lyrics, hooks, repeated chants, and climax peak first.
 2. **Song-Adaptive Sculpture & Format Options Second:**
+   - **3D Block Layout Style (`layout`):**
+     - **`stacko` — Structured Interlocking 3D Stacko Tower** *(Recommended — strict `90°` orthogonal interlocking blocks stacked into a compact central tower with a dense visible monument behind the active line)*
+     - **`open` — Free-Flow / Dynamic Scatter 3D** *(Expressive multi-angle `38°–80°` flight across open 3D space with strong active reading-zone isolation)*
    - **Color Mood & Optical Flare Palette:**
      - **Auto-match to song mood** *(Recommended — e.g., Classic Crimson/White + Cobalt Flare `#E41026/#4F6FFF` for intense pop/rock, Cyber Cyan/Amber for electronic, Warm Rose/Gold for romantic ballads, Emerald/Ice for nocturnal synth)*
      - **Classic Cinema Reference Palette** (`#FFFFFF` + `#E41026` crimson + `#4F6FFF` cobalt-blue flare on `#50565B → #0C1318` volumetric dome)
@@ -104,8 +107,10 @@ Open `./tmp_previews/preview_sheet.jpg` to verify typography contrast, word comp
 ### Phase 5 — Full 60 fps GPU Render & Automated + Visual QA
 ```bash
 # Full 60 fps BT.709 render with 6x shutter blur (~35-65 s on integrated GPU)
+# Pass --layout stacko (structured 90-deg tower, default) or --layout open (free-flow scatter)
 python skills/kinetic-3d-sculpture/engine/render.py \
   --manifest ./my_song_manifest.json \
+  --layout stacko \
   --output ./my_song_3d_sculpture.mp4
 
 # 30 fps Farneback flow audit, 2 fps contact sheet & 10 fps micro-strips
