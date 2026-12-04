@@ -130,8 +130,19 @@ def test_bundled_manifests():
         assert p.is_file(), f"Missing bundled manifest: {p}"
         cfg = load_manifest(p, require_audio=req_audio)
         sc = Scene(cfg)
+        assert sc.layout == "stacko", f"Expected default stacko layout in {name}"
         assert len(sc.planes) >= 4, f"Expected >= 4 planes in {name}"
-    print("[3/3] PASS bundled template_song.json & somebody_to_you.json schema + scene composition")
+        # Verify strict 90-degree cube-group orthogonality and compact Stacko tower core
+        for pl in sc.planes:
+            assert np.allclose(pl.axes, np.round(pl.axes), atol=1e-6), f"Non-orthogonal Stacko plane in {name}"
+        core_centers = np.array([pl.center for pl in sc.planes[:-2]])
+        if len(core_centers):
+            assert np.linalg.norm(core_centers, axis=1).max() < 4.0, f"Stacko tower spread too wide in {name}"
+        # Verify optional legacy "open" layout still composes cleanly
+        cfg_open = {**cfg, "layout": "open"}
+        sc_open = Scene(cfg_open)
+        assert sc_open.layout == "open" and len(sc_open.planes) == len(sc.planes)
+    print("[3/3] PASS bundled manifests + strict 90-deg Stacko tower & optional open layout")
 
 
 def main():

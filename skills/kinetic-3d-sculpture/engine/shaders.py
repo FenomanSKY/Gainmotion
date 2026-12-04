@@ -21,8 +21,8 @@ void main(){
     gl_Position = seconds < onset ? vec4(3., 3., 3., 1.) : vp * vec4(p, 1.);
     reading = read_zone * gl_Position.xyw;
     history = read_weight * float(release_time < read_end - .001);
-    if(abs(release_time - read_end) < .001) gl_Position.z -= .042 * gl_Position.w * read_weight;
-    float fill = 1. - .31 * smoothstep(release_time + .05, release_time + .68, seconds);
+    if(abs(release_time - read_end) < .001) gl_Position.z -= .014 * gl_Position.w * read_weight;
+    float fill = 1. - .42 * smoothstep(release_time + .05, release_time + .58, seconds);
     if(abs(release_time - read_end) < .001) fill = mix(fill, 1., read_weight);
     ink = material * fill;
     uv = vec3(atlas_uv, layer);
@@ -34,7 +34,7 @@ void main(){
 TEXT_FRAGMENT = """
 #version 330
 uniform sampler2DArray glyphs;
-uniform float focus, height_px;
+uniform float focus, height_px, history_fade;
 in vec3 ink, uv;
 in float opacity, em_world;
 in vec3 reading;
@@ -57,8 +57,8 @@ void main(){
     }
     float near_focus = smoothstep(.13, .66, z / focus);
     vec2 local = abs(reading.xy / max(abs(reading.z), .0001));
-    float rim = length(max(local - vec2(.77, .70), 0.) / vec2(.50, .82));
-    float attenuation = 1. - .88 * history * (1. - smoothstep(.28, 1., rim));
+    float rim = length(max(local - vec2(.66, .58), 0.) / vec2(.48, .76));
+    float attenuation = 1. - history_fade * history * (1. - smoothstep(.24, 1., rim));
     float a = coverage * opacity * near_focus * attenuation;
     if(a < .009) discard;
     frag = vec4(ink * fog * a, a);

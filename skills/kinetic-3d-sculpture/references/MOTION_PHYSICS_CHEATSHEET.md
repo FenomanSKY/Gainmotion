@@ -38,11 +38,11 @@ Never park the camera at `progress = 1.0` between lyric phrases. In `Scene.make_
 
 ## 4. Automated Motion QA Thresholds (`qa_tools.py` + `video_qa.py`)
 
-| Metric | Hard Gate | Showcase Measured |
+| Metric | Hard Gate | Showcase Measured (`layout: "stacko"`) |
 | :--- | :--- | :--- |
-| `pct_slow_flow_lt_1_5` (30 fps Farneback) | `<= 8.0%` | **`2.62%`** |
+| `pct_slow_flow_lt_1_5` (30 fps Farneback) | `<= 8.0%` | **`6.27%`** *(diff `< 3.0`: `11.08%`)* |
 | `10 fps FULL / CENTER near_static (<0.15)` | `< 1.0%` | **`0.00% / 0.00%`** |
-| `30 fps FULL mean_jerk` | `<= 1.0` | **`0.542`** |
+| `30 fps FULL mean_jerk` | `<= 1.0` | **`0.442`** |
 | `dark_lt10_frames_30fps` | `0` | **`0`** |
-| `av_drift_ms` | `<= 5.0 ms` | **`0.0 ms`** |
-| `video_qa.py` (`failed` / `gagal`) | `[]` | **`[]`** *(peak `-1.7 dB`, silence `0.0 s`, freeze `0.0 s`)* |
+| `av_drift_ms` | `<= 5.0 ms` | **`0.02 ms`** |
+| `video_qa.py` (`failed` / `gagal`) | `[]` | **`[]`** *(peak `-2.0 dB`, silence `0.0 s`, freeze `0.0 s`)* |

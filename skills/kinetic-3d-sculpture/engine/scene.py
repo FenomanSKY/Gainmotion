@@ -37,6 +37,30 @@ AUTO = [
 ]
 
 # Local axis (0=X, 1=Y, 2=Z) followed by angle in degrees, accumulated in incoming basis.
+# Orthogonal 90-degree cube-group turns used by the default "stacko" tower layout so every
+# lyric block interlocks squarely on top/across prior blocks like a 3D Stacko/Jenga tower.
+STACKO_TURNS = {
+    "hero_open": [],
+    "roll_90_cw": [(2, -90)],
+    "roll_90_ccw": [(2, 90)],
+    "pitch_down": [(0, -90)],
+    "pitch_up": [(0, 90)],
+    "pitch_floor": [(0, 90)],
+    "yaw_orbit": [(1, 90)],
+    "yaw_swing": [(1, -90)],
+    "spiral_whip": [(1, 90), (2, 90)],
+    "orbit_180": [(1, 180)],
+    "orbit_135": [(1, 180)],
+    "dramatic_roll": [(2, -90), (0, 90)],
+    "whip_snap": [(1, -90), (2, -90)],
+    "track_glide": [],
+    "glide_right": [],
+    "punch_dolly": [],
+    "pullback_setup": [(2, -90)],
+    "z_flythrough_climax": [],
+}
+
+# Legacy free-angle turns retained for optional layout="open".
 TURNS = {
     "hero_open": [],
     "roll_90_cw": [(2, -90), (1, 45)],
@@ -153,6 +177,9 @@ def load_manifest(path: str | Path, require_audio: bool = True) -> dict:
     config.setdefault("duration", source.get("duration_s", source.get("duration")))
     config.setdefault("fps", source.get("fps", 60))
     config.setdefault("resolution", [1920, 1080])
+    config.setdefault("layout", "stacko")
+    if config["layout"] not in ("stacko", "open"):
+        raise ValueError(f"Unknown layout {config['layout']!r}; expected 'stacko' or 'open'")
     config["phrases"] = config.get("phrases", source.get("phrases", []))
     config["theme"] = {**DEFAULT_THEME, **config.get("theme", {})}
     if config.get("audio"):
@@ -228,6 +255,7 @@ class Scene:
         self.depth = float(cfg.get("camera_distance", 6.1))
         self.span = self.depth * 2 * math.tan(math.radians(self.fov / 2))
         self.frame_w = self.span * self.aspect
+        self.layout = cfg.get("layout", "stacko")
         self.compose()
         self.make_trajectory()
         self.place_pickups()
@@ -295,13 +323,125 @@ class Scene:
                             best = score, center
         return best[1]
 
+    def place_stacko(self, prev, axes, width, height, em, i, move, is_flythrough_gate=False):
+        """Interlock the new lyric block cleanly onto the compact central 3D Stacko tower."""
+        R, U, N = axes[:, 0], axes[:, 1], axes[:, 2]
+        prev_R, prev_U, prev_N = prev.axes[:, 0], prev.axes[:, 1], prev.axes[:, 2]
+        px = float(prev.center @ R)
+        py = float(prev.center @ U)
+        pz = float(prev.center @ N)
+
+        # Anchor lateral X tightly to the central tower spine so blocks never drift randomly.
+        x = 0.0
+        dot_n = float(N @ prev_N)
+        dot_u_prev_n = float(U @ prev_N)
+        dot_r_prev_n = float(R @ prev_N)
+
+        # Measure compact front extent of existing main tower blocks along N.
+        main_planes = [pl for pl in self.planes if not pl.data.get("short_pickup")]
+        tower_front = max((float(pl.center @ N) for pl in main_planes), default=0.0)
+
+        def front_extent(planes_list, central_only=False):
+            best_z = 0.0
+            for pl in planes_list:
+                hw, hh = pl.width * 0.5, pl.height * 0.5
+                for sx in (-1.0, 1.0):
+                    for sy in (-1.0, 1.0):
+                        pt = pl.center + pl.axes[:, 0] * (sx * hw) + pl.axes[:, 1] * (sy * hh)
+                        if central_only:
+                            rx, ry = abs(float(pt @ R)), abs(float(pt @ U))
+                            if rx > width * 0.85 + 0.4 * em or ry > height * 1.15 + 0.4 * em:
+                                continue
+                        best_z = max(best_z, float(pt @ N))
+            return best_z
+
+        if is_flythrough_gate:
+            # Place the penultimate phrase cleanly in front of the climax face
+            # so z_flythrough_climax flies straight through it into the Stacko monument.
+            climax_z = front_extent(self.planes, central_only=True) + 0.45 * em
+            return axes @ np.array([0.0, 0.0, climax_z + self.depth * 0.78])
+
+        if move == "z_flythrough_climax":
+            # Land cleanly on the very front face of the central Stacko monument behind the gate
+            # so zero perpendicular block ends pierce the final hero letters.
+            core_planes = self.planes[:-1] if len(self.planes) > 1 else self.planes
+            climax_z = front_extent(core_planes, central_only=True) + 0.45 * em
+            return axes @ np.array([0.0, 0.0, climax_z])
+
+        if dot_n > 0.95:
+            # Same facing normal as previous block.
+            if abs(float(U @ prev_U)) > 0.95:
+                # Parallel tier stacking: sit flush directly above or below the previous block (full Stacko tier).
+                tier_dir = 1.0 if py <= 0.30 * em else -1.0
+                y = py + tier_dir * (0.5 * prev.height + 0.5 * height + 0.16 * em)
+                z = pz + (0.48 * em if move == "punch_dolly" else 0.28 * em)
+            else:
+                # 90-deg Z roll: previous block is now a vertical Stacko pillar directly behind center.
+                tier_dir = 1.0 if (i % 2 == 0) else -1.0
+                y = float(np.clip(py + tier_dir * 0.28 * em, -1.15 * em, 1.15 * em))
+                z = max(pz, min(tower_front, 1.5 * em)) + 0.42 * em
+        elif dot_u_prev_n > 0.95:
+            # Floor-tilt (+90 X): previous block lies flat as the floor directly beneath this block!
+            y = py + 0.5 * height + 0.16 * em
+            z = pz + 0.42 * em
+        elif dot_u_prev_n < -0.95:
+            # Ceiling-tilt (-90 X): previous block forms the roof directly above this block!
+            y = py - (0.5 * height + 0.16 * em)
+            z = pz + 0.42 * em
+        elif abs(dot_r_prev_n) > 0.95:
+            # 90-deg Y orbit: previous block stands edge-on bisecting center like a '+' Stacko cross!
+            tier_dir = 1.0 if py <= 0.15 * em else -1.0
+            y = float(np.clip(py + tier_dir * 0.34 * em, -1.10 * em, 1.10 * em))
+            z = min(max(pz, 0.25 * em), 1.45 * em) + 0.44 * em
+        else:
+            # 180-deg opposite face of the Stacko tower: frame the entire reverse tower behind us.
+            y = float(np.clip(-0.22 * py, -0.95 * em, 0.95 * em))
+            z = min(max(tower_front, 0.30 * em), 1.60 * em) + 0.46 * em
+
+        # Keep vertical stack balanced around the tower core.
+        y = float(np.clip(y, -1.55 * em, 1.55 * em))
+
+        # Deterministic same-plane collision guard (checks ALL placed blocks including pickups).
+        def overlaps_same_plane(cy: float, cz: float) -> bool:
+            for old in self.planes:
+                if abs(float(old.axes[:, 2] @ N)) < 0.95:
+                    continue
+                oz = float(old.center @ N)
+                if abs(cz - oz) >= 0.38 * em:
+                    continue
+                ox = float(old.center @ R)
+                oy = float(old.center @ U)
+                ohw = 0.5 * (abs(float(old.axes[:, 0] @ R)) * old.width + abs(float(old.axes[:, 1] @ R)) * old.height)
+                ohh = 0.5 * (abs(float(old.axes[:, 0] @ U)) * old.width + abs(float(old.axes[:, 1] @ U)) * old.height)
+                if abs(x - ox) < 0.5 * width + ohw + 0.08 * em and abs(cy - oy) < 0.5 * height + ohh + 0.08 * em:
+                    return True
+            return False
+
+        if overlaps_same_plane(y, z):
+            # Try clean vertical Stacko tiers first; if full, advance exactly one Stacko layer forward.
+            placed = False
+            for step in (1, -1, 2, -2):
+                cand_y = float(np.clip(y + step * (height + 0.16 * em), -1.65 * em, 1.65 * em))
+                if not overlaps_same_plane(cand_y, z):
+                    y = cand_y
+                    placed = True
+                    break
+            if not placed:
+                for _ in range(8):
+                    z += 0.42 * em
+                    if not overlaps_same_plane(y, z):
+                        break
+
+        return axes @ np.array([x, y, z])
+
     def compose(self):
         phrases = self.cfg["phrases"]
+        turn_map = STACKO_TURNS if self.layout == "stacko" else TURNS
         for i, p in enumerate(phrases):
             move = p["camera_move"]
-            if move not in TURNS:
+            if move not in turn_map:
                 raise ValueError(f"Unknown camera_move {move!r}")
-            turns = TURNS[move]
+            turns = turn_map[move]
             if move in ("orbit_135", "orbit_180") and self.stops:
                 incoming = self.stops[-1].turns
                 if isinstance(incoming, list):
@@ -319,19 +459,37 @@ class Scene:
             if pickup:
                 main = self.stops[-1]
                 em *= 0.69
-                direction = math.copysign(1, turns[0][1]) if turns else 1.0
-                axes = main.axes @ rot(1, 25 * direction) @ rot(2, -10 * direction)
-                sign = -1 if self.planes[-1].data.get("short_pickup") else 1
-                center = main.center + main.axes @ [sign * self.frame_w * 0.20, sign * self.span * 0.22, 0.15]
+                if self.layout == "stacko":
+                    # Interlock short vocal pickups directly as neat Stacko sub-tiers on the active block.
+                    axes = main.axes.copy()
+                    sign = -1 if self.planes[-1].data.get("short_pickup") else 1
+                    prev_h = self.planes[-1].height
+                    center = main.center + main.axes @ [0.0, sign * (0.5 * prev_h + 0.5 * em * 0.91 + 0.14 * em), 0.24 * em]
+                else:
+                    direction = math.copysign(1, turns[0][1]) if turns else 1.0
+                    axes = main.axes @ rot(1, 25 * direction) @ rot(2, -10 * direction)
+                    sign = -1 if self.planes[-1].data.get("short_pickup") else 1
+                    center = main.center + main.axes @ [sign * self.frame_w * 0.20, sign * self.span * 0.22, 0.15]
                 p = {**p, "short_pickup": True}
             else:
                 main = self.stops[-1] if self.stops else None
                 last_axes = main.axes if main else np.eye(3)
                 axes = absolute if absolute is not None else last_axes @ rotation(turns)
+                if self.layout == "stacko" and absolute is None:
+                    # Keep Stacko cube-group basis strictly orthogonal (exact -1/0/+1 entries).
+                    axes = np.round(axes).astype(float)
                 if absolute is not None:
                     turns = relative_axis(last_axes.T @ axes)
                 if not main:
                     center = np.zeros(3)
+                elif self.layout == "stacko":
+                    prev = next(n for n in reversed(self.planes) if not n.data.get("short_pickup"))
+                    is_gate = (
+                        move == "pullback_setup"
+                        and i + 1 < len(phrases)
+                        and phrases[i + 1].get("camera_move") == "z_flythrough_climax"
+                    )
+                    center = self.place_stacko(prev, axes, units * em, em * 0.91 * rows, em, i, move, is_gate)
                 elif move == "z_flythrough_climax":
                     center = main.center + axes @ [0, 0.18, -self.depth * 1.25]
                 else:
@@ -350,11 +508,22 @@ class Scene:
                         center = self.choose_center(prev, axes, units * em, em * 0.91 * rows, i, turns)
                 if "pos" in p:
                     center = np.asarray(p["pos"], float)
-                distance_factor = {
-                    "punch_dolly": 1.04,
-                    "pullback_setup": 1.19,
-                    "z_flythrough_climax": 0.91,
-                }.get(move, 1.14)
+                if self.layout == "stacko":
+                    distance_factor = {
+                        "punch_dolly": 0.94,
+                        "track_glide": 0.96,
+                        "glide_right": 0.98,
+                        "pitch_floor": 1.18,
+                        "orbit_180": 1.22,
+                        "pullback_setup": 1.22,
+                        "z_flythrough_climax": 0.90,
+                    }.get(move, 1.04 if i % 2 else 1.20)
+                else:
+                    distance_factor = {
+                        "punch_dolly": 1.04,
+                        "pullback_setup": 1.19,
+                        "z_flythrough_climax": 0.91,
+                    }.get(move, 1.14)
                 self.stops.append(
                     ReadingPose(
                         p["start"],
@@ -375,23 +544,23 @@ class Scene:
             read_span = min(end, plane.data["end"]) - pose.time
             pose.time += (0.81 if plane.rows > 1 else 0.73) * max(0.0, read_span)
         first, last = self.stops[0], self.stops[-1]
-        lead_turn = [(2, 45.0), (1, 38.0)]
+        lead_turn = [(2, 48.0), (1, 42.0)] if self.layout == "stacko" else [(2, 45.0), (1, 38.0)]
         lead_axes = first.axes @ rotation(lead_turn).T
         lead = ReadingPose(
             -0.20,
             first.center + first.axes @ [-0.23 * self.frame_w, 0.12 * self.span, 0.25],
             lead_axes,
             [],
-            first.distance * 1.30,
+            first.distance * (1.38 if self.layout == "stacko" else 1.30),
         )
         first.turns = lead_turn
-        tail_turn = [(1, 46.0), (2, 27.0)]
+        tail_turn = [(1, 34.0), (2, 16.0)] if self.layout == "stacko" else [(1, 46.0), (2, 27.0)]
         tail = ReadingPose(
             self.cfg["duration"] + 0.18,
             last.center + last.axes @ [0.105 * self.frame_w, -0.08 * self.span, -0.60],
             last.axes @ rotation(tail_turn),
             tail_turn,
-            last.distance * 0.75,
+            last.distance * (0.72 if self.layout == "stacko" else 0.75),
         )
         poses = [lead, *self.stops, tail]
         self.origin = lead
@@ -415,15 +584,31 @@ class Scene:
         pose = self.legs[done - 1][-1] if done else self.origin
         center, axes, distance = pose.center, pose.axes, pose.distance
         active = bisect_right(self.upcoming, t)
-        for start, end, middle, gap, prev, dest in self.legs[done:active]:
+        for leg_idx, (start, end, middle, gap, prev, dest) in enumerate(self.legs[done:active], start=done):
             k = float(ease((t - start) / (end - start)))
             track = 0.28 * k + 0.72 * float(ease(0.5 + (t - middle) / (1.05 * gap)))
             center = center + (dest.center - prev.center) * track
             distance += (dest.distance - prev.distance) * k
             axes = axes @ partial_rotation(dest.turns, k)
+            if self.layout == "stacko" and isinstance(dest.turns, list) and not dest.turns:
+                # Smooth C2 camera-only sweeping arc when gliding across parallel Stacko tiers
+                # so the camera showcases the 3D extruded block sides without ever stalling.
+                arc = math.sin(math.pi * k)
+                sign = 1.0 if leg_idx % 2 == 0 else -1.0
+                axes = axes @ rot(1, sign * 15.0 * arc) @ rot(2, -sign * 6.5 * arc)
+                distance *= 1.0 + 0.06 * arc
+        if self.layout == "stacko":
+            # Slow C-infinity steadicam orbit drift (~5.5s period, zero shake) keeps optical
+            # flow alive through multi-tier openings while every Stacko block stays strictly 90-deg.
+            axes = axes @ rot(1, 6.5 * math.sin(t * 1.25 + 0.35)) @ rot(0, 3.4 * math.cos(t * 0.95))
+            distance *= 1.0 + 0.048 * math.sin(t * 1.45 + 0.6)
         return center, axes, distance
 
     def place_pickups(self):
+        if self.layout == "stacko":
+            # In Stacko mode, short pickups are already anchored as flush orthogonal sub-tiers
+            # onto their parent block inside compose() — keep them locked to the tower!
+            return
         for i, plane in enumerate(self.planes):
             if not plane.data.get("short_pickup"):
                 continue

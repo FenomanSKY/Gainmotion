@@ -4,6 +4,7 @@
   "audio": "./my_song_clip.wav",
   "fps": 60,
   "resolution": [1920, 1080],
+  "layout": "stacko",
   "duration": 10.0,
   "seed": 512,
   "subframes": 6,

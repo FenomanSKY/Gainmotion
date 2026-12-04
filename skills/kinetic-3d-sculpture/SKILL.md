@@ -31,12 +31,12 @@ Read files relative to this skill folder (`skills/kinetic-3d-sculpture/`):
 ## 1. Visual & Motion Architecture (Hard Standards)
 
 - **Default Format:** `1920×1080` 16:9 horizontal (supports any even `[width, height]` including `1080×1920` 9:16 Reels/Shorts and `1080×1080` 1:1), constant `60.00 fps`, H.264 `yuv420p`, full **BT.709** color tags (`bt709/bt709/bt709`, `tv` range), AAC `192k` `44.1 kHz` stereo with latency-compensated peak limiting (`alimiter=limit=0.76:level=disabled:latency=1`), and `0.0 ms` A/V drift.
-- **Persistent 3D Typography Sculpture:**
-  - Phrases are short **1–4 word 3D planes** that remain permanently in 3D world space after appearing — never deleted or hard-cut away — so camera orbits continuously reveal earlier lyrics from side angles, tilted floor perspectives, and mirrored backsides.
+- **Persistent 3D Stacko Typography Sculpture (`layout: "stacko"` Default):**
+  - Phrases are short **1–4 word 3D blocks** that remain permanently in 3D world space after appearing — never deleted or hard-cut away. In the default **`stacko`** architecture, every block locks orthogonally (`±90°`, `180°`, or flush vertical tiers) onto a compact central Stacko/Jenga tower instead of scattering randomly across space, with deterministic same-plane collision protection so camera orbits reveal tight `+` cross-beams, flat floor-tilt bases, stacked tiers, and mirrored tower backsides (`"layout": "open"` remains available via manifest or `--layout open`).
   - Every glyph is constructed from a **Signed Distance Field (SDF) front & back face** plus **solid triangular 3D extruded contour walls (`0.044 em`)** with directional wall shading, ensuring razor-sharp close-ups and solid volume from any angle.
-  - A soft screen-space **reading-zone matte** attenuates retired planes only when they directly cross behind the active reading face, keeping the active lyric effortless to read while preserving peripheral 3D monument depth.
+  - A balanced screen-space **reading-zone matte** (`history_fade = 0.42` in `stacko` mode) gently dims retired planes behind the active reading face so the active lyric pops immediately while keeping the full 3D Stacko tower dense and clearly visible.
 - **Zero-Pause Overlapping C² Camera Rig (`18` Moves):**
-  - Adjacent phrase poses are joined by overlapping quintic C² ramps (`ease(x) = x³(10 + x(6x − 15))`) plus active-ink safe-frame B-spline framing — **the camera never parks at zero velocity** on a lyric (`pct_slow_flow < 1.5` ~`3–5%`, `10 fps near_static = 0.00%`, `30 fps FULL mean_jerk ~0.54–0.71`).
+  - Adjacent phrase poses are joined by overlapping quintic C² ramps (`ease(x) = x³(10 + x(6x − 15))`), smooth C² camera-only dolly-arcs across parallel Stacko tiers, slow steadicam drift, and active-ink safe-frame B-spline framing — **the camera never parks at zero velocity** on a lyric (`pct_slow_flow < 1.5` ~`4–6.5%`, `10 fps near_static = 0.00%`, `30 fps FULL mean_jerk ~0.44–0.71`).
   - Supported `camera_move` presets:
     - Opening & rolls: `hero_open`, `roll_90_cw`, `roll_90_ccw`, `dramatic_roll`
     - Floor-tilts & pitches: `pitch_floor`, `pitch_up`, `pitch_down`

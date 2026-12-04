@@ -44,6 +44,9 @@ class Renderer:
         self.atlas.filter = (gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR)
         self.atlas.repeat_x = self.atlas.repeat_y = False
         self.text["glyphs"] = self.samples
+        # Preserve dense visible Stacko tower behind the active line while keeping hero letters crisp.
+        default_fade = 0.42 if self.scene.layout == "stacko" else 0.88
+        self.text["history_fade"] = float(config.get("history_fade", default_fade))
         verts, inds, self.ends, self.starts = build_text(self.scene, glyphs)
         self.cues = [p.data["start"] + 0.085 for p in self.scene.planes]
         self.type_mesh = ctx.vertex_array(
@@ -265,6 +268,7 @@ def main():
     parser.add_argument("--height", type=int, default=None, help="Optional output height override (even int).")
     parser.add_argument("--fps", type=int, default=None, help="Optional output FPS override.")
     parser.add_argument("--subframes", type=int, default=None, help="Optional shutter motion blur subframes (1-8).")
+    parser.add_argument("--layout", choices=("stacko", "open"), default=None, help="3D block architecture: 'stacko' (default interlocking tower) or 'open' (legacy).")
     args = parser.parse_args()
 
     if not args.output and not args.previews:
@@ -276,6 +280,8 @@ def main():
         cfg["fps"] = args.fps
     if args.subframes:
         cfg["subframes"] = args.subframes
+    if args.layout:
+        cfg["layout"] = args.layout
     if args.previews:
         render_previews(cfg, args.previews, args.preview_times)
     if args.output:
