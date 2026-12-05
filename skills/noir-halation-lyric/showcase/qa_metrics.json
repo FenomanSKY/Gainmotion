@@ -1,0 +1,76 @@
+{
+  "file": "december_noir_halation_sample.mp4",
+  "ffprobe": {
+    "width": 1440,
+    "height": 1080,
+    "fps": "60/1",
+    "r_frame_rate": "60/1",
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "colors": [
+      "bt709",
+      "bt709",
+      "bt709"
+    ],
+    "color_range": "tv",
+    "frames": 2100,
+    "video_duration_s": 35.0,
+    "audio_duration_s": 35.0,
+    "drift_ms": 0.0,
+    "audio_codec": "aac",
+    "sample_rate": 44100,
+    "channels": 2,
+    "audio_average_bps": 192885,
+    "audio_peak_db": -2.174,
+    "size_mb": 21.33
+  },
+  "video_qa": {
+    "duration_s": 35.0,
+    "peak_db": -3.0,
+    "mean_db": -16.2,
+    "loud_part_db": -14.8,
+    "longest_silence_s": 0.1,
+    "silence_start_s": 34.9,
+    "silence_pct": 0.3,
+    "longest_still_s": 0.0,
+    "still_start_s": 0.0,
+    "cut_count": 47,
+    "longest_shot_s": 4.0,
+    "longest_shot_start_s": 0.0,
+    "limits": {
+      "longest_silence_s": 1.0,
+      "longest_still_s": 2.0,
+      "longest_shot_s": 12.0
+    },
+    "failed": []
+  },
+  "metrics_30fps": {
+    "frames_30fps": 1050,
+    "mean_luma": 44.69,
+    "p95_luma": 126.49,
+    "min_luma": 13.39,
+    "max_luma": 252.0,
+    "dark_lt10_frames": 0,
+    "white_gt242_frames": 25,
+    "pct_slow_flow_lt1_5": 82.84,
+    "flow_p50": 0.322,
+    "flow_p90": 3.505,
+    "diff_mean": 12.222,
+    "diff_cv": 3.178,
+    "mean_jerk_30fps_full": 1.336,
+    "near_static_10fps_pct": 0.0
+  },
+  "checks": {
+    "format": true,
+    "audio": true,
+    "sync": true,
+    "peak": true,
+    "mean_luma": true,
+    "black_floor": true,
+    "slow_flow": true,
+    "jerk": true,
+    "near_static": true,
+    "video_qa": true
+  },
+  "all_pass": true
+}

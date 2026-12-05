@@ -1,0 +1,519 @@
+{
+  "title": "Starter Template — 35mm Noir Halation Lyric Film",
+  "artist": "Your Artist Name",
+  "audio_path": "./your_song_excerpt.wav",
+  "duration_s": 30.0,
+  "width": 1440,
+  "height": 1080,
+  "fps": 60,
+  "theme": {
+    "bg_hex": "#0D0E10",
+    "text_hex": "#FDFCFA",
+    "halation_hex": "#7ADCF0",
+    "halation_strength": 1.05,
+    "burn_warm_hex": "#CEB6A9",
+    "clip_tint_hex": "#566E76",
+    "eye_tint_hex": "#B2B2B8",
+    "grain_amount": 0.024
+  },
+  "segments": [
+    {
+      "id": "01_beat_flash_open",
+      "type": "beat_flash",
+      "start_s": 0.0,
+      "end_s": 2.4,
+      "words": [
+        {
+          "text": "Midnight",
+          "swash_indices": [0],
+          "font_style": "serif_swash",
+          "start_s": 0.1,
+          "end_s": 0.9,
+          "flash_white_s": 0.034,
+          "invert_s": 0.034,
+          "size_rel": 0.088
+        },
+        {
+          "text": "fades",
+          "swash_indices": [0],
+          "font_style": "serif_swash",
+          "start_s": 0.9,
+          "end_s": 1.5,
+          "flash_white_s": 0.034,
+          "invert_s": 0.034,
+          "size_rel": 0.09
+        },
+        {
+          "text": "into silver",
+          "swash_indices": [5],
+          "font_style": "serif_swash",
+          "start_s": 1.5,
+          "end_s": 2.4,
+          "flash_white_s": 0.034,
+          "invert_s": 0.034,
+          "size_rel": 0.078
+        }
+      ]
+    },
+    {
+      "id": "02_stacked_waterfall",
+      "type": "stacked_waterfall",
+      "start_s": 2.4,
+      "end_s": 5.6,
+      "zoom_start": 0.86,
+      "zoom_end": 1.32,
+      "lines": [
+        {
+          "text": "every",
+          "swash_indices": [],
+          "font_style": "serif_swash",
+          "reveal_start_s": 2.55,
+          "reveal_dur_s": 0.24,
+          "size_rel": 0.096,
+          "y_rel": 0.29,
+          "x_offset_rel": 0.01
+        },
+        {
+          "text": "shadow",
+          "swash_indices": [0],
+          "font_style": "serif_swash",
+          "reveal_start_s": 3.1,
+          "reveal_dur_s": 0.34,
+          "size_rel": 0.104,
+          "y_rel": 0.41,
+          "x_offset_rel": -0.01
+        },
+        {
+          "text": "stills the",
+          "swash_indices": [],
+          "font_style": "serif_swash",
+          "reveal_start_s": 3.75,
+          "reveal_dur_s": 0.42,
+          "size_rel": 0.108,
+          "y_rel": 0.54,
+          "x_offset_rel": 0.0
+        },
+        {
+          "text": "Room",
+          "swash_indices": [0],
+          "font_style": "serif_swash",
+          "reveal_start_s": 4.5,
+          "reveal_dur_s": 0.32,
+          "size_rel": 0.132,
+          "y_rel": 0.68,
+          "x_offset_rel": 0.0
+        }
+      ],
+      "exit_burn": {
+        "start_s": 5.1,
+        "peak_s": 5.35,
+        "end_s": 5.6,
+        "direction": "right_to_left"
+      }
+    },
+    {
+      "id": "03_split_glide",
+      "type": "split_glide",
+      "start_s": 5.6,
+      "end_s": 8.8,
+      "words": [
+        {
+          "text": "Leave",
+          "swash_indices": [0],
+          "font_style": "serif_swash",
+          "start_s": 5.6,
+          "end_s": 6.6,
+          "reveal_dur_s": 0.24,
+          "size_rel": 0.14,
+          "enter_invert_s": 0.034,
+          "split_invert": {
+            "start_s": 6.4,
+            "dur_s": 0.1,
+            "order": "left_then_right"
+          },
+          "glide_out_s": 0.12
+        },
+        {
+          "text": "a lantern",
+          "swash_indices": [2],
+          "font_style": "serif_swash",
+          "start_s": 6.58,
+          "end_s": 7.55,
+          "reveal_dur_s": 0.24,
+          "size_rel": 0.128,
+          "enter_invert_s": 0.0,
+          "split_invert": null,
+          "glide_out_s": 0.12
+        },
+        {
+          "text": "By the Glass",
+          "swash_indices": [0, 7],
+          "font_style": "serif_swash",
+          "start_s": 7.53,
+          "end_s": 8.8,
+          "reveal_dur_s": 0.28,
+          "size_rel": 0.118,
+          "enter_invert_s": 0.0,
+          "split_invert": {
+            "start_s": 8.15,
+            "dur_s": 0.1,
+            "order": "right_then_left"
+          },
+          "glide_out_s": 0.0
+        }
+      ],
+      "exit_burn": {
+        "start_s": 8.35,
+        "peak_s": 8.58,
+        "end_s": 8.82,
+        "direction": "right_to_left"
+      }
+    },
+    {
+      "id": "04_hero_flashback",
+      "type": "hero_flashback",
+      "start_s": 8.8,
+      "end_s": 12.6,
+      "hero_text": "Glass",
+      "hero_swash_indices": [0, 4],
+      "hero_font_style": "hero_sans_swash",
+      "hero_size_rel": 0.18,
+      "satellites": [
+        {
+          "text": "WINTER",
+          "x_rel": 0.34,
+          "y_rel": 0.42,
+          "size_rel": 0.026,
+          "reveal_start_s": 8.95,
+          "reveal_dur_s": 0.22,
+          "style": "sans_upper",
+          "width_rel": 0.10
+        },
+        {
+          "text": "QUIET",
+          "x_rel": 0.48,
+          "y_rel": 0.43,
+          "size_rel": 0.023,
+          "reveal_start_s": 9.3,
+          "reveal_dur_s": 0.24,
+          "style": "sans_upper",
+          "width_rel": 0.11
+        },
+        {
+          "text": "through the frosted",
+          "x_rel": 0.335,
+          "y_rel": 0.595,
+          "size_rel": 0.025,
+          "reveal_start_s": 9.6,
+          "reveal_dur_s": 0.38,
+          "style": "sans_justified",
+          "width_rel": 0.20
+        },
+        {
+          "text": "window  frame",
+          "x_rel": 0.335,
+          "y_rel": 0.625,
+          "size_rel": 0.025,
+          "reveal_start_s": 9.95,
+          "reveal_dur_s": 0.36,
+          "style": "sans_justified",
+          "width_rel": 0.20
+        }
+      ],
+      "clips": [
+        {
+          "start_s": 10.35,
+          "end_s": 10.9,
+          "plate": "backlit_couple",
+          "flash_s": 0.034
+        },
+        {
+          "start_s": 10.9,
+          "end_s": 11.45,
+          "plate": "ocean_waves",
+          "flash_s": 0.034
+        },
+        {
+          "start_s": 11.45,
+          "end_s": 12.0,
+          "plate": "rain_window",
+          "flash_s": 0.034
+        },
+        {
+          "start_s": 12.0,
+          "end_s": 12.5,
+          "plate": "rose_doorway",
+          "flash_s": 0.034
+        }
+      ],
+      "exit_climax": {
+        "invert_s": 0.034,
+        "white_s": 0.067
+      }
+    },
+    {
+      "id": "05_whip_pan",
+      "type": "whip_pan",
+      "start_s": 12.6,
+      "end_s": 14.8,
+      "words": [
+        {
+          "text": "Still",
+          "swash_indices": [0],
+          "font_style": "serif_swash",
+          "start_s": 12.6,
+          "end_s": 13.25,
+          "size_rel": 0.116,
+          "whip_in_s": 0.11,
+          "whip_out_s": 0.07,
+          "blur_px": 115.0,
+          "wrap_tile": true,
+          "flash_start_s": 0.034,
+          "flash_end_s": 0.0
+        },
+        {
+          "text": "we WaLk",
+          "swash_indices": [3, 5],
+          "font_style": "serif_swash",
+          "start_s": 13.25,
+          "end_s": 14.0,
+          "size_rel": 0.106,
+          "whip_in_s": 0.07,
+          "whip_out_s": 0.07,
+          "blur_px": 98.0,
+          "wrap_tile": false,
+          "flash_start_s": 0.0,
+          "flash_end_s": 0.0
+        },
+        {
+          "text": "Through Snow",
+          "swash_indices": [0, 8],
+          "font_style": "serif_swash",
+          "start_s": 14.0,
+          "end_s": 14.8,
+          "size_rel": 0.104,
+          "whip_in_s": 0.07,
+          "whip_out_s": 0.12,
+          "blur_px": 120.0,
+          "wrap_tile": true,
+          "flash_start_s": 0.0,
+          "flash_end_s": 0.034
+        }
+      ]
+    },
+    {
+      "id": "06_step_push",
+      "type": "step_push",
+      "start_s": 14.8,
+      "end_s": 16.6,
+      "steps": [
+        {
+          "text": "HOLD",
+          "start_s": 14.8,
+          "end_s": 15.25,
+          "size_rel": 0.025,
+          "snap_blur_s": 0.04,
+          "growth_end": 1.04
+        },
+        {
+          "text": "HOLD ON",
+          "start_s": 15.25,
+          "end_s": 15.65,
+          "size_rel": 0.026,
+          "snap_blur_s": 0.0,
+          "growth_end": 1.04
+        },
+        {
+          "text": "TO THE",
+          "start_s": 15.65,
+          "end_s": 16.05,
+          "size_rel": 0.027,
+          "snap_blur_s": 0.0,
+          "growth_end": 1.04
+        },
+        {
+          "text": "SILENCE",
+          "start_s": 16.05,
+          "end_s": 16.58,
+          "size_rel": 0.062,
+          "snap_blur_s": 0.065,
+          "growth_end": 1.14
+        }
+      ],
+      "exit_burn": {
+        "start_s": 16.25,
+        "peak_s": 16.42,
+        "end_s": 16.62,
+        "direction": "right_to_left"
+      }
+    },
+    {
+      "id": "07_eye_scramble",
+      "type": "eye_scramble",
+      "start_s": 16.6,
+      "end_s": 18.2,
+      "text": "BEFORE THE MORNING COMES",
+      "scramble_dur_s": 0.44,
+      "seed": 2048,
+      "size_rel": 0.029,
+      "plate": "macro_eye_winter",
+      "flickers": [
+        {
+          "t": 17.7,
+          "dur_s": 0.034,
+          "gain": 0.08
+        },
+        {
+          "t": 17.98,
+          "dur_s": 0.034,
+          "gain": 0.08
+        }
+      ],
+      "fade_out_s": 0.14
+    },
+    {
+      "id": "08_dark_breath",
+      "type": "dark_breath",
+      "start_s": 18.2,
+      "end_s": 18.7
+    },
+    {
+      "id": "09_scattered_finale",
+      "type": "scattered_finale",
+      "start_s": 18.7,
+      "end_s": 21.1,
+      "scramble_start_s": 18.72,
+      "scramble_dur_s": 0.72,
+      "seed": 4409,
+      "lines": [
+        {
+          "text": "KEEP THE LIGHT",
+          "swash_indices": [],
+          "font_style": "sans_bold",
+          "size_rel": 0.055,
+          "y_rel": 0.468
+        },
+        {
+          "text": "IN THE DaRKROOM",
+          "swash_indices": [7],
+          "font_style": "sans_swash",
+          "size_rel": 0.056,
+          "y_rel": 0.536
+        }
+      ],
+      "climax_invert": {
+        "start_s": 20.82,
+        "dur_s": 0.085,
+        "clear_after": false
+      }
+    },
+    {
+      "id": "10_projector_roll",
+      "type": "projector_roll",
+      "start_s": 21.1,
+      "end_s": 24.0,
+      "direction": 1.0,
+      "gate_weave": 0.35,
+      "warmth": -0.15,
+      "plate": "empty_hallway_floor",
+      "words": [
+        {
+          "text": "SlowLy",
+          "swash_indices": [0, 4],
+          "font_style": "serif_swash",
+          "start_s": 21.1,
+          "end_s": 22.05,
+          "size_rel": 0.112,
+          "roll_in_s": 0.14,
+          "roll_out_s": 0.09,
+          "blur_px": 115.0,
+          "wrap_tile": true,
+          "flash_s": 0.034
+        },
+        {
+          "text": "Drifting",
+          "swash_indices": [0],
+          "font_style": "serif_swash",
+          "start_s": 22.05,
+          "end_s": 23.0,
+          "size_rel": 0.12,
+          "roll_in_s": 0.12,
+          "roll_out_s": 0.09,
+          "blur_px": 125.0,
+          "wrap_tile": false,
+          "invert_mode": 4,
+          "invert_s": 0.05
+        },
+        {
+          "text": "Down the Hall",
+          "swash_indices": [0, 9],
+          "font_style": "serif_swash",
+          "start_s": 23.0,
+          "end_s": 24.0,
+          "size_rel": 0.11,
+          "roll_in_s": 0.14,
+          "roll_out_s": 0.12,
+          "blur_px": 118.0,
+          "wrap_tile": true,
+          "flash_s": 0.034
+        }
+      ]
+    },
+    {
+      "id": "11_duet_echo",
+      "type": "duet_echo",
+      "start_s": 24.0,
+      "end_s": 27.2,
+      "warmth": 0.25,
+      "letterbox_start": 0.0,
+      "letterbox_end": 0.06,
+      "plate": "winter_streetlight",
+      "lines": [
+        {
+          "text": "We Remember",
+          "swash_indices": [0, 3],
+          "font_style": "serif_swash",
+          "start_s": 24.0,
+          "end_s": 25.6,
+          "size_rel": 0.096,
+          "sub_text": "EVERY SINGLE FRAME"
+        },
+        {
+          "text": "Every Quiet Spark",
+          "swash_indices": [0, 6],
+          "font_style": "serif_swash",
+          "start_s": 25.6,
+          "end_s": 27.2,
+          "size_rel": 0.092,
+          "sub_text": "ON 35MM FILM"
+        }
+      ],
+      "exit_burn": {
+        "start_s": 26.75,
+        "peak_s": 26.98,
+        "end_s": 27.2,
+        "direction": "left_to_right"
+      }
+    },
+    {
+      "id": "12_silver_coda",
+      "type": "silver_coda",
+      "start_s": 27.2,
+      "end_s": 30.0,
+      "text": "Noir Light",
+      "swash_indices": [0, 5],
+      "font_style": "serif_swash",
+      "size_rel": 0.116,
+      "y_rel": 0.46,
+      "warmth": -0.28,
+      "letterbox_start": 0.06,
+      "letterbox_end": 0.115,
+      "seed": 7711,
+      "evap_start_s": 27.85,
+      "evap_dur_s": 1.8,
+      "epilogue": "GAINMOTION  //  NOIR HALATION",
+      "epilogue_start_s": 27.55,
+      "plate": "frozen_lake_moon"
+    }
+  ]
+}

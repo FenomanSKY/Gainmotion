@@ -1,0 +1,614 @@
+{
+  "title": "December (again) — 35s Darkroom Halation Showcase Manifest",
+  "artist": "Neck Deep ft. Chris Carrabba",
+  "audio_path": "./december_35s.wav",
+  "duration_s": 35.0,
+  "width": 1440,
+  "height": 1080,
+  "fps": 60,
+  "theme": {
+    "bg_hex": "#0D0E10",
+    "text_hex": "#FDFCFA",
+    "halation_hex": "#7ADCF0",
+    "halation_strength": 1.05,
+    "burn_warm_hex": "#CEB6A9",
+    "clip_tint_hex": "#566E76",
+    "eye_tint_hex": "#B2B2B8",
+    "grain_amount": 0.024
+  },
+  "segments": [
+    {
+      "id": "a1_01_beat_flash",
+      "type": "beat_flash",
+      "start_s": 0.0,
+      "end_s": 2.45,
+      "words": [
+        {
+          "text": "Pain",
+          "swash_indices": [0],
+          "font_style": "serif_swash",
+          "start_s": 0.14,
+          "end_s": 0.96,
+          "flash_white_s": 0.034,
+          "invert_s": 0.034,
+          "size_rel": 0.088
+        },
+        {
+          "text": "is",
+          "swash_indices": [],
+          "font_style": "serif_swash",
+          "start_s": 0.96,
+          "end_s": 1.24,
+          "flash_white_s": 0.034,
+          "invert_s": 0.034,
+          "size_rel": 0.08
+        },
+        {
+          "text": "never",
+          "swash_indices": [0],
+          "font_style": "serif_swash",
+          "start_s": 1.24,
+          "end_s": 1.62,
+          "flash_white_s": 0.034,
+          "invert_s": 0.034,
+          "size_rel": 0.082
+        },
+        {
+          "text": "permanent",
+          "swash_indices": [0],
+          "font_style": "serif_swash",
+          "start_s": 1.62,
+          "end_s": 2.45,
+          "flash_white_s": 0.034,
+          "invert_s": 0.034,
+          "size_rel": 0.076
+        }
+      ]
+    },
+    {
+      "id": "a1_02_stacked_waterfall",
+      "type": "stacked_waterfall",
+      "start_s": 2.45,
+      "end_s": 5.55,
+      "zoom_start": 0.86,
+      "zoom_end": 1.36,
+      "lines": [
+        {
+          "text": "but",
+          "swash_indices": [],
+          "font_style": "serif_swash",
+          "reveal_start_s": 2.66,
+          "reveal_dur_s": 0.24,
+          "size_rel": 0.1,
+          "y_rel": 0.29,
+          "x_offset_rel": 0.01
+        },
+        {
+          "text": "tonight",
+          "swash_indices": [],
+          "font_style": "serif_swash",
+          "reveal_start_s": 3.18,
+          "reveal_dur_s": 0.36,
+          "size_rel": 0.104,
+          "y_rel": 0.39,
+          "x_offset_rel": -0.01
+        },
+        {
+          "text": "it's kiLLing",
+          "swash_indices": [7],
+          "font_style": "serif_swash",
+          "reveal_start_s": 3.84,
+          "reveal_dur_s": 0.52,
+          "size_rel": 0.114,
+          "y_rel": 0.52,
+          "x_offset_rel": 0.0
+        },
+        {
+          "text": "me",
+          "swash_indices": [0],
+          "font_style": "serif_swash",
+          "reveal_start_s": 4.68,
+          "reveal_dur_s": 0.3,
+          "size_rel": 0.138,
+          "y_rel": 0.67,
+          "x_offset_rel": 0.0
+        }
+      ],
+      "exit_burn": {
+        "start_s": 5.08,
+        "peak_s": 5.32,
+        "end_s": 5.56,
+        "direction": "right_to_left"
+      }
+    },
+    {
+      "id": "a1_03_split_glide",
+      "type": "split_glide",
+      "start_s": 5.55,
+      "end_s": 9.1,
+      "words": [
+        {
+          "text": "I hope",
+          "swash_indices": [0],
+          "font_style": "serif_swash",
+          "start_s": 5.55,
+          "end_s": 6.55,
+          "reveal_dur_s": 0.24,
+          "size_rel": 0.15,
+          "enter_invert_s": 0.034,
+          "split_invert": {
+            "start_s": 6.38,
+            "dur_s": 0.1,
+            "order": "left_then_right"
+          },
+          "glide_out_s": 0.12
+        },
+        {
+          "text": "you get",
+          "swash_indices": [0],
+          "font_style": "serif_swash",
+          "start_s": 6.53,
+          "end_s": 7.45,
+          "reveal_dur_s": 0.24,
+          "size_rel": 0.135,
+          "enter_invert_s": 0.0,
+          "split_invert": null,
+          "glide_out_s": 0.12
+        },
+        {
+          "text": "BaLLroom",
+          "swash_indices": [0, 3],
+          "font_style": "serif_swash",
+          "start_s": 7.43,
+          "end_s": 9.1,
+          "reveal_dur_s": 0.28,
+          "size_rel": 0.138,
+          "enter_invert_s": 0.0,
+          "split_invert": {
+            "start_s": 8.15,
+            "dur_s": 0.1,
+            "order": "right_then_left"
+          },
+          "glide_out_s": 0.0
+        }
+      ],
+      "exit_burn": {
+        "start_s": 8.66,
+        "peak_s": 8.9,
+        "end_s": 9.14,
+        "direction": "right_to_left"
+      }
+    },
+    {
+      "id": "a1_04_hero_flashback",
+      "type": "hero_flashback",
+      "start_s": 9.06,
+      "end_s": 13.15,
+      "hero_text": "Doors",
+      "hero_swash_indices": [0, 4],
+      "hero_font_style": "hero_sans_swash",
+      "hero_size_rel": 0.182,
+      "satellites": [
+        {
+          "text": "YOUR",
+          "x_rel": 0.34,
+          "y_rel": 0.422,
+          "size_rel": 0.027,
+          "reveal_start_s": 9.2,
+          "reveal_dur_s": 0.2,
+          "style": "sans_upper",
+          "width_rel": 0.09
+        },
+        {
+          "text": "PERFECT",
+          "x_rel": 0.475,
+          "y_rel": 0.432,
+          "size_rel": 0.023,
+          "reveal_start_s": 9.55,
+          "reveal_dur_s": 0.24,
+          "style": "sans_upper",
+          "width_rel": 0.13
+        },
+        {
+          "text": "house with rose",
+          "x_rel": 0.335,
+          "y_rel": 0.595,
+          "size_rel": 0.025,
+          "reveal_start_s": 9.85,
+          "reveal_dur_s": 0.4,
+          "style": "sans_justified",
+          "width_rel": 0.195
+        },
+        {
+          "text": "red  doors",
+          "x_rel": 0.335,
+          "y_rel": 0.625,
+          "size_rel": 0.025,
+          "reveal_start_s": 10.2,
+          "reveal_dur_s": 0.38,
+          "style": "sans_justified",
+          "width_rel": 0.195
+        }
+      ],
+      "clips": [
+        {
+          "start_s": 10.62,
+          "end_s": 11.24,
+          "plate": "backlit_couple",
+          "flash_s": 0.034
+        },
+        {
+          "start_s": 11.24,
+          "end_s": 11.86,
+          "plate": "ocean_waves",
+          "flash_s": 0.034
+        },
+        {
+          "start_s": 11.86,
+          "end_s": 12.48,
+          "plate": "rain_window",
+          "flash_s": 0.034
+        },
+        {
+          "start_s": 12.48,
+          "end_s": 13.05,
+          "plate": "rose_doorway",
+          "flash_s": 0.034
+        }
+      ],
+      "exit_climax": {
+        "invert_s": 0.034,
+        "white_s": 0.067
+      }
+    },
+    {
+      "id": "a1_05_whip_pan",
+      "type": "whip_pan",
+      "start_s": 13.15,
+      "end_s": 15.32,
+      "words": [
+        {
+          "text": "I'm",
+          "swash_indices": [0],
+          "font_style": "serif_swash",
+          "start_s": 13.15,
+          "end_s": 13.65,
+          "size_rel": 0.115,
+          "whip_in_s": 0.11,
+          "whip_out_s": 0.07,
+          "blur_px": 115.0,
+          "wrap_tile": true,
+          "flash_start_s": 0.034,
+          "flash_end_s": 0.0
+        },
+        {
+          "text": "the LaSt",
+          "swash_indices": [4, 6],
+          "font_style": "serif_swash",
+          "start_s": 13.65,
+          "end_s": 14.32,
+          "size_rel": 0.105,
+          "whip_in_s": 0.07,
+          "whip_out_s": 0.07,
+          "blur_px": 98.0,
+          "wrap_tile": false,
+          "flash_start_s": 0.0,
+          "flash_end_s": 0.0
+        },
+        {
+          "text": "reMemBer",
+          "swash_indices": [2, 5],
+          "font_style": "serif_swash",
+          "start_s": 14.32,
+          "end_s": 15.32,
+          "size_rel": 0.108,
+          "whip_in_s": 0.07,
+          "whip_out_s": 0.12,
+          "blur_px": 125.0,
+          "wrap_tile": true,
+          "flash_start_s": 0.0,
+          "flash_end_s": 0.034
+        }
+      ]
+    },
+    {
+      "id": "a1_06_step_push",
+      "type": "step_push",
+      "start_s": 15.32,
+      "end_s": 17.36,
+      "steps": [
+        {
+          "text": "IT'S",
+          "start_s": 15.32,
+          "end_s": 15.88,
+          "size_rel": 0.025,
+          "snap_blur_s": 0.04,
+          "growth_end": 1.04
+        },
+        {
+          "text": "IT'S BEEN",
+          "start_s": 15.88,
+          "end_s": 16.38,
+          "size_rel": 0.026,
+          "snap_blur_s": 0.0,
+          "growth_end": 1.04
+        },
+        {
+          "text": "A LONG",
+          "start_s": 16.38,
+          "end_s": 16.72,
+          "size_rel": 0.027,
+          "snap_blur_s": 0.0,
+          "growth_end": 1.04
+        },
+        {
+          "text": "LONELY",
+          "start_s": 16.72,
+          "end_s": 17.34,
+          "size_rel": 0.064,
+          "snap_blur_s": 0.065,
+          "growth_end": 1.15
+        }
+      ],
+      "exit_burn": {
+        "start_s": 17.02,
+        "peak_s": 17.2,
+        "end_s": 17.4,
+        "direction": "right_to_left"
+      }
+    },
+    {
+      "id": "a1_07_eye_scramble",
+      "type": "eye_scramble",
+      "start_s": 17.32,
+      "end_s": 18.92,
+      "text": "A LONG LONELY DECEMBER",
+      "scramble_dur_s": 0.44,
+      "seed": 3108,
+      "size_rel": 0.03,
+      "plate": "macro_eye_winter",
+      "flickers": [
+        {
+          "t": 18.42,
+          "dur_s": 0.034,
+          "gain": 0.08
+        },
+        {
+          "t": 18.7,
+          "dur_s": 0.034,
+          "gain": 0.08
+        }
+      ],
+      "fade_out_s": 0.14
+    },
+    {
+      "id": "a1_08_dark_breath",
+      "type": "dark_breath",
+      "start_s": 18.92,
+      "end_s": 19.52
+    },
+    {
+      "id": "a1_09_scattered_bridge",
+      "type": "scattered_finale",
+      "start_s": 19.52,
+      "end_s": 22.35,
+      "scramble_start_s": 19.54,
+      "scramble_dur_s": 0.85,
+      "seed": 4012,
+      "lines": [
+        {
+          "text": "I WISH I'D KNOWN",
+          "swash_indices": [],
+          "font_style": "sans_bold",
+          "size_rel": 0.056,
+          "y_rel": 0.468
+        },
+        {
+          "text": "THAT LeSS IS MORE",
+          "swash_indices": [5],
+          "font_style": "sans_swash",
+          "size_rel": 0.058,
+          "y_rel": 0.536
+        }
+      ],
+      "flickers": [
+        {
+          "t": 21.48,
+          "dur_s": 0.034,
+          "gain": 0.08
+        },
+        {
+          "t": 21.74,
+          "dur_s": 0.05,
+          "gain": 0.12
+        }
+      ],
+      "climax_invert": {
+        "start_s": 22.02,
+        "dur_s": 0.085,
+        "clear_after": false
+      }
+    },
+    {
+      "id": "a2_01_projector_roll_floor",
+      "type": "projector_roll",
+      "start_s": 22.35,
+      "end_s": 25.48,
+      "direction": 1.0,
+      "gate_weave": 0.35,
+      "warmth": -0.15,
+      "plate": "empty_hallway_floor",
+      "words": [
+        {
+          "text": "but I waS",
+          "swash_indices": [8],
+          "font_style": "serif_swash",
+          "start_s": 22.35,
+          "end_s": 23.22,
+          "size_rel": 0.108,
+          "roll_in_s": 0.14,
+          "roll_out_s": 0.09,
+          "blur_px": 118.0,
+          "wrap_tile": true,
+          "flash_s": 0.034
+        },
+        {
+          "text": "PaSSed Out",
+          "swash_indices": [0, 3],
+          "font_style": "serif_swash",
+          "start_s": 23.22,
+          "end_s": 24.16,
+          "size_rel": 0.124,
+          "roll_in_s": 0.12,
+          "roll_out_s": 0.09,
+          "blur_px": 132.0,
+          "wrap_tile": false,
+          "invert_mode": 4,
+          "invert_s": 0.05
+        },
+        {
+          "text": "on the FLoor",
+          "swash_indices": [7, 8],
+          "font_style": "serif_swash",
+          "start_s": 24.16,
+          "end_s": 25.48,
+          "size_rel": 0.118,
+          "roll_in_s": 0.14,
+          "roll_out_s": 0.12,
+          "blur_px": 122.0,
+          "wrap_tile": true,
+          "flash_s": 0.034
+        }
+      ]
+    },
+    {
+      "id": "a2_02_whip_remember",
+      "type": "whip_pan",
+      "start_s": 25.48,
+      "end_s": 28.74,
+      "plate": "winter_streetlight",
+      "words": [
+        {
+          "text": "That's",
+          "swash_indices": [0],
+          "font_style": "serif_swash",
+          "start_s": 25.48,
+          "end_s": 26.64,
+          "size_rel": 0.126,
+          "whip_in_s": 0.11,
+          "whip_out_s": 0.08,
+          "blur_px": 112.0,
+          "wrap_tile": true,
+          "flash_start_s": 0.034,
+          "flash_end_s": 0.0
+        },
+        {
+          "text": "the LaSt thing",
+          "swash_indices": [4, 6],
+          "font_style": "serif_swash",
+          "start_s": 26.64,
+          "end_s": 27.98,
+          "size_rel": 0.092,
+          "whip_in_s": 0.08,
+          "whip_out_s": 0.08,
+          "blur_px": 96.0,
+          "wrap_tile": false,
+          "flash_start_s": 0.0,
+          "flash_end_s": 0.0
+        },
+        {
+          "text": "I reMemBer",
+          "swash_indices": [0, 4, 7],
+          "font_style": "serif_swash",
+          "start_s": 27.98,
+          "end_s": 28.74,
+          "size_rel": 0.104,
+          "whip_in_s": 0.08,
+          "whip_out_s": 0.12,
+          "blur_px": 120.0,
+          "wrap_tile": true,
+          "flash_start_s": 0.0,
+          "flash_end_s": 0.034
+        }
+      ]
+    },
+    {
+      "id": "a2_03_waterfall_december",
+      "type": "stacked_waterfall",
+      "start_s": 28.74,
+      "end_s": 32.55,
+      "warmth": -0.28,
+      "zoom_start": 0.88,
+      "zoom_end": 1.24,
+      "plate": "snow_pines",
+      "lines": [
+        {
+          "text": "it's been",
+          "swash_indices": [],
+          "font_style": "serif_swash",
+          "reveal_start_s": 28.78,
+          "reveal_dur_s": 0.3,
+          "size_rel": 0.088,
+          "y_rel": 0.26,
+          "x_offset_rel": -0.01
+        },
+        {
+          "text": "a Long",
+          "swash_indices": [2],
+          "font_style": "serif_swash",
+          "reveal_start_s": 29.74,
+          "reveal_dur_s": 0.32,
+          "size_rel": 0.098,
+          "y_rel": 0.39,
+          "x_offset_rel": 0.01
+        },
+        {
+          "text": "LoneLy",
+          "swash_indices": [0, 4],
+          "font_style": "serif_swash",
+          "reveal_start_s": 30.42,
+          "reveal_dur_s": 0.36,
+          "size_rel": 0.11,
+          "y_rel": 0.53,
+          "x_offset_rel": 0.0
+        },
+        {
+          "text": "DeCeMBer",
+          "swash_indices": [0, 4],
+          "font_style": "serif_swash",
+          "reveal_start_s": 30.92,
+          "reveal_dur_s": 0.5,
+          "size_rel": 0.116,
+          "y_rel": 0.68,
+          "x_offset_rel": 0.0
+        }
+      ],
+      "exit_burn": {
+        "start_s": 32.05,
+        "peak_s": 32.3,
+        "end_s": 32.55,
+        "direction": "left_to_right"
+      }
+    },
+    {
+      "id": "a6_silver_coda_35s",
+      "type": "silver_coda",
+      "start_s": 32.55,
+      "end_s": 35.0,
+      "text": "DeCeMBer",
+      "swash_indices": [0, 4],
+      "font_style": "serif_swash",
+      "size_rel": 0.118,
+      "y_rel": 0.46,
+      "warmth": -0.3,
+      "letterbox_start": 0.0,
+      "letterbox_end": 0.115,
+      "seed": 9021,
+      "evap_start_s": 33.15,
+      "evap_dur_s": 1.6,
+      "epilogue": "NECK DEEP  //  DECEMBER",
+      "epilogue_start_s": 32.85,
+      "plate": "frozen_lake_moon"
+    }
+  ]
+}

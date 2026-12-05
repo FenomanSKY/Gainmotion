@@ -1,4 +1,4 @@
-<!-- [Modified by Gemini - 2026-12-05] Reading Map for Shared Supporting Skills & Tools (Skills #01–#10 across Motion Text, Preset Edit & Product Launch) -->
+<!-- [Modified by Gemini - 2026-12-05] Reading Map for Shared Supporting Skills & Tools (Skills #01–#11 across Motion Text, Preset Edit & Product Launch) -->
 # Supporting Skills & Tools Reading Guide (`READING_GUIDE.md`)
 
 Gainmotion skills share a common foundation of motion-physics playbooks, reference-dissection methodologies, and automated QA scripts under `shared/`. This map explains **what to read, when to read it, and how each piece affects final render quality**.
@@ -23,7 +23,7 @@ Gainmotion skills share a common foundation of motion-physics playbooks, referen
 
 ## 2. External Reference-Dissection Methodologies (Referenced Only — Apache-2.0)
 
-During the original R&D phases of **Category 1 (`Motion Text`)** skills (`#01 motion-text`, `#02 vscode-oled-lyric`, `#03 poetic-spotlight-lyric`, `#04 os-world-lyric`, `#06 kinetic-3d-sculpture`, `#09 editorial-loop-lyric`, `#10 desktop-atlas-lyric`), **Category 2 (`Preset Edit`)** skills (`#05 social-ui-edit`, `#07 cobalt-paper-pop`), and **Category 3 (`Product Launch`)** skills (`#08 saas-product-launch`), two external reverse-engineering workflows guided the frame-by-frame reference breakdowns (`skills/*/FRAME_BY_FRAME_ANALYSIS.md`). They are **referenced by methodology only** (zero source code vendored):
+During the original R&D phases of **Category 1 (`Motion Text`)** skills (`#01 motion-text`, `#02 vscode-oled-lyric`, `#03 poetic-spotlight-lyric`, `#04 os-world-lyric`, `#06 kinetic-3d-sculpture`, `#09 editorial-loop-lyric`, `#10 desktop-atlas-lyric`, `#11 noir-halation-lyric`), **Category 2 (`Preset Edit`)** skills (`#05 social-ui-edit`, `#07 cobalt-paper-pop`), and **Category 3 (`Product Launch`)** skills (`#08 saas-product-launch`), two external reverse-engineering workflows guided the frame-by-frame reference breakdowns (`skills/*/FRAME_BY_FRAME_ANALYSIS.md`). They are **referenced by methodology only** (zero source code vendored):
 
 | Methodology | License | Contribution to Gainmotion |
 | :--- | :---: | :--- |
