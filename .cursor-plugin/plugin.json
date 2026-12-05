@@ -1,8 +1,8 @@
 {
   "name": "gainmotion",
   "displayName": "Gainmotion",
-  "description": "Categorized collection of code-driven Motion Text (#01–#04, #06, #09), Preset Edit (#05, #07), and Product Launch (#08) skills, portable rendering engines, and visual QA tools.",
-  "version": "1.10.0",
+  "description": "Categorized collection of code-driven Motion Text (#01–#04, #06, #09, #10), Preset Edit (#05, #07), and Product Launch (#08) skills, portable rendering engines, and visual QA tools.",
+  "version": "1.11.0",
   "author": {
     "name": "FenomanSKY"
   },
@@ -19,6 +19,7 @@
     "kinetic-typography",
     "kinetic-3d-sculpture",
     "editorial-loop-lyric",
+    "desktop-atlas-lyric",
     "lyric-video",
     "social-ui-edit",
     "cobalt-paper-pop",

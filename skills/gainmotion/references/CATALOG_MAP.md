@@ -1,4 +1,4 @@
-<!-- [Modified by Gemini - 2026-12-05] Self-Contained Catalog Routing Matrix for Gainmotion Launcher (/gainmotion) — 3 Categories (#01–#09) -->
+<!-- [Modified by Gemini - 2026-12-05] Self-Contained Catalog Routing Matrix for Gainmotion Launcher (/gainmotion) — 3 Categories (#01–#10) -->
 # Gainmotion Catalog & Routing Map (`CATALOG_MAP.md`)
 
 > Self-contained quick-reference matrix used by `skills/gainmotion/SKILL.md` so AI agents can run the **3-Step Creation Workflow** (`Pick Skill → Pick Audio/Narrative Source → Adapt Visuals & Pick Assets`) accurately across all three categories, even when installed standalone.
@@ -7,7 +7,7 @@
 
 ## Universal Workflow Order (All Skills)
 
-1. **Skill First:** Choose Category (`Motion Text`, `Preset Edit`, or `Product Launch`) and Skill (`#01`–`#09+`).
+1. **Skill First:** Choose Category (`Motion Text`, `Preset Edit`, or `Product Launch`) and Skill (`#01`–`#10+`).
 2. **Source Second:**
    - *Motion Text & Preset Edit:* Choose **User's Own Song** (local file, link, or title + segment) vs **AI-Selected Song** (AI suggests 2–3 fitting tracks for approval), then analyze the lyrics, emotion, imagery, and dynamics.
    - *Product Launch:* Define the **Product Identity & Core Pitch** plus **Voiceover/Music Source** (user's own audio vs AI script + TTS/ambient bed).
@@ -25,6 +25,7 @@
 | **`#04`** | `os-world-lyric` | World-building multi-app 3D macOS/iOS journey across 10 interactive surfaces (VS Code, iMessage, Pages, Notes, Vinyl EQ, Calendar, Control Center sliders, Symbolic Poster, Lock Screen) | `1080×1080` (any even dims) · `60 fps` | **OpenGL 3.3 GPU** (`ModernGL`, 6× full-shutter) | Procedural song-matched sprites vs user-supplied album cover / custom PNG icon overrides, aspect ratio (`1:1`/`9:16`/`16:9`), and semantic adaptation across all 10 OS apps |
 | **`#06`** | `kinetic-3d-sculpture` | Zero-pause one-take 3D extruded kinetic typography sculpture in **2 built-in modes**: **`stacko`** (structured `90°` interlocking tower) & **`open`** (free-flow multi-angle scatter), with SDF + triangular 3D walls, 18 C² camera moves, floor-tilt, 3-row echo stacks, Z-fly-through climax & Cobalt-Blue flares | `1920×1080` 16:9 (any even dims) · `60 fps` | **OpenGL 3.3 GPU** (`ModernGL`, 6× shutter blur) | 3D layout mode (`stacko` structured tower vs `open` free-flow scatter), song-matched dual-tone ink/dome/flare palette vs classic crimson+cobalt, canvas aspect ratio (`16:9`/`9:16`/`1:1`), and optional custom bold geometric font |
 | **`#09`** | `editorial-loop-lyric` | Auto-theme 7-act theatrical seamless editorial lyric loop: orbital opener + whip-pan, serif → `-106°` light card flip + flying bars, 6 code-only procedural corridors + 3 portals/6 emblems + `-10°` GPU shutter, 6-line stacked monument + warm film burn, 3D Z-woven calligraphy ribbons + snap zoom-out, 38 DoF 3D vortex props, and mathematically closed Act 1↔Act 7 loop | `1440×1080` 4:3 (any even dims) · `60 fps` | **OpenGL 3.3 Float16 HDR GPU** (`ModernGL`, `4×–8×` shutter blur, 100% code-only assets) | Automatic lyric-driven world (`theme_mode: "auto"` across 6 code-only worlds; English `mood_hint` for non-English songs) vs pinned world + `theme_overrides`, aspect ratio (`4:3`/`16:9`/`1:1`/`9:16`), and optional `posterize_fps` |
+| **`#10`** | `desktop-atlas-lyric` | 12-world desktop OS, vector cartographic atlas & living broadsheet lyric film: sculpted Desktop + Spotify, Google dark pill tracking, 3D Explorer folder vortex + VLC, VS Code IDE → circular atlas iris, procedural vector maps (rivers, parks, contours, `M20/E76/R44` pills) + shadowed medallions & dark-outlined arc text, night GPS pin trail + luminous horizon mirror split morphing straight into Win11 Quick Settings `>`, Maps Place Card + theme-reactive monument ring → projected 2-column broadsheet, Dark Social Feed, Spotify Lyrics + vector scrubber, and 6 chiaroscuro beat photos pulling back onto a rustic dark-oak desk | `1080×1080` 1:1 (any even dims) · `60 fps` | **OpenGL 3.3 GPU** (`ModernGL`, `4× MSAA`, `4×–6×` Float16 shutter, PCHIP splines, 24 pure PIL vector icons) | Procedural visual theme & 34-token palette (`blood_moon_ember` / `darkside_walker` / custom) vs optional relative image overrides (`avatar`, `album_cover`, `monument`, `wallpaper`, `news_photos[]`), and canvas aspect ratio (`1:1`/`9:16`/`16:9`) |
 
 ---
 
@@ -45,6 +46,6 @@
 
 ---
 
-## Dynamic Discovery for Future Skills (`#10+`)
+## Dynamic Discovery for Future Skills (`#11+`)
 
-Whenever running inside a cloned Gainmotion repository or full plugin installation, also check `skills/*/SKILL.md` for any newer skills beyond `#09` and group them automatically under their `metadata.category` (`motion-text`, `preset-edit`, or `product-launch`) before displaying Step 1 of the picker.
+Whenever running inside a cloned Gainmotion repository or full plugin installation, also check `skills/*/SKILL.md` for any newer skills beyond `#10` and group them automatically under their `metadata.category` (`motion-text`, `preset-edit`, or `product-launch`) before displaying Step 1 of the picker.

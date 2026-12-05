@@ -1,4 +1,4 @@
-<!-- [Modified by Gemini - 2026-12-05] Gainmotion Global Root README & 3-Category Skill Catalog (Motion Text #01–#04, #06, #09 | Preset Edit #05, #07 | Product Launch #08) -->
+<!-- [Modified by Gemini - 2026-12-05] Gainmotion Global Root README & 3-Category Skill Catalog (Motion Text #01–#04, #06, #09, #10 | Preset Edit #05, #07 | Product Launch #08) -->
 # Gainmotion
 
 > **A categorized, numbered collection of portable, code-driven motion-graphics skills, rendering engines, camera-physics playbooks, and verified visual showcases for Claude Code and multi-agent AI workflows — organized into three core categories: `Motion Text`, `Preset Edit`, and `Product Launch`.**
@@ -16,6 +16,8 @@
 ![Gainmotion Skill #06 — 3D Kinetic Typography Sculpture Preview](skills/kinetic-3d-sculpture/showcase/preview_hero.jpg)
 
 ![Gainmotion Skill #09 — Auto-Theme 7-Act Theatrical Editorial Loop Preview](skills/editorial-loop-lyric/showcase/preview_hero.jpg)
+
+![Gainmotion Skill #10 — Multi-World Desktop, Vector Atlas & Living Broadsheet Preview](skills/desktop-atlas-lyric/showcase/preview_hero.jpg)
 
 ### Category 2 — Preset Edit (`preset-edit`)
 
@@ -36,7 +38,7 @@
 Every flagship skill in Gainmotion is assigned both a **category** (`router`, `motion-text`, `preset-edit`, or `product-launch` in `SKILL.md` frontmatter `metadata.category`) and a sequential catalog ID (`#00`, `#01`, `#02`, ...), while keeping a flat `skills/<slug>/SKILL.md` folder layout (`slug == name`) for 100% compatibility with **Claude Code plugins**, **`agentskills.io`**, and **`npx skills add`**.
 
 ### Interactive Studio Launcher (`router`)
-*Single-command 3-step source-first interactive workflow: (1) pick your category & skill (`#01`–`#09`), (2) choose your audio/narrative source (**song source** for Motion Text / Preset Edit, or **product story + voiceover/audio** for Product Launch), and (3) adapt visuals/brand/assets — then launch automatically.*
+*Single-command 3-step source-first interactive workflow: (1) pick your category & skill (`#01`–`#10`), (2) choose your audio/narrative source (**song source** for Motion Text / Preset Edit, or **product story + voiceover/audio** for Product Launch), and (3) adapt visuals/brand/assets — then launch automatically.*
 
 | # | Skill | Shortcut | Purpose |
 | :-: | :--- | :--- | :--- |
@@ -53,6 +55,7 @@ Every flagship skill in Gainmotion is assigned both a **category** (`router`, `m
 | **`04`** | [**`os-world-lyric`**](skills/os-world-lyric/README.md) | 10 interactive 3D macOS/iOS surfaces (print-cover title card, 3D VS Code Dark+ with diagonal golden light-slash, iMessage dark chat, Apple Pages stationery + 22 drifting 3D petals, Apple Notes, spinning vinyl deck + 40-bar RMS equalizer, programmatic macOS Calendar + perched figure, screen-space locked icon match-cut into iOS Control Center Bento + dual animated percentage sliders, editorial Kintsugi-heart poster, and `11:11` iOS Lock Screen outro), 3-arc overlapping camera physics, 7 GPU transition shaders, and **6× full-shutter motion blur**. | Square **`1080×1080` · `60 fps` · BT.709** MP4 ([showcase video](skills/os-world-lyric/showcase/perfection_sample.mp4), 53.60s; supports any even aspect ratio), [hero preview](skills/os-world-lyric/showcase/preview_hero.jpg), 10-scene sheet, 2 fps contact sheet, 10 fps micro-strips, and [QA report](skills/os-world-lyric/showcase/QA_REPORT.md) (`video_qa: failed []`, `CENTER near_static: 0.00%`, **`30fps jerk: 0.230`**, `0 ms` drift). | Turn any song into a fast GPU-rendered, interactive multi-app 3D OS storytelling world — semantically adapted to the true meaning of the lyrics with swappable PNG sprites and zero paid editors. | **100% code-driven GPU (zero paid GUI):** Python 3 + **OpenGL 3.3 (`ModernGL`)** + GLSL 330 Shaders + `Pillow`/FreeType + `NumPy` + `FFmpeg`. |
 | **`06`** | [**`kinetic-3d-sculpture`**](skills/kinetic-3d-sculpture/README.md) | Persistent one-take 3D kinetic typography sculpture with **2 selectable 3D layout modes**: **`stacko`** *(structured `90°` interlocking Stacko/Jenga tower, default)* & **`open`** *(free-flow multi-angle dynamic scatter)* — rendered with **SDF faces + solid triangular 3D contour extrusion walls (`0.044 em`)**, **zero-pause overlapping C² camera physics + dolly-arcs** across `18` moves, `80–160 ms` anticipation wave reveal, 238 parallax bokeh/dust particles, Cobalt-Blue optical flares, and **6× shutter blur**. | Widescreen **`1920×1080` · `60 fps` · BT.709** dual showcases: [**Stacko Tower MP4**](skills/kinetic-3d-sculpture/showcase/somebody_to_you_3d_stacko.mp4) (`29.57 MiB`, `slow_flow 6.27%`, `jerk 0.442`) & [**Free-Flow Open MP4**](skills/kinetic-3d-sculpture/showcase/somebody_to_you_3d_open.mp4) (`21.05 MiB`, `slow_flow 2.62%`, `jerk 0.542`), [dual-mode hero](skills/kinetic-3d-sculpture/showcase/preview_hero.jpg), and [QA report](skills/kinetic-3d-sculpture/showcase/QA_REPORT.md) (`video_qa: failed []`, `10fps near_static: 0.00%`, `0.0 ms` drift). | Reproduce Alight Motion / After Effects one-take 3D kinetic typography videos in either a disciplined interlocking **Stacko tower** or expressive **free-flow scatter** from a portable JSON manifest in under a minute on GPU. | **100% code-driven GPU (zero paid GUI):** Python 3 + **OpenGL 3.3 (`ModernGL`)** + GLSL 330 Shaders + `OpenCV` SDF/Extrusion + `Pillow`/FreeType + `NumPy` + `FFmpeg`. |
 | **`09`** | [**`editorial-loop-lyric`**](skills/editorial-loop-lyric/README.md) | Seamless 7-act theatrical editorial kinetic loop with **automatic lyric-driven theme & concept resolution across 6 100% code-drawn worlds** (zero AI image generation, zero concept clashes): (1) orbital opener + whip-pan, (2) editorial serif → `-106°` dark-to-light card flip + flying striped bars, (3) 6 procedural architectural corridors + 3 portals & 6 animated emblems + `-10°` GPU shutter close, (4) auto-fitted 6-line monument + warm organic film burn, (5) pen-follower calligraphy + 3 RMS-reactive 3D Z-woven ribbons & `55 ms` snap zoom-out, (6) 38 depth-sorted 3D code-only props vortex, and (7) mathematically closed Act 1↔Act 7 loop (`4×–8×` shutter blur + Float16 HDR bloom). | 4:3 **`1440×1080` · `60 fps` · BT.709** MP4 ([showcase video](skills/editorial-loop-lyric/showcase/eighteen_editorial_loop_sample.mp4), 45.00s, `21.64 MB`, auto-detected `golden_romance_youth`), [hero preview](skills/editorial-loop-lyric/showcase/preview_hero.jpg), [6-worlds proof](skills/editorial-loop-lyric/showcase/six_worlds_showcase.jpg), 2 fps contact sheet, 10 fps transition strips, and [QA report](skills/editorial-loop-lyric/showcase/QA_REPORT.md) (`10/10` gates PASS, `video_qa: failed []`, `slow_flow: 31.13%`, **`30fps jerk: 0.740`**, `0.0 ms` drift). | Produce fluid, non-stiff 7-act theatrical editorial lyric loops where changing the song automatically adapts the architecture, emblem, palette, and 3D vortex props purely in code — zero paid editors and zero AI images. | **100% code-driven GPU (zero paid GUI):** Python 3 + **OpenGL 3.3 Float16 HDR (`ModernGL`)** + GLSL 330 Shaders + `Pillow`/FreeType + `NumPy` + `OpenCV` + `FFmpeg`. |
+| **`10`** | [**`desktop-atlas-lyric`**](skills/desktop-atlas-lyric/README.md) | 12 seamless linked desktop OS, procedural vector atlas, and living broadsheet worlds powered by **shape-preserving PCHIP splines**, **exact screen-space SDF mask transitions** (VS Code → circular atlas iris, luminous horizon mirror split → Win11 Quick Settings `>` chevron, monument atlas → printed broadsheet photo frame), **24 pure Pillow vector UI icons** (zero missing-glyph boxes across OSes), rich vector cartography (rivers, parks, contours, `M20/E76/R44` route pills), theme-reactive monument artwork (`Blood Moon + Obsidian Spire` / `Brutalist Winged Monument`), unclipped Dark Social Feed, Spotify Lyrics + vector scrubber, and 6 chiaroscuro beat photos pulling back onto a rustic dark-oak desk (`4× MSAA` + `4×–6×` Float16 shutter). | Square **`1080×1080` · `60 fps` · BT.709** MP4 ([showcase video](skills/desktop-atlas-lyric/showcase/on_my_way_atlas_sample.mp4), 37.20s, `20.52 MB`; supports any even resolution), [hero preview](skills/desktop-atlas-lyric/showcase/preview_hero.jpg), 2 fps contact sheet, 10 fps transition strips, and [QA report](skills/desktop-atlas-lyric/showcase/QA_REPORT.md) (`11/11` gates PASS, `video_qa: failed []`, `peak: -2.3 dB`, `slow_flow: 15.78%`, **`30fps jerk: 1.027`**, `CENTER near_static: 0.00%`, `0.0 ms` drift). | Turn any song into a fast GPU-rendered (`41+ fps` on iGPU) 12-world Windows desktop, vector map, and living newspaper lyric film straight from one portable JSON manifest — zero paid editors, zero Unicode icon glitches, and optional custom media slots. | **100% code-driven GPU (zero paid GUI):** Python 3 + **OpenGL 3.3 (`ModernGL`)** + `4× MSAA` + GLSL 330 SDF Mask Shaders + `Pillow`/FreeType + `NumPy` + `OpenCV` + `FFmpeg`. |
 
 ### Category 2 — Preset Edit (`preset-edit`)
 *Portrait, footage & social-UI video edit presets where swapping a subject's photos, short video clips, handle, and audio produces a finished 60 fps montage.*
@@ -68,7 +71,7 @@ Every flagship skill in Gainmotion is assigned both a **category** (`router`, `m
 | # | Skill | Contents | Output | Purpose | Engine / Platform |
 | :-: | :--- | :--- | :--- | :--- | :--- |
 | **`08`** | [**`saas-product-launch`**](skills/saas-product-launch/README.md) | Minimalist 9-scene SaaS/app launch commercial on a high-key editorial studio canvas: (1) staggered 2-word opening reveal, (2) tactile radar squircle expanding via circular sonar iris into a full-bleed procedural vector city map with custom POI labels, (3) 3 tactile app tiles gliding along a live colored Bezier ribbon, (4) 6 scattered browser/landing-page tabs with whip exit, (5) 3-word accent kinetic zoom typography with motion blur & rapid pull-back, (6) dark `#06050A` CRT phosphor scanline & halation interlude, (7) 3D-tilted smartphone mockup with 5 orbiting app badges & vacuum-in, (8) 3 stacked pastel benefit cards pulling back under a bold headline, and (9) tactile rounded brand icon (`logo_image_path` PNG or procedural `monogram` / `obsidian_crystal` / `notion_cube`) sliding left into a 2-word tagline lockup. | Widescreen **`1920×1080` · `60 fps` · BT.709** MP4 ([Obsidian showcase video](skills/saas-product-launch/showcase/obsidian_launch_sample.mp4), 19.17s, 100% royalty-free TTS + procedural audio), [hero preview](skills/saas-product-launch/showcase/preview_hero.jpg), 2 fps contact sheet, 10 fps transition strips, and [QA report](skills/saas-product-launch/showcase/QA_REPORT.md) (`video_qa: failed []`, `mean_luma: 211.92`, `pct_slow_flow: 64.98%`, `30fps jerk: 2.831`, `0.0 ms` drift, peak `-2.5 dB`). | Produce crisp, agency-quality 16:9 SaaS, productivity app, or startup launch commercials straight from a portable brand JSON manifest — zero After Effects templates or commercial stock footage required. | **100% code-driven GPU (zero paid GUI):** Python 3 + **OpenGL 3.3 (`ModernGL`)** + `4× MSAA` + GLSL 330 Shaders (3D perspective, radar iris, CRT scanline/halation/blur) + `Pillow`/FreeType + `NumPy` + `OpenCV` + `FFmpeg`. |
-| `10` | *Reserved* | *Future skill (`motion-text`, `preset-edit`, or `product-launch`) — follow [`CONTRIBUTING_SKILLS.md`](CONTRIBUTING_SKILLS.md).* | — | — | — |
+| `11` | *Reserved* | *Future skill (`motion-text`, `preset-edit`, or `product-launch`) — follow [`CONTRIBUTING_SKILLS.md`](CONTRIBUTING_SKILLS.md).* | — | — | — |
 
 ---
 
@@ -86,8 +89,8 @@ Inside Claude Code, add this repository as a plugin marketplace and install the 
 ```
 
 Once installed, launch the **interactive 3-step studio** or invoke any skill directly:
-- **Interactive Menu (Recommended):** `/gainmotion:gainmotion` *(or `/gainmotion` with local install — lets you (1) pick Motion Text, Preset Edit, or Product Launch & skill `#01`–`#09`, (2) choose your song or product narrative + voiceover source, and (3) adapt visuals/brand & choose assets)*
-- **Motion Text:** `/gainmotion:motion-text`, `/gainmotion:vscode-oled-lyric`, `/gainmotion:poetic-spotlight-lyric`, `/gainmotion:os-world-lyric`, `/gainmotion:kinetic-3d-sculpture`, `/gainmotion:editorial-loop-lyric` *(each includes a built-in Phase 0 Song-First intake when called bare)*
+- **Interactive Menu (Recommended):** `/gainmotion:gainmotion` *(or `/gainmotion` with local install — lets you (1) pick Motion Text, Preset Edit, or Product Launch & skill `#01`–`#10`, (2) choose your song or product narrative + voiceover source, and (3) adapt visuals/brand & choose assets)*
+- **Motion Text:** `/gainmotion:motion-text`, `/gainmotion:vscode-oled-lyric`, `/gainmotion:poetic-spotlight-lyric`, `/gainmotion:os-world-lyric`, `/gainmotion:kinetic-3d-sculpture`, `/gainmotion:editorial-loop-lyric`, `/gainmotion:desktop-atlas-lyric` *(each includes a built-in Phase 0 Song-First intake when called bare)*
 - **Preset Edit:** `/gainmotion:social-ui-edit`, `/gainmotion:cobalt-paper-pop` *(each includes a built-in Phase 0 Song-First intake when called bare)*
 - **Product Launch:** `/gainmotion:saas-product-launch` *(includes a built-in Phase 0 Product-First intake when called bare)*
 
@@ -106,6 +109,7 @@ npx skills add FenomanSKY/Gainmotion --skill poetic-spotlight-lyric
 npx skills add FenomanSKY/Gainmotion --skill os-world-lyric
 npx skills add FenomanSKY/Gainmotion --skill kinetic-3d-sculpture
 npx skills add FenomanSKY/Gainmotion --skill editorial-loop-lyric
+npx skills add FenomanSKY/Gainmotion --skill desktop-atlas-lyric
 
 # Category 2 — Preset Edit
 npx skills add FenomanSKY/Gainmotion --skill social-ui-edit
@@ -144,7 +148,7 @@ python scripts/install.py --agent antigravity
 python scripts/install.py --agent all --include-shared
 ```
 
-> **Antigravity CLI (`agy`) note on Windows:** `agy` skips Windows NTFS directory junctions during directory scans. Running `python scripts/install.py --agent antigravity` (or `--agent all`) automatically registers Gainmotion's `skills/` directory inside `~/.gemini/config/skills.json` so `/gainmotion` and `#01`–`#09` appear immediately as slash commands after restarting `agy` (or running `/skills reload`). Alternatively, install the repository as an Antigravity plugin via `agy plugin install /path/to/Gainmotion`.
+> **Antigravity CLI (`agy`) note on Windows:** `agy` skips Windows NTFS directory junctions during directory scans. Running `python scripts/install.py --agent antigravity` (or `--agent all`) automatically registers Gainmotion's `skills/` directory inside `~/.gemini/config/skills.json` so `/gainmotion` and `#01`–`#10` appear immediately as slash commands after restarting `agy` (or running `/skills reload`). Alternatively, install the repository as an Antigravity plugin via `agy plugin install /path/to/Gainmotion`.
 
 ---
 
@@ -154,7 +158,7 @@ To get the best output quality from Gainmotion skills — whether you are a huma
 
 1. **[`HOW_TO_READ_SKILLS.md`](HOW_TO_READ_SKILLS.md)** — Complete reading guide explaining how the three categories, numbered skills, reference playbooks, rendering engines, and QA proofs connect (includes prompt examples for Claude Code & other agents).
 2. **Target Skill Overview:**
-   - *Motion Text:* [`skills/motion-text/README.md`](skills/motion-text/README.md) (`#01`), [`skills/vscode-oled-lyric/README.md`](skills/vscode-oled-lyric/README.md) (`#02`), [`skills/poetic-spotlight-lyric/README.md`](skills/poetic-spotlight-lyric/README.md) (`#03`), [`skills/os-world-lyric/README.md`](skills/os-world-lyric/README.md) (`#04`), [`skills/kinetic-3d-sculpture/README.md`](skills/kinetic-3d-sculpture/README.md) (`#06`), [`skills/editorial-loop-lyric/README.md`](skills/editorial-loop-lyric/README.md) (`#09`)
+   - *Motion Text:* [`skills/motion-text/README.md`](skills/motion-text/README.md) (`#01`), [`skills/vscode-oled-lyric/README.md`](skills/vscode-oled-lyric/README.md) (`#02`), [`skills/poetic-spotlight-lyric/README.md`](skills/poetic-spotlight-lyric/README.md) (`#03`), [`skills/os-world-lyric/README.md`](skills/os-world-lyric/README.md) (`#04`), [`skills/kinetic-3d-sculpture/README.md`](skills/kinetic-3d-sculpture/README.md) (`#06`), [`skills/editorial-loop-lyric/README.md`](skills/editorial-loop-lyric/README.md) (`#09`), [`skills/desktop-atlas-lyric/README.md`](skills/desktop-atlas-lyric/README.md) (`#10`)
    - *Preset Edit:* [`skills/social-ui-edit/README.md`](skills/social-ui-edit/README.md) (`#05`), [`skills/cobalt-paper-pop/README.md`](skills/cobalt-paper-pop/README.md) (`#07`)
    - *Product Launch:* [`skills/saas-product-launch/README.md`](skills/saas-product-launch/README.md) (`#08`)
 3. **Executable AI Agent Contract:** `skills/<slug>/SKILL.md` — 5-phase workflow, grammar/templates, effects, and hard QA gates.
@@ -203,15 +207,16 @@ Gainmotion/
     ├── kinetic-3d-sculpture/                  # #06 [motion-text] Zero-Pause 3D Kinetic Typography Sculpture (OpenGL 3.3)
     ├── cobalt-paper-pop/                      # #07 [preset-edit] Cobalt Paper-Pop & Y2K Polaroid Preset Edit (OpenGL 3.3)
     ├── saas-product-launch/                   # #08 [product-launch] Minimalist 9-Scene SaaS Product Launch Film (OpenGL 3.3)
-    └── editorial-loop-lyric/                  # #09 [motion-text] Auto-Theme 7-Act Theatrical Editorial Loop (OpenGL 3.3)
-        ├── README.md                          # Human overview, 6 code-only worlds, metrics & quick start
+    ├── editorial-loop-lyric/                  # #09 [motion-text] Auto-Theme 7-Act Theatrical Editorial Loop (OpenGL 3.3)
+    └── desktop-atlas-lyric/                   # #10 [motion-text] 12-World Desktop, Vector Atlas & Living Broadsheet (OpenGL 3.3)
+        ├── README.md                          # Human overview, 12 linked worlds, verified metrics & quick start
         ├── SKILL.md                           # Agent Skills standard contract (category: motion-text)
-        ├── DEPENDENCIES_AND_STACK.md          # OpenGL 3.3 Float16 HDR GPU stack & 7-role cross-OS font matrix
-        ├── FRAME_BY_FRAME_ANALYSIS.md         # 7-act theatrical loop grammar & 6-world HEX palette/asset specs
+        ├── DEPENDENCIES_AND_STACK.md          # OpenGL 3.3 GPU stack, 24 pure PIL vector icons & 8-role font matrix
+        ├── FRAME_BY_FRAME_ANALYSIS.md         # 12-scene visual grammar, mask transitions & two-song benchmarks
         ├── references/
-        │   └── MOTION_PHYSICS_CHEATSHEET.md   # C2 easing, is_long sweeps, RMS breathing, zero-clip & GL guardrails
-        ├── engine/                            # Portable OpenGL 3.3 engine + auto_theme + procedural props + unit tests
-        └── showcase/                          # Rendered 60 fps BT.709 MP4, hero grid, 6-worlds proof & QA strips
+        │   └── MOTION_PHYSICS_CHEATSHEET.md   # PCHIP splines, cue retargeting, long_boost, SDF masks & audio headroom
+        ├── engine/                            # Portable OpenGL 3.3 Hybrid engine + starter manifest + 5-suite tests
+        └── showcase/                          # Rendered 60 fps BT.709 MP4, 8-panel hero, 2 fps sheet & 10 fps strips
 ```
 
 ---
@@ -226,6 +231,7 @@ python skills/poetic-spotlight-lyric/engine/test_engine.py
 python skills/os-world-lyric/engine/test_engine.py
 python -I -B skills/kinetic-3d-sculpture/engine/test_engine.py
 python -I -B skills/editorial-loop-lyric/engine/test_engine.py
+python -I -B skills/desktop-atlas-lyric/engine/test_engine.py
 
 # Category 2 — Preset Edit
 python -I -B skills/social-ui-edit/engine/test_engine.py
@@ -235,7 +241,7 @@ python -I -B skills/cobalt-paper-pop/engine/test_engine.py
 python -I -B skills/saas-product-launch/engine/test_engine.py
 ```
 
-Expected outputs: `ALL ENGINE GENERICITY TESTS PASSED!`, `ALL ENGINE UNIT & SMOKE TESTS PASSED!`, `ALL POETIC ENGINE TESTS PASSED!`, `ALL OS-WORLD-LYRIC ENGINE TESTS PASSED!`, `ALL KINETIC-3D-SCULPTURE ENGINE TESTS PASSED!`, `ALL EDITORIAL-LOOP-LYRIC ENGINE TESTS PASSED!`, `ALL SOCIAL-UI-EDIT ENGINE TESTS PASSED!`, `ALL COBALT-PAPER-POP ENGINE TESTS PASSED!`, and `ALL SAAS-PRODUCT-LAUNCH ENGINE TESTS PASSED!`
+Expected outputs: `ALL ENGINE GENERICITY TESTS PASSED!`, `ALL ENGINE UNIT & SMOKE TESTS PASSED!`, `ALL POETIC ENGINE TESTS PASSED!`, `ALL OS-WORLD-LYRIC ENGINE TESTS PASSED!`, `ALL KINETIC-3D-SCULPTURE ENGINE TESTS PASSED!`, `ALL EDITORIAL-LOOP-LYRIC ENGINE TESTS PASSED!`, `ALL DESKTOP-ATLAS-LYRIC HYBRID ENGINE TESTS PASSED (5/5)!`, `ALL SOCIAL-UI-EDIT ENGINE TESTS PASSED!`, `ALL COBALT-PAPER-POP ENGINE TESTS PASSED!`, and `ALL SAAS-PRODUCT-LAUNCH ENGINE TESTS PASSED!`
 
 ---
 

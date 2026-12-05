@@ -1,6 +1,6 @@
 {
   "name": "gainmotion",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "description": "Categorized collection of code-driven Motion Text, Preset Edit, and Product Launch skills, portable video engines, and visual QA playbooks for AI coding agents.",
   "author": {
     "name": "FenomanSKY",
@@ -22,6 +22,7 @@
     "os-world-lyric",
     "kinetic-3d-sculpture",
     "editorial-loop-lyric",
+    "desktop-atlas-lyric",
     "social-ui-edit",
     "cobalt-paper-pop",
     "polaroid-edit",
@@ -35,7 +36,7 @@
   "interface": {
     "displayName": "Gainmotion",
     "shortDescription": "Code-driven Motion Text, Preset Edit, and Product Launch video skills, engines, and QA workflows for AI agents",
-    "longDescription": "Install Gainmotion to unlock categorized, portable video production skills — Category 1 Motion Text (#01 motion-text, #02 vscode-oled-lyric, #03 poetic-spotlight-lyric, #04 os-world-lyric, #06 kinetic-3d-sculpture, #09 editorial-loop-lyric), Category 2 Preset Edit (#05 social-ui-edit, #07 cobalt-paper-pop), and Category 3 Product Launch (#08 saas-product-launch) — complete with OpenGL 3.3 and CPU engines, auto-theme 6-world code-only procedural loops, 38 frame-sampled curves, fluid PCHIP 3D Polaroid galleries, minimalist 9-scene SaaS launch commercials, zero-pause C² camera physics, and automated visual QA.",
+    "longDescription": "Install Gainmotion to unlock categorized, portable video production skills — Category 1 Motion Text (#01 motion-text, #02 vscode-oled-lyric, #03 poetic-spotlight-lyric, #04 os-world-lyric, #06 kinetic-3d-sculpture, #09 editorial-loop-lyric, #10 desktop-atlas-lyric), Category 2 Preset Edit (#05 social-ui-edit, #07 cobalt-paper-pop), and Category 3 Product Launch (#08 saas-product-launch) — complete with OpenGL 3.3 and CPU engines, auto-theme 6-world code-only procedural loops, 12-world desktop/vector-atlas/living-broadsheet engines, 38 frame-sampled curves, fluid PCHIP 3D Polaroid galleries, minimalist 9-scene SaaS launch commercials, zero-pause C² camera physics, and automated visual QA.",
     "developerName": "FenomanSKY",
     "category": "Creative Tools",
     "capabilities": [
@@ -53,7 +54,8 @@
       "Use the social-ui-edit skill to create a 60 fps viral phone/social-UI portrait montage preset from my photos, short clips, and audio.",
       "Use the cobalt-paper-pop skill to create a 60 fps Y2K Cobalt Paper-Pop & persistent 3D Polaroid preset edit from my portraits and audio.",
       "Use the saas-product-launch skill to create a 60 fps minimalist 9-scene 16:9 SaaS product launch commercial from my brand manifest, logo, and voiceover.",
-      "Use the editorial-loop-lyric skill to create a 60 fps seamless 7-act theatrical editorial kinetic lyric loop with automatic lyric-driven theme & 6 code-only concept worlds."
+      "Use the editorial-loop-lyric skill to create a 60 fps seamless 7-act theatrical editorial kinetic lyric loop with automatic lyric-driven theme & 6 code-only concept worlds.",
+      "Use the desktop-atlas-lyric skill to create a 60 fps 12-scene multi-world desktop OS, vector cartographic atlas, and living broadsheet lyric video with OpenGL 3.3 and PCHIP splines."
     ],
     "websiteURL": "https://github.com/FenomanSKY/Gainmotion"
   }

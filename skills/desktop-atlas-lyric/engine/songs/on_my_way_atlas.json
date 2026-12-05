@@ -1,0 +1,255 @@
+{
+  "meta": {
+    "id": "on_my_way_atlas_showcase",
+    "title": "On My Way",
+    "artist": "Alan Walker, Sabrina Carpenter & Farruko",
+    "album": "World of Walker",
+    "album_meta": "Alan Walker - 2019 - Single - Highlight Cut",
+    "width": 1080,
+    "height": 1080,
+    "fps": 60,
+    "duration_s": 37.2,
+    "audio_path": "./audio.wav",
+    "rms_path": null,
+    "monogram": "OMW"
+  },
+  "palette": {
+    "desktop_bg": "#120A12",
+    "desktop_accent": "#E11D48",
+    "spotify_album_top": "#9F3A26",
+    "spotify_album_bot": "#180F12",
+    "google_bg": "#1E1D22",
+    "google_surface": "#2E2C34",
+    "google_pill": "#3D3A45",
+    "google_link": "#F59E0B",
+    "explorer_bg": "#18171A",
+    "folder_blue": "#F97316",
+    "vlc_orange": "#F59E0B",
+    "vscode_bg": "#1E1233",
+    "vscode_active_line": "#361D5C",
+    "vscode_code_main": "#FDE68A",
+    "vscode_code_dim": "#C4B5FD",
+    "map_day_bg": "#FEF3C7",
+    "map_day_water": "#93C5FD",
+    "map_day_road": "#FFFFFF",
+    "map_night_bg": "#2B0912",
+    "map_night_road": "#5E1929",
+    "map_night_accent": "#FBBF24",
+    "quick_bg": "#17141A",
+    "quick_tile": "#29232E",
+    "quick_accent": "#F43F5E",
+    "map_card_bg": "#FFFBF5",
+    "map_card_blue": "#DC2626",
+    "map_teal_bg": "#7C2D12",
+    "paper_bg": "#E4DCD0",
+    "paper_ink": "#181412",
+    "social_bg": "#191619",
+    "spotify_lyrics_bg": "#4C1D24",
+    "spotify_lyrics_dim": "#C99A9E",
+    "wood_base": "#4E3422",
+    "wood_dark": "#26170E"
+  },
+  "media": {
+    "wallpaper_path": null,
+    "avatar_path": null,
+    "monument_path": null,
+    "news_photos": [],
+    "procedural_theme": "blood_moon_ember"
+  },
+  "scenes": {
+    "s01_desktop_spotify": {
+      "start": 0.0,
+      "end": 1.85,
+      "spotify_enter": 0.25,
+      "whip_start": 0.9,
+      "tracks": [
+        { "num": "1", "title": "On My Way", "artist": "Alan Walker, Sabrina Carpenter & Farruko", "plays": "798,412,900", "dur": "3:13" },
+        { "num": "2", "title": "Lily", "artist": "Alan Walker, K-391, Emelie Hollow", "plays": "540,120,310", "dur": "3:15" },
+        { "num": "3", "title": "Alone, Pt. II", "artist": "Alan Walker & Ava Max", "plays": "418,904,221", "dur": "2:59" }
+      ],
+      "desktop_icons": ["Media Enc", "Photoshop", "After FX", "VS Code", "VLC Player", "Chrome"]
+    },
+    "s02_google_search": {
+      "start": 1.85,
+      "end": 5.6,
+      "brand_logo": "Google",
+      "sub_link": "Google is available in: English  Espanol",
+      "btn1_text": "All about",
+      "btn1_start": 1.9,
+      "btn1_end": 2.45,
+      "btn2_text": "my business",
+      "btn2_start": 2.55,
+      "btn2_end": 3.15,
+      "zoom_pill_start": 3.25,
+      "search_text": "And ready to save the world",
+      "search_start": 3.35,
+      "search_end": 5.38,
+      "sparks_start": 3.4,
+      "sparks_end": 4.95
+    },
+    "s03_explorer_vlc": {
+      "start": 5.6,
+      "end": 8.85,
+      "vortex_start": 5.95,
+      "vortex_end": 6.5,
+      "folder_word1": "Taking",
+      "folder_word2": "my misery",
+      "folder_sub": "Stored locally",
+      "word1_t": 6.42,
+      "word2_t": 6.95,
+      "vlc_enter": 7.38,
+      "vlc_prefix": "making_it_mine",
+      "vlc_ext": ".mp3",
+      "vlc_type_start": 7.62,
+      "vlc_type_end": 8.68
+    },
+    "s04_vscode_ide": {
+      "start": 8.85,
+      "end": 11.2,
+      "filename": "on_my_way.ts",
+      "code_top": [
+        "const favorite = false;",
+        "let mission = \"unstoppable\";"
+      ],
+      "active_prefix": "const lyrics = \"",
+      "active_text": "Can't be everyone's favorite girl",
+      "active_suffix": "\";",
+      "type_start": 9.02,
+      "type_end": 10.75,
+      "code_bottom": [
+        "console.log(\"[SYSTEM: Blood moon horizon armed...]\");",
+        "setTimeout(() => {",
+        "  launchSignal(mission);",
+        "  console.log(\"[STATUS: WIDE AWAKE]\");",
+        "}, 1000);"
+      ]
+    },
+    "s05_map_ring": {
+      "start": 11.2,
+      "end": 14.4,
+      "iris_start": 10.9,
+      "iris_end": 11.25,
+      "ring_words": [
+        { "text": "TAKE", "t": 11.88 },
+        { "text": "AIM", "t": 12.3 },
+        { "text": "AND", "t": 13.02 },
+        { "text": "FIRE", "t": 13.38 },
+        { "text": "AWAY", "t": 13.82 }
+      ],
+      "night_shift_start": 13.85,
+      "night_shift_end": 14.28,
+      "map_labels": ["Crimson Ridge", "Solar Canyon", "Horizon Pass", "Ember Bay"]
+    },
+    "s06_map_trail_split": {
+      "start": 14.4,
+      "end": 17.3,
+      "trail_words": [
+        { "text": "NEVER", "t": 14.82 },
+        { "text": "BEEN", "t": 15.38 },
+        { "text": "SO", "t": 15.8 }
+      ],
+      "cluster_start": 16.05,
+      "cluster_words": [
+        { "text": "WIDE", "t": 16.25 },
+        { "text": "AWAKE", "t": 16.65 }
+      ],
+      "split_start": 16.78,
+      "split_word": "SAFE",
+      "split_word_t": 16.95,
+      "poi_labels": ["Blood Moon Peak", "Watchtower 04", "Ember Overlook", "North Beacon"]
+    },
+    "s07_win_quick_settings": {
+      "start": 17.3,
+      "end": 20.9,
+      "tiles": ["Signal", "Compass", "Night Shield", "Nobody", "Solar Boost", "Live Radar"],
+      "highlight_tile": "Nobody",
+      "slider_text": "but me can keep me safe",
+      "type_start": 18.88,
+      "type_end": 20.55,
+      "battery_pct": "94%",
+      "clock_text": "11:11 PM"
+    },
+    "s08_map_card_monument": {
+      "start": 20.9,
+      "end": 25.75,
+      "card_title": "Crimson Horizon Observatory & Beacon",
+      "card_subtitle": "Desert Summit - 42.8 N 18.7 E",
+      "card_pill_text": "And I'm on my way",
+      "card_exit": 22.95,
+      "ring_words": [
+        { "text": "BLOOD", "t": 23.32 },
+        { "text": "MOON", "t": 23.75 },
+        { "text": "ON", "t": 24.45 },
+        { "text": "THE RISE", "t": 24.92 }
+      ],
+      "teal_shift_start": 24.65,
+      "teal_shift_end": 25.15,
+      "pin_caption": "Crimson Horizon Observatory & Beacon"
+    },
+    "s09_newspaper_columns": {
+      "start": 25.75,
+      "end": 28.7,
+      "col1_headline": "THE FIRE",
+      "col1_type_start": 25.92,
+      "col1_type_end": 26.68,
+      "col1_pull_left": "No shadows left behind.",
+      "col1_pull_right": "Wide awake under a crimson sky.",
+      "col1_footer": "NEW HORIZON. UNSTOPPABLE PATH.",
+      "pan_start": 26.85,
+      "pan_end": 27.25,
+      "col2_headline": "IN MY EYES",
+      "col2_type_start": 27.28,
+      "col2_type_end": 28.45,
+      "col2_caption": "BURNING BRIGHTER TONIGHT",
+      "col2_quote": "\"Every storm becomes fuel when you choose your own road.\""
+    },
+    "s10_social_feed": {
+      "start": 28.7,
+      "end": 31.2,
+      "author_name": "Alan Walker",
+      "handle": "@alanwalker - On My Way",
+      "sound_label": "original sound - Alan Walker & Sabrina",
+      "stats": { "likes": "842.1K", "comments": "4120", "reposts": "5 reposted" },
+      "caption_text": "No, nobody but me can keep me safe",
+      "type_start": 28.9,
+      "type_end": 31.02
+    },
+    "s11_spotify_lyrics": {
+      "start": 31.2,
+      "end": 33.4,
+      "lines": [
+        "The blood moon is on the rise",
+        "The fire burning in my eyes",
+        "Nobody but me can keep me safe",
+        "And I'm on my way",
+        "(On my way)"
+      ],
+      "active_index": 3,
+      "active_words": [
+        { "text": "And", "t": 31.85 },
+        { "text": "I'm", "t": 32.35 },
+        { "text": "on", "t": 32.72 },
+        { "text": "my", "t": 32.98 },
+        { "text": "way", "t": 33.18 }
+      ],
+      "scrubber_start": 31.65,
+      "scrubber_end": 33.2
+    },
+    "s12_living_newspaper_desk": {
+      "start": 33.4,
+      "end": 37.2,
+      "masthead": "The Horizon Chronicle",
+      "subhead": "SPECIAL EDITION - BLOOD MOON RISING",
+      "headline_text": "AND I'M ON MY WAY",
+      "type_start": 33.55,
+      "type_end": 35.4,
+      "side_left_title": "Signals Across the Crimson Frontier",
+      "side_right_title": "Fire Burning Bright",
+      "beat_photo_times": [33.4, 33.85, 34.25, 34.6, 34.95, 35.3],
+      "desk_zoom_start": 34.7,
+      "desk_zoom_end": 35.85,
+      "fade_black_start": 36.1,
+      "fade_black_end": 37.15
+    }
+  }
+}

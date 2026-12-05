@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "id": "template_desktop_atlas",
+    "title": "Midnight Atlas",
+    "artist": "Your Artist Name",
+    "album": "Digital Horizons",
+    "album_meta": "Your Artist - 2026 - Single - Highlight Cut",
+    "width": 1080,
+    "height": 1080,
+    "fps": 60,
+    "duration_s": 36.0,
+    "audio_path": "./audio.wav",
+    "rms_path": null,
+    "monogram": "MA"
+  },
+  "palette": {
+    "desktop_bg": "#080D1F",
+    "desktop_accent": "#2E7CF6",
+    "spotify_album_top": "#3B5B8C",
+    "spotify_album_bot": "#12151C",
+    "google_bg": "#202124",
+    "google_surface": "#303134",
+    "google_pill": "#3C3E44",
+    "google_link": "#8AB4F8",
+    "explorer_bg": "#19191B",
+    "folder_blue": "#2EB2FF",
+    "vlc_orange": "#FF8800",
+    "vscode_bg": "#02234D",
+    "vscode_active_line": "#0C3870",
+    "vscode_code_main": "#7FFFD4",
+    "vscode_code_dim": "#7AB6F5",
+    "map_day_bg": "#D8FBDF",
+    "map_day_water": "#99C9F2",
+    "map_day_road": "#FFFFFF",
+    "map_night_bg": "#29041D",
+    "map_night_road": "#581E42",
+    "map_night_accent": "#5CE62E",
+    "quick_bg": "#15161B",
+    "quick_tile": "#262830",
+    "quick_accent": "#4CC2FF",
+    "map_card_bg": "#F7FAF5",
+    "map_card_blue": "#1A73E8",
+    "map_teal_bg": "#488A78",
+    "paper_bg": "#DDD9D1",
+    "paper_ink": "#161614",
+    "social_bg": "#171719",
+    "spotify_lyrics_bg": "#1F3347",
+    "spotify_lyrics_dim": "#7E9AB4",
+    "wood_base": "#5C422C",
+    "wood_dark": "#332215"
+  },
+  "media": {
+    "wallpaper_path": null,
+    "avatar_path": null,
+    "monument_path": null,
+    "news_photos": [],
+    "procedural_theme": "darkside_walker"
+  },
+  "scenes": {
+    "s01_desktop_spotify": {
+      "start": 0.0,
+      "end": 2.2,
+      "spotify_enter": 0.25,
+      "whip_start": 0.95,
+      "tracks": [
+        { "num": "1", "title": "Midnight Atlas", "artist": "Your Artist Name", "plays": "12,480,100", "dur": "3:18" },
+        { "num": "2", "title": "City Signals", "artist": "Your Artist Name", "plays": "8,190,420", "dur": "3:04" },
+        { "num": "3", "title": "Morning Press", "artist": "Your Artist Name", "plays": "6,410,880", "dur": "3:42" }
+      ],
+      "desktop_icons": ["Media Enc", "Photoshop", "Motion", "VS Code", "Player", "Browser"]
+    },
+    "s02_google_search": {
+      "start": 2.2,
+      "end": 6.2,
+      "brand_logo": "Google",
+      "sub_link": "Available in: English",
+      "btn1_text": "Line one",
+      "btn1_start": 2.25,
+      "btn1_end": 2.8,
+      "btn2_text": "Line two",
+      "btn2_start": 3.05,
+      "btn2_end": 3.6,
+      "zoom_pill_start": 3.85,
+      "search_text": "Replace with your third lyric phrase",
+      "search_start": 4.1,
+      "search_end": 5.95,
+      "sparks_start": 4.15,
+      "sparks_end": 5.6
+    },
+    "s03_explorer_vlc": {
+      "start": 6.2,
+      "end": 9.4,
+      "vortex_start": 6.6,
+      "vortex_end": 7.15,
+      "folder_word1": "No",
+      "folder_word2": "borders",
+      "folder_sub": "Stored locally",
+      "word1_t": 7.0,
+      "word2_t": 7.5,
+      "vlc_enter": 8.0,
+      "vlc_prefix": "midnight_cut",
+      "vlc_ext": ".mp3",
+      "vlc_type_start": 8.3,
+      "vlc_type_end": 9.25
+    },
+    "s04_vscode_ide": {
+      "start": 9.4,
+      "end": 12.2,
+      "filename": "midnight_atlas.ts",
+      "code_top": [
+        "const horizon = 'open';",
+        "let signal = true;"
+      ],
+      "active_prefix": "const lyric = \"",
+      "active_text": "Write the coding editor lyric line here",
+      "active_suffix": "\";",
+      "type_start": 9.75,
+      "type_end": 11.7,
+      "code_bottom": [
+        "console.log(\"[SYSTEM: Atlas route initialized...]\");",
+        "setTimeout(() => {",
+        "  broadcast(lyric);",
+        "}, 1000);"
+      ]
+    },
+    "s05_map_ring": {
+      "start": 12.2,
+      "end": 15.0,
+      "iris_start": 11.85,
+      "iris_end": 12.25,
+      "ring_words": [
+        { "text": "FOLLOW", "t": 12.5 },
+        { "text": "THE", "t": 13.0 },
+        { "text": "LIGHTS", "t": 13.5 },
+        { "text": "TO", "t": 14.0 },
+        { "text": "DAWN", "t": 14.4 }
+      ],
+      "night_shift_start": 14.4,
+      "night_shift_end": 14.85,
+      "map_labels": ["North Valley", "River Crossing", "Summit Ridge", "Harbor Bay"]
+    },
+    "s06_map_trail_split": {
+      "start": 15.0,
+      "end": 18.2,
+      "trail_words": [
+        { "text": "OUT", "t": 15.3 },
+        { "text": "IN", "t": 15.7 },
+        { "text": "THE", "t": 16.1 }
+      ],
+      "cluster_start": 16.4,
+      "cluster_words": [
+        { "text": "OPEN", "t": 16.65 },
+        { "text": "NIGHT", "t": 17.05 }
+      ],
+      "split_start": 17.3,
+      "split_word": "RISE",
+      "split_word_t": 17.55,
+      "poi_labels": ["Central Tower", "East Overlook", "Signal Point", "Old Bridge"]
+    },
+    "s07_win_quick_settings": {
+      "start": 18.2,
+      "end": 20.6,
+      "tiles": ["Wi-Fi", "Bluetooth", "Airplane", "Focus", "Energy", "Captions"],
+      "highlight_tile": "Focus",
+      "slider_text": "keep chasing the sound",
+      "type_start": 19.0,
+      "type_end": 20.3,
+      "battery_pct": "90%",
+      "clock_text": "11:11 PM"
+    },
+    "s08_map_card_monument": {
+      "start": 20.6,
+      "end": 24.6,
+      "card_title": "Horizon Observatory & Monument",
+      "card_subtitle": "Summit Park - Historic Landmark",
+      "card_pill_text": "On our way",
+      "card_exit": 22.1,
+      "ring_words": [
+        { "text": "BEYOND", "t": 22.5 },
+        { "text": "THE", "t": 23.0 },
+        { "text": "QUIET", "t": 23.45 },
+        { "text": "LINE", "t": 23.95 }
+      ],
+      "teal_shift_start": 23.6,
+      "teal_shift_end": 24.15,
+      "pin_caption": "Horizon Observatory & Monument"
+    },
+    "s09_newspaper_columns": {
+      "start": 24.6,
+      "end": 27.4,
+      "col1_headline": "SEE IT",
+      "col1_type_start": 24.85,
+      "col1_type_end": 25.55,
+      "col1_pull_left": "Not just sound. A landscape.",
+      "col1_pull_right": "Every interface alive.",
+      "col1_footer": "ONE STORY. TWELVE WORLDS.",
+      "pan_start": 25.75,
+      "pan_end": 26.15,
+      "col2_headline": "FEEL IT",
+      "col2_type_start": 26.2,
+      "col2_type_end": 27.1,
+      "col2_caption": "THE RHYTHM WE CARRY",
+      "col2_quote": "\"Music maps the places our words alone cannot reach.\""
+    },
+    "s10_social_feed": {
+      "start": 27.4,
+      "end": 30.0,
+      "author_name": "Your Artist Name",
+      "handle": "@yourartist - Live",
+      "sound_label": "original sound - Your Artist",
+      "stats": { "likes": "240.5K", "comments": "1820", "reposts": "3 reposted" },
+      "caption_text": "Write your social feed chorus line here",
+      "type_start": 27.65,
+      "type_end": 29.75
+    },
+    "s11_spotify_lyrics": {
+      "start": 30.0,
+      "end": 32.4,
+      "lines": [
+        "Follow the lights to dawn",
+        "Out in the open night",
+        "Keep chasing the sound",
+        "We are on our way",
+        "(On our way)"
+      ],
+      "active_index": 3,
+      "active_words": [
+        { "text": "We", "t": 30.3 },
+        { "text": "are", "t": 30.75 },
+        { "text": "on", "t": 31.2 },
+        { "text": "our", "t": 31.6 },
+        { "text": "way", "t": 31.95 }
+      ],
+      "scrubber_start": 30.5,
+      "scrubber_end": 32.2
+    },
+    "s12_living_newspaper_desk": {
+      "start": 32.4,
+      "end": 36.0,
+      "masthead": "The Morning Chronicle",
+      "subhead": "SPECIAL EDITION - DIGITAL ATLAS",
+      "headline_text": "WE ARE ON OUR WAY",
+      "type_start": 32.65,
+      "type_end": 34.4,
+      "side_left_title": "Across the Quiet Valley",
+      "side_right_title": "Living Print in Motion",
+      "beat_photo_times": [32.4, 32.85, 33.25, 33.65, 34.05, 34.45],
+      "desk_zoom_start": 33.7,
+      "desk_zoom_end": 34.85,
+      "fade_black_start": 35.0,
+      "fade_black_end": 35.95
+    }
+  }
+}

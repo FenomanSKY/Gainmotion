@@ -1,0 +1,58 @@
+{
+  "video": "on_my_way_atlas_sample.mp4",
+  "probe": {
+    "width": 1080,
+    "height": 1080,
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709",
+    "audio_codec": "aac",
+    "audio_sample_rate": 44100,
+    "audio_channels": 2,
+    "video_dur_s": 37.2,
+    "audio_dur_s": 37.2,
+    "av_drift_ms": 0.0,
+    "size_mb": 20.52
+  },
+  "video_qa": {
+    "failed": [],
+    "peak_db": -2.3,
+    "mean_db": -14.3,
+    "longest_silence_s": 0.0,
+    "longest_still_s": 0.0,
+    "longest_shot_s": 3.0
+  },
+  "telemetry_30fps": {
+    "frames_30fps": 1116,
+    "mean_luma": 81.0,
+    "dark_lt10": 9,
+    "white_gt242": 0,
+    "pct_slow_flow_lt1_5": 15.78,
+    "flow_p10": 1.185,
+    "flow_p25": 2.045,
+    "flow_p50": 3.238,
+    "flow_p90": 13.334,
+    "diff_cv": 0.711,
+    "mean_jerk_30fps": 1.027,
+    "pct_10fps_near_static_center_lt0_15": 0.0
+  },
+  "gates": {
+    "even_resolution": true,
+    "cfr_60fps": true,
+    "bt709_full": true,
+    "aac_stereo_44k1": true,
+    "av_drift_ok": true,
+    "video_qa_pass": true,
+    "peak_below_minus2db": true,
+    "slow_flow_ok": true,
+    "jerk_smooth": true,
+    "near_static_ok": true,
+    "no_white_blowout": true
+  },
+  "passed": 11,
+  "total": 11,
+  "all_pass": true
+}
