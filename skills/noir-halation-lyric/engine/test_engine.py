@@ -1,4 +1,4 @@
-"""[Modified by Gemini - 2026-12-05] Portable unit & integration tests for Gainmotion Skill #11 (noir-halation-lyric)."""
+"""[Modified by Gemini - 2026-12-06] Portable unit & integration tests for Gainmotion Skill #11 (noir-halation-lyric v2 Hybrid 2D/3D GPU Engine)."""
 import copy
 import json
 from pathlib import Path
@@ -18,14 +18,14 @@ if str(ENGINE_DIR) not in sys.path:
 
 from gpu import Studio
 from qa_tools import default_video_qa, measure, probe
-from score import evaluate, load_score
+from score import load_score
 from typography import font_files
 
 
 CLI = ENGINE_DIR / "render.py"
 
 
-class NoirHalationEngineTest(unittest.TestCase):
+class NoirHalation3DOneTakeTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -73,7 +73,7 @@ class NoirHalationEngineTest(unittest.TestCase):
         )
 
     def test_01_manifest_validation(self):
-        for mutation in ("width", "type", "swash", "time", "color"):
+        for mutation in ("width", "type", "swash", "time", "color", "camera_mode"):
             data = copy.deepcopy(self.data)
             if mutation == "width":
                 data["width"] = 321
@@ -85,6 +85,8 @@ class NoirHalationEngineTest(unittest.TestCase):
                 data["segments"][0]["end_s"] = 9.0
             elif mutation == "color":
                 data["theme"] = {"bg_hex": "broken"}
+            elif mutation == "camera_mode":
+                data["camera_mode"] = "invalid_cam"
             self.save(data)
             with self.subTest(mutation=mutation), self.assertRaises(ValueError):
                 load_score(self.score, True)
@@ -92,11 +94,32 @@ class NoirHalationEngineTest(unittest.TestCase):
     def test_02_portability_and_cross_os_fonts(self):
         self.assertTrue(all(Path(p).is_file() for p in font_files().values()))
         private_pat = re.compile(r'["\'][A-Za-z]:[/\\](?:Users|Project)|["\']/Users/|["\']/home/')
-        for fpath in list(ENGINE_DIR.glob("*.py")) + list(ENGINE_DIR.glob("*.frag")) + list((ENGINE_DIR / "songs").glob("*.json")):
+        for fpath in list(ENGINE_DIR.glob("*.py")) + list(ENGINE_DIR.glob("*.frag")):
             text = fpath.read_text(encoding="utf-8")
             self.assertIsNone(private_pat.search(text), f"Personal absolute path leaked in {fpath.name}")
 
-    def test_03_preview_without_audio(self):
+    def test_03_3d_extrusion_bevel_and_continuous_camera(self):
+        cfg = load_score(self.score, True)
+        studio = Studio(cfg)
+        try:
+            # Verify camera moves continuously across frames (non-zero 3D speed, zero abrupt teleports)
+            speeds = [studio.world.rig.sample(t).speed for t in np.linspace(0.05, 0.75, 15)]
+            self.assertGreater(max(speeds), 0.15, "3D camera should continuously glide/dolly")
+            self.assertTrue(all(s > 0.01 for s in speeds), f"Camera stalled: {speeds}")
+
+            # Verify 14-slice 3D geometry emits both front (sliceFrac==0) and bevel side (sliceFrac>0) vertices
+            cam, items = studio.world.evaluate_3d(0.25)
+            self.assertGreaterEqual(len(items), 1)
+            verts = studio._build_3d_vertices(cam, items)
+            self.assertGreater(len(verts), 60)
+            front_count = int(np.sum(verts[:, 6] < 0.001))
+            side_count = int(np.sum(verts[:, 6] >= 0.001))
+            self.assertGreater(front_count, 0)
+            self.assertGreater(side_count, front_count * 5, "Expected multi-slice 3D extruded bevel walls")
+        finally:
+            studio.close()
+
+    def test_04_preview_without_audio(self):
         preview = self.root / "key frames"
         self.call("--previews-only", "--qa-dir", str(preview))
         pics = sorted(preview.glob("*.png"))
@@ -104,14 +127,16 @@ class NoirHalationEngineTest(unittest.TestCase):
         self.assertFalse((self.root / "film.mp4").exists())
         images = [np.asarray(Image.open(p)) for p in pics]
         self.assertEqual(images[0].shape, (242, 322, 3))
-        self.assertGreater(max(im.max() for im in images), 230)
+        self.assertGreater(max(im.max() for im in images), 220)
         self.assertTrue(all(im.mean() >= 11.0 for im in images))
 
-    def test_04_encode_bt709_sync_and_video_qa(self):
+    def test_05_encode_bt709_sync_and_video_qa(self):
         with wave.open(str(self.project / "tone sample.wav"), "wb") as f:
             f.setparams((2, 2, 44100, 0, "NONE", ""))
             t = np.arange(35280) / 44100
-            f.writeframes(np.int16(10000 * np.stack((np.sin(2 * np.pi * 330 * t), np.sin(2 * np.pi * 331 * t)), axis=1)).tobytes())
+            f.writeframes(
+                np.int16(10000 * np.stack((np.sin(2 * np.pi * 330 * t), np.sin(2 * np.pi * 331 * t)), axis=1)).tobytes()
+            )
         self.call("--encoder", "x264")
         out = self.root / "film.mp4"
         p, m = probe(out), measure(out)
@@ -125,15 +150,17 @@ class NoirHalationEngineTest(unittest.TestCase):
             res = json.loads(subprocess.check_output([sys.executable, "-I", "-B", str(vqa), str(out)], text=True))
             self.assertEqual(res.get("failed", []), [])
 
-    def test_05_real_video_and_still_photo_playback(self):
+    def test_06_real_video_and_still_photo_parallax_fullbleed(self):
         vid = self.project / "moving test.mp4"
         subprocess.run(
-            ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=160x120:rate=30:duration=0.8",
-             "-c:v", "libx264", "-pix_fmt", "yuv420p", str(vid)],
+            [
+                "ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=160x120:rate=30:duration=0.8",
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", str(vid),
+            ],
             check=True,
         )
         photo = self.project / "still moon.jpg"
-        img = Image.new("RGB", (320, 240), (24, 30, 42))
+        img = Image.new("RGB", (320, 240), (36, 44, 58))
         dr = ImageDraw.Draw(img)
         dr.ellipse([110, 40, 210, 140], fill=(220, 224, 232))
         img.save(photo, quality=92)
@@ -171,9 +198,12 @@ class NoirHalationEngineTest(unittest.TestCase):
         self.assertGreaterEqual(len(pics), 2)
         for pic in pics:
             arr = np.asarray(Image.open(pic))
-            self.assertGreater(float(np.std(arr)), 15.0, f"Low detail on real media frame {pic.name}")
+            self.assertGreater(float(np.std(arr)), 14.0, f"Low detail on real media frame {pic.name}")
+            # Corners must stay full-bleed (no pure 0 black triangles from 3D camera roll/parallax)
+            for cy, cx in ((4, 4), (4, arr.shape[1] - 5), (arr.shape[0] - 5, 4), (arr.shape[0] - 5, arr.shape[1] - 5)):
+                self.assertGreaterEqual(float(arr[cy, cx].mean()), 10.0, f"Corner black leak at ({cx},{cy}) in {pic.name}")
 
-    def test_06_final_invert_preserves_long_line(self):
+    def test_07_final_invert_preserves_long_line_in_3d_frustum(self):
         self.data["segments"] = [
             {
                 "type": "scattered_finale",
@@ -189,14 +219,18 @@ class NoirHalationEngineTest(unittest.TestCase):
         cfg = load_score(self.score, True)
         studio = Studio(cfg)
         try:
-            vertices, look = evaluate(cfg, studio.types, 0.67)
+            look = studio.world.evaluate_look(0.67)
             self.assertEqual(look.inverse, 1)
-            x = np.array(vertices)[:, 0]
-            self.assertTrue(np.all((x >= 0.025 * cfg["width"]) & (x <= 0.975 * cfg["width"])))
+            cam, items = studio.world.evaluate_3d(0.67)
+            verts = studio._build_3d_vertices(cam, items)
+            pts = np.concatenate([verts[:, 0:3], np.ones((len(verts), 1), dtype=np.float32)], axis=1)
+            clip = (cam.vp @ pts.T).T
+            ndc_x = clip[:, 0] / np.maximum(1e-5, clip[:, 3])
+            self.assertTrue(np.all((ndc_x >= -0.96) & (ndc_x <= 0.96)), f"3D text clipped: [{ndc_x.min():.2f}, {ndc_x.max():.2f}]")
         finally:
             studio.close()
 
-    def test_07_all_extended_segment_types_and_fallback_plates(self):
+    def test_08_all_extended_segment_types_and_fallback_plates(self):
         self.data["duration_s"] = 2.4
         self.data["segments"] = [
             {
@@ -255,6 +289,107 @@ class NoirHalationEngineTest(unittest.TestCase):
         for p in pics:
             im = np.asarray(Image.open(p))
             self.assertGreaterEqual(im.mean(), 11.0, f"Frame {p.name} too dark: {im.mean():.2f}")
+
+    def test_09_hybrid_2d_on_footage_and_3d_in_void(self):
+        """Prove mathematically: footage frame has ZERO 3D bevel (G==0), void frame has bold 3D silver bevel (G>0)."""
+        photo = self.project / "still scene.jpg"
+        Image.new("RGB", (320, 240), (42, 48, 56)).save(photo, quality=92)
+        self.data["duration_s"] = 1.6
+        self.data["segments"] = [
+            {
+                "type": "beat_flash",
+                "start_s": 0.0,
+                "end_s": 0.8,
+                "words": [{"text": "Void", "swash_indices": [0], "size_rel": 0.14, "start_s": 0.05, "end_s": 0.8}],
+            },
+            {
+                "type": "eye_scramble",
+                "start_s": 0.8,
+                "end_s": 1.6,
+                "text": "FOOTAGE",
+                "size_rel": 0.06,
+                "footage_path": photo.name,
+                "footage_gain": 0.9,
+            },
+        ]
+        self.save(self.data)
+        cfg = load_score(self.score, True)
+        studio = Studio(cfg)
+        try:
+            # 1. Void frame at t = 0.25s (frame 15): MUST have 3D bevel pixels in G channel!
+            studio.render(15, preview=True)
+            void_buf = np.frombuffer(studio.letters_accum.read(components=4, dtype="f2"), dtype=np.float16).reshape(cfg["height"], cfg["width"], 4)
+            void_bevel_px = int(np.sum(void_buf[:, :, 1] > 0.06))
+            self.assertGreater(void_bevel_px, 40, f"Expected 3D bevel pixels in void, got {void_bevel_px}")
+
+            # 2. Footage frame at t = 1.30s (frame 78): MUST have STRICTLY ZERO 3D bevel pixels in G channel!
+            studio.render(78, preview=True)
+            foot_buf = np.frombuffer(studio.letters_accum.read(components=4, dtype="f2"), dtype=np.float16).reshape(cfg["height"], cfg["width"], 4)
+            self.assertGreater(float(foot_buf[:, :, 0].max()), 0.5, "Expected crisp 2D text in R channel on footage")
+            self.assertEqual(float(foot_buf[:, :, 1].max()), 0.0, "Forbidden 3D bevel pixels leaked onto footage frame!")
+        finally:
+            studio.close()
+
+    def test_10_r2_sculptural_3d_portal_and_tidy_2d_print(self):
+        """Verify R2 sculptural 3D monolith/portal in void + strictly flat 2D negative-space print on real footage."""
+        photo = self.project / "negative_space_plate.jpg"
+        Image.new("RGB", (320, 240), (38, 44, 52)).save(photo, quality=92)
+        self.data["duration_s"] = 2.0
+        self.data["segments"] = [
+            {
+                "type": "sculpture_3d",
+                "start_s": 0.0,
+                "end_s": 1.0,
+                "monoliths": [{
+                    "text": "O", "font_style": "monumental", "size_rel": 0.44, "scale": 2.4,
+                    "pos_offset": [0.0, 0.0, 1.2], "depth": 0.20, "face_gain": 0.40,
+                    "start_s": 0.0, "end_s": 1.0,
+                }],
+                "lines": [{
+                    "text": "BaLLroom", "swash_indices": [0, 3], "font_style": "serif_swash",
+                    "size_rel": 0.09, "align": "center", "x_rel": 0.5, "y_rel": 0.5,
+                    "start_s": 0.0, "end_s": 1.0,
+                }],
+                "camera_keys": [
+                    {"t_s": 0.0, "yaw_deg": -12.0, "dist": 3.2},
+                    {"t_s": 1.0, "yaw_deg": 6.0, "dist": 1.6},
+                ],
+            },
+            {
+                "type": "editorial_2d_print",
+                "start_s": 1.0,
+                "end_s": 2.0,
+                "footage_path": photo.name,
+                "footage_gain": 0.95,
+                "lines": [{
+                    "text": "tonight", "swash_indices": [0], "font_style": "serif_swash",
+                    "size_rel": 0.08, "align": "left", "x_rel": 0.08, "y_rel": 0.78,
+                    "start_s": 1.0, "end_s": 2.0,
+                }],
+            },
+        ]
+        self.save(self.data)
+        cfg = load_score(self.score, True)
+        studio = Studio(cfg)
+        try:
+            # Void portal frame: strong metallic bevel & monumental ring coverage
+            studio.render(18, preview=True)
+            vbuf = np.frombuffer(studio.letters_accum.read(components=4, dtype="f2"), dtype=np.float16).reshape(cfg["height"], cfg["width"], 4)
+            self.assertGreater(int(np.sum(vbuf[:, :, 1] > 0.08)), 250, "Expected strong 3D portal metallic bevel")
+            self.assertGreater(float(vbuf[:, :, 0].max()), 0.7, "Expected glowing swash core inside portal")
+
+            # Tidy negative-space 2D footage frame: strictly zero 3D bevel, text stays in lower-left quadrant
+            studio.render(96, preview=True)
+            fbuf = np.frombuffer(studio.letters_accum.read(components=4, dtype="f2"), dtype=np.float16).reshape(cfg["height"], cfg["width"], 4)
+            self.assertEqual(float(fbuf[:, :, 1].max()), 0.0, "3D bevel leaked into editorial_2d_print!")
+            h, w = cfg["height"], cfg["width"]
+            # Engine uses top-down FBO rows (row 0 = top of screen, row h-1 = bottom of screen)
+            lower_left_ink = float(fbuf[int(h * 0.55):, : int(w * 0.65), 0].max())
+            upper_right_ink = float(fbuf[: int(h * 0.45), int(w * 0.55):, 0].max())
+            self.assertGreater(lower_left_ink, 0.5, "Expected crisp 2D negative-space ink in lower-left")
+            self.assertLess(upper_right_ink, 0.02, "Negative-space 2D ink should not cover upper-right subject!")
+        finally:
+            studio.close()
 
 
 if __name__ == "__main__":

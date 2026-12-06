@@ -1,5 +1,5 @@
 """A packed glyph atlas. All reveal orders operate on final, ink-bounded slots.
-[Modified by Gemini - 2026-12-05] Added opacity multiplier, extra tracking, and reverse evaporation reveal."""
+[Modified by Gemini - 2026-12-06] Added opacity multiplier, extra tracking, reverse evaporation reveal, and high-res 512px monumental face for sculptural 3D portals/monoliths."""
 from dataclasses import dataclass
 from functools import lru_cache
 import os
@@ -21,6 +21,11 @@ FACES = {
         "BASKVILL.TTF", "GARA.TTF", "times.ttf", "georgia.ttf",
         "Georgia.ttf", "Times.ttc",
         "LiberationSerif-Regular.ttf", "DejaVuSerif.ttf",
+    ),
+    "monumental": (
+        "BOD_B.TTF", "georgiab.ttf", "BASKVILL.TTF", "timesbd.ttf",
+        "Georgia Bold.ttf", "Times.ttc",
+        "LiberationSerif-Bold.ttf", "DejaVuSerif-Bold.ttf",
     ),
     "sans": (
         "arialbd.ttf", "segoeuib.ttf", "bahnschrift.ttf",
@@ -69,7 +74,11 @@ class Typesetter:
         self.width, self.height = width, height
         self.ctx = ctx
         self.em = 224
-        self.fonts = {key: ImageFont.truetype(path, self.em) for key, path in font_files().items()}
+        self.em_mono = 480
+        self.fonts = {
+            key: ImageFont.truetype(path, self.em_mono if key == "monumental" else self.em)
+            for key, path in font_files().items()
+        }
         self.side = min(4096, ctx.info["GL_MAX_TEXTURE_SIZE"])
         self.atlas = ctx.texture((self.side, self.side), 1)
         self.x = self.y = self.row_height = 0
@@ -105,12 +114,16 @@ class Typesetter:
 
     @lru_cache(maxsize=1024)
     def word(self, text, swashes, style, size, tracking_extra=0.0):
-        face = "hero" if "hero" in style else ("sans" if "sans" in style else "serif")
+        if style == "monumental":
+            face = "monumental"
+        else:
+            face = "hero" if "hero" in style else ("sans" if "sans" in style else "serif")
         nominal = size * self.height * (1.36 if face == "sans" else 1.55)
         pen, glyphs = 0., []
         for i, ch in enumerate(text):
             role = "script" if i in swashes else face
-            scale = nominal / self.em * (1.32 if role == "script" else 1.)
+            base_em = self.em_mono if role == "monumental" else self.em
+            scale = nominal / base_em * (1.32 if role == "script" else 1.)
             rect, uv, adv = self.glyph(role, ch)
             xscale = scale * (.86 if role == "script" else 1.)
             if role == "script" and i and not text[i - 1].isspace():

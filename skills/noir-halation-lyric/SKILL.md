@@ -1,18 +1,21 @@
 ---
 name: noir-halation-lyric
-description: Create 60 fps 35mm darkroom noir halation lyric videos (1440x1080 default 4:3 or custom even aspect ratio, H.264 BT.709, AAC 192k) rendered on GPU via OpenGL 3.3 (moderngl) with dual-tier separable cyan-mint optical halation, true 1.0-RGB darkroom negative inversions (flipping cyan to warm peach-salmon), inline calligraphic swash + editorial serif/sans typography, native real-cinema footage (.mp4/.webm) and real photography (.jpg/.png) panchromatic darkroom grading with smooth ping-pong looping, 35mm film burn transitions, 2D directional whip-pan and projector-roll motion blur, deterministic seeded letter scramble/evaporation, and 15 choreographic segment types plus 15 built-in fallback plates. Use whenever the user asks for a 35mm darkroom halation lyric video, a monochrome noir cinema lyric edit with real footage and calligraphic swashes, a negative-invert halation typography film, or to customize Gainmotion Skill #11.
+description: Create 60 fps hybrid 2D-on-footage and sculptural 3D-in-void 35mm darkroom noir halation lyric films (1440x1080 default 4:3 or custom even aspect ratio, H.264 BT.709, AAC 192k) rendered on GPU via OpenGL 3.3 (moderngl) with 4x MSAA, 4x-12x adaptive Float16 optical shutter, 24-slice brushed gunmetal-silver 3D extruded typography + monumental dark brushed-titanium 3D monoliths and hollow portal fly-throughs in empty obsidian voids, strictly flat orthographic 2D negative-space prints (zero 3D bevel/tilt) on sparing real cinema footage (.mp4/.webm) and real photography (.jpg/.png) graded into 35mm panchromatic monochrome, luminous glow-in-the-dark cyan-mint and champagne-rose dual-tier halation, true 1.0-RGB negative inversions, inline calligraphic swash + serif/sans typography, cross-segment 35mm film burns, and 17 choreographic segment types plus 15 built-in offline fallback plates. Use whenever the user asks for a 35mm darkroom halation lyric video, a hybrid 2D-on-footage / 3D-in-void monochrome cinema lyric film, a glow-in-the-dark calligraphic swash 3D lyric edit, or to customize Gainmotion Skill #11.
 metadata:
   skill_id: "11"
   author: FenomanSKY
-  version: "1.0.0"
+  version: "2.0.0"
   repository: https://github.com/FenomanSKY/Gainmotion
   category: motion-text
 ---
 
-<!-- [Modified by Gemini - 2026-12-05] Gainmotion Skill #11 — Portable Multi-Agent Contract (OpenGL 3.3 35mm Real-Cinema Darkroom Noir Halation Lyric Engine) -->
-# Skill #11 — 35mm Darkroom Noir Halation & Real-Cinema Lyric (`noir-halation-lyric`)
+<!-- [Modified by Gemini - 2026-12-06] Gainmotion Skill #11 v2.0.0 — Portable Multi-Agent Contract (OpenGL 3.3 Hybrid 2D-on-Footage / Sculptural 3D-in-Void 35mm Darkroom Noir Halation Lyric Engine) -->
+# Skill #11 — 35mm Darkroom Noir Halation Hybrid 2D/3D Lyric (`noir-halation-lyric` v2)
 
-This skill produces **35mm darkroom noir halation lyric films** (`1440×1080` default `4:3` cinema academy frame or any even resolution such as `1920×1080` or `1080×1920`, constant `60/1 fps`, H.264 `yuv420p` full BT.709, AAC `192k` `44.1 kHz` stereo, `0.0 ms` drift) powered by a fast **OpenGL 3.3 (`moderngl`) GPU Darkroom Studio** with **native real cinema footage (`.mp4`/`.webm`) & real photography (`.jpg`/`.png`) panchromatic grading**, **dual-tier separable cyan-mint halation bloom**, **true `1.0 - RGB` negative inversions** (naturally flipping cyan halation to warm peach-salmon), **inline calligraphic swash + editorial serif/sans typography**, **35mm film burns**, **2D directional whip-pan & projector-roll blur**, and **direct GPU BT.709 YUV420P packing**.
+This skill produces **hybrid 2D-on-footage / sculptural 3D-in-void 35mm darkroom noir halation lyric films** (`1440×1080` default `4:3` academy cinema frame or any even resolution such as `1920×1080` or `1080×1920`, constant `60/1 fps`, H.264 `yuv420p` full BT.709, AAC `192k` `44.1 kHz` stereo, `0.0 ms` drift) powered by an **OpenGL 3.3 (`moderngl`) GPU Darkroom Studio** combining:
+
+- **Sculptural 3D-in-Void (`>= 65%` runtime, `sculpture_3d` + `camera_mode: "3d_onetake"`):** `4× MSAA`, **24-slice brushed gunmetal-silver 3D bevel extrusion**, dark brushed-titanium **monumental 3D monoliths & hollow `"O"` portal fly-throughs**, continuous Fritsch-Carlson `C¹` PCHIP camera choreography with `4×/8×/12×` adaptive Float16 shutter motion blur, 64 3D parallax bokeh dust particles, and **glow-in-the-dark cyan-mint (`#7CE6F5`, `voidGlow = 1.18×`)** or **champagne-rose (`warmth = +0.64`)** dual-tier halation over obsidian `#0D0E10` stock grain.
+- **Strictly Flat 2D Negative-Space Print on Real Footage (`<= 35%` runtime, `editorial_2d_print` + `hybrid_2d_on_footage: true`):** Alternating sparingly with the dark 3D void (zero consecutive footage blocks), real moving cinema clips (`.mp4`/`.webm`) and real photographs (`.jpg`/`.png`) are developed via panchromatic 35mm darkroom grading (`plate == 99`) while lyrics automatically switch to a **strictly flat orthographic 2D path (`G == 0.0` mathematically — zero 3D bevel, zero tilt)** cleanly aligned in lower-left negative space so faces, blinking eyes, and silhouettes stay 100% open.
 
 ---
 
@@ -20,10 +23,10 @@ This skill produces **35mm darkroom noir halation lyric films** (`1440×1080` de
 
 Read files relative to this skill folder (`skills/noir-halation-lyric/`):
 
-1. **This file (`SKILL.md`)** — Phase 0 Song-First intake, **Real Footage & Photography First** rule, 15 segment types, 5-phase execution workflow, and hard QA gates.
-2. **`references/MOTION_PHYSICS_CHEATSHEET.md`** — Darkroom stillness-vs-snap contrast law, real-cinema panchromatic grading (`plate == 99`), `1.0 - RGB` complementary halation inversion, 2D blur, margin ceilings, and QA thresholds.
-3. **`DEPENDENCIES_AND_STACK.md`** — OpenGL 3.3 GPU pipeline, Python dependencies, 4-role cross-OS typography matrix, and real-media vs. fallback plate architecture.
-4. **`FRAME_BY_FRAME_ANALYSIS.md`** — Complete aesthetic dissection, measured palette HEX tokens, typography ratios, 35.0 s showcase pacing map, and benchmark telemetry.
+1. **This file (`SKILL.md`)** — Phase 0 Song-First intake, Hybrid 2D-on-Footage / Sculptural 3D-in-Void rules, 17 segment types, 5-phase execution workflow, and hard QA gates.
+2. **`references/MOTION_PHYSICS_CHEATSHEET.md`** — Strict `G == 0.0` 2D-vs-3D separation law, dark brushed-titanium monolith framing, `voidGlow` halation & `1.0 - RGB` negative inversions, zero-pinch C¹ PCHIP camera curves, cross-segment 35mm film burns, and QA thresholds.
+3. **`DEPENDENCIES_AND_STACK.md`** — OpenGL 3.3 `4× MSAA` + `12×` Float16 shutter GPU pipeline, Python dependencies, 5-role cross-OS typography matrix (including high-res `480 px` `monumental` face), and real-media vs. offline fallback architecture.
+4. **`FRAME_BY_FRAME_ANALYSIS.md`** — Complete aesthetic dissection, HEX palette tokens, 35.0 s hybrid rhythm map (`71.48%` 3D void / `28.52%` 2D real footage), and verified benchmark telemetry.
 5. *(When installed as full Gainmotion repo or Claude Code plugin)* **`../../shared/reference-skills/kinetic-mograph-master/SKILL.md`** — Contrast pacing and honest visual QA standards.
 
 ---
@@ -31,31 +34,22 @@ Read files relative to this skill folder (`skills/noir-halation-lyric/`):
 ## 1. Visual & Architectural Standards (Hard Rules)
 
 - **Default Output Format:** `1440×1080` (`4:3` academy cinema default; supports any even `[width, height]` in manifest), constant `60/1 fps` (`-fps_mode cfr`), H.264 `yuv420p`, full **BT.709** (`bt709/bt709/bt709`, `tv` range), AAC `192k` `44.1 kHz` stereo with iterative post-encode peak calibration (`-3.5` to `-1.5 dB`, target `-2.5 dB`, `drift_ms <= 15.0 ms`; target `0.0 ms`).
+- **Hybrid 2D-on-Footage / 3D-in-Void Contract (`hybrid_2d_on_footage: true`):**
+  - **Void Moments (`>= 65%` of total frames, `camera_mode: "3d_onetake"`):** Full 3D extruded typography (`24` slices, `extrude_depth: 0.108`), monumental 3D letters/portals (`monoliths[]` with dark brushed-titanium `face_gain: 0.16..0.22` and gleaming cyan-silver bevel rims), glowing cyan-mint (`voidGlow = 1.18×`) or champagne-rose halation, 64 3D dust particles, continuous C¹ PCHIP camera motion, and **zero overlapping words**.
+  - **Footage Moments (`<= 35%` of total frames, alternating cleanly with zero consecutive footage blocks):** Strictly flat orthographic 2D ink (`G == 0.0`, `hasBevel == 0` in `optics.frag`), left-aligned in clean negative space (`x_rel: 0.065–0.09`, `y_rel: 0.65–0.88`, `max_w_frac: 0.30–0.48`) leaving the primary visual subject 100% unobstructed.
+  - **Clean Calligraphic Swash Discipline:** Place inline calligraphic swashes (`swash_indices[]`) selectively on focal capitals (e.g., `Pain`, `Permanent`, `kiLLing`, `BaLLroom`, `Doors`, `LoneLy`, `DeCeMBer`), avoiding wispy lowercase swashes on 2D footage lines so readability stays razor-sharp.
 - **Real Footage & Real Photography First (`footage_path`, `plate == 99`):**
-  - **Production Preference:** Whenever making a full video for a user, prefer **real moving cinema clips (`.mp4`/`.webm`) and real photographs (`.jpg`/`.png`)** attached via relative `"footage_path"` rather than synthetic procedural drawings or AI-generated plates. The GPU shader (`plate.frag`, `plate == 99`) automatically grades real footage into cohesive 35mm panchromatic monochrome with silver-cyan (`clip_tint_hex`) or neutral eye-slate (`eye_tint_hex` via `"use_eye_tint": true`) toning, per-clip framing (`footage_crop: [cx, cy, zoom]`), timing (`footage_offset_s`, `footage_speed`), exposure (`footage_gain`), and seamless ping-pong looping.
-  - **Zero-Asset Offline Fallback (`plate`):** When testing, previewing offline, or when no local media is supplied, any slot can reference one of **15 built-in fallback plates** (`plates.py:NAMES`):
+  - **Production Preference:** For production reels, bind **real moving cinema clips (`.mp4`/`.webm`) and real photographs (`.jpg`/`.png`)** via relative `"footage_path"` rather than procedural drawings or AI-generated images. `plate.frag` (`plate == 99`) grades real media into cohesive 35mm panchromatic monochrome with silver-cyan (`clip_tint_hex`) or neutral eye-slate (`eye_tint_hex` via `"use_eye_tint": true`) toning, per-clip framing (`footage_crop: [cx, cy, zoom]`), timing (`footage_offset_s`, `footage_speed`), exposure (`footage_gain`), and seamless ping-pong looping.
+  - **Zero-Asset Offline Fallback (`plate`):** When running unit tests, starter templates, or offline previews without external media, any footage slot can reference one of **15 built-in fallback plates** (`plates.py:NAMES`):
     `silhouette_foliage`, `ocean_waves`, `reaching_hands`, `backlit_couple`, `winter_streetlight`, `snow_pines`, `rain_window`, `bare_branches`, `macro_eye`, `macro_eye_winter`, `ballroom_chandelier`, `rose_doorway`, `empty_hallway_floor`, `contact_sheet_memories`, `frozen_lake_moon`.
-- **Fifteen Choreographic Segment Types (`score.py:KINDS`):**
-  - *Core 9 Darkroom Editorial Segments:*
-    1. `beat_flash` — Crisp centered words with 2-frame white exposure flash (`flash_white_s`) + 2-frame full negative invert (`invert_s`).
-    2. `stacked_waterfall` — Multi-line vertical typographic accumulation with continuous slow zoom (`zoom_start` → `zoom_end <= 1.38`), horizontal perspective stretch, and optional 35mm `exit_burn`.
-    3. `split_glide` — Dramatic large serif words entering with optional negative invert, punctuated by left/right half-frame `split_invert` flips (`left_then_right` / `right_then_left`) and horizontal glide exits.
-    4. `hero_flashback` — Monumental hero word (`hero_sans_swash`) framed by uppercase/justified editorial `satellites[]`, transitioning into rapid beat-synced real-cinema B-roll `clips[]` and white/invert `exit_climax`.
-    5. `whip_pan` — High-velocity horizontal whip-pan words with directional optical motion blur (`blur_px`), optional wrap-tiling (`wrap_tile`), and optional background footage.
-    6. `step_push` — Rapid escalatory uppercase `sans_bold` step-cuts building tension via zoom punches (`growth_end`) and horizontal snap-blur (`snap_blur_s`) into an `exit_burn`.
-    7. `eye_scramble` — Close-up real blinking-eye footage (`use_eye_tint: true`, or fallback `macro_eye_winter`) paired with deterministic seeded letter scramble (`scramble_dur_s`), micro exposure `flickers[]`, and `fade_out_s`.
-    8. `dark_breath` — Controlled 35mm darkroom silver-grain breathing pause (stays above `luma >= 11` — never dead digital black).
-    9. `scattered_finale` — Multi-line seeded scramble climax with auto-fitted `climax_invert` zoom punch (`<= 94%` width margin protection).
-  - *Extended 6 Cinematic Choreography Segments:*
-    10. `projector_roll` — 35mm vertical film-gate slip roll (`blur_y`, `wrap_tile`, `gate_weave`) cascading downward/upward over moving cinema footage.
-    11. `darkroom_interlude` — Atmospheric letterboxed 35mm filmstrip montage for instrumental passages with breathing exposure pulse and floating uppercase captions.
-    12. `duet_echo` — Intimate confessional phrasing pairing sharp foreground lyrics (auto-fitted inside `84%` width), drifting split-prism ghost echoes, and optional lower second-voice replies (`sub_text`).
-    13. `crescendo_strobe` — Full-band climax beats with 6-mode inversions (`1` whole, `2` left, `3` right, `4` top, `5` bottom, `6` radial iris), `x`/`y`/`xy` slam blur, and cutaway footage.
-    14. `editorial_spread` — Grand monumental chorus spread combining counter-sliding architectural `ribbons[]`, centerpiece `hero_text`, editorial `satellites[]`, and live cinema `clips[]`.
-    15. `silver_coda` — Poetic ring-out ending over a real still photograph (or `frozen_lake_moon` fallback) with animated anamorphic `letterbox`, `iris_vignette`, reverse letter-by-letter evaporation (`reverse_reveal`), and whispered `epilogue` — smoothly dimmed while preserving `min_luma >= 11`.
+- **Seventeen Choreographic Segment Types (`score.py:KINDS`):**
+  - *Signature v2 Hybrid 2D/3D Segments (Recommended Default):*
+    1. **`sculpture_3d`** — Empty-void architectural 3D showcase combining dark brushed-titanium `monoliths[]` (giant side monoliths `P`/`D`/`S`/`R` or hollow `"O"` counterform portal fly-throughs with custom `near_fade_min`/`near_fade_span`), tidy left/center/right 3D editorial `lines[]` (`z_offset`, `yaw_deg`, `depth`, `scramble_seed`), custom PCHIP `camera_keys[]`, beat `flashes[]`, 6-mode `inversions[]`, `warmth` mood shifts, and cross-segment `exit_burn`.
+    2. **`editorial_2d_print`** — Strictly flat orthographic 2D negative-space print (`G == 0.0`) over a real video clip or real photograph (`footage_path` or `plate` fallback) with subtle rise entrance (`slide_y_px`), `max_w_frac` negative-space bounding, optional `letterbox_start`/`letterbox_end`, `iris_vignette`, `gate_weave`, `tail_dim`, cross-segment `exit_burn`, and optional reverse letter-by-letter evaporation (`evap_start_s`, `evap_dur_s`, `seed`) for poetic codas.
+  - *Full v1 Backward-Compatible Editorial Segments (15 Types — All Supported in Both 2D & Hybrid 3D Modes):*
+    3. `beat_flash` · 4. `stacked_waterfall` · 5. `split_glide` · 6. `hero_flashback` · 7. `whip_pan` · 8. `step_push` · 9. `eye_scramble` · 10. `dark_breath` · 11. `scattered_finale` · 12. `projector_roll` · 13. `darkroom_interlude` · 14. `duet_echo` · 15. `crescendo_strobe` · 16. `editorial_spread` · 17. `silver_coda`.
 - **Cleanliness & Portability Rules:**
   - Never include personal absolute paths, credentials, or third-party creator watermarks anywhere in manifests, renders, or scripts.
-  - Keep `stacked_waterfall` `zoom_end <= 1.38` and long-line `size_rel <= 0.114` so wide phrases never clip at left/right margins.
 
 ---
 
@@ -65,12 +59,13 @@ Run all commands from the repository root or `skills/noir-halation-lyric/engine/
 
 ### Phase 0 — Song-First Interactive Intake *(When Invoked Directly Without Full Details)*
 If the user invokes `/noir-halation-lyric` (or `$noir-halation-lyric`) directly without supplying their song and preferences (and did not come through `/gainmotion`), run **two quick sequential steps** in the user's language (skip any item already answered):
-1. **Song Source First:** Ask whether to **use their own song** *(local audio file, YouTube/TikTok link, or song title + optional `20–45 s` highlight range — trim cleanly at a lyric/musical ending with a smooth tail fade)* or **let AI choose a fitting song** *(propose 2–3 tracks suited to moody 35mm darkroom storytelling and wait for approval)*. Extract audio timestamps and study the real lyrics, emotional shifts, and climaxes first.
-2. **Real Media Assets, Halation Tone & Canvas Options Second:**
-   - **Background Visual Source:**
-     - **Real cinema footage & real photography (`footage_path`, Recommended)** — User provides local `.mp4`/`.webm` B-roll clips and/or `.jpg`/`.png` photographs (e.g., moody close-up eye, rain window, silhouettes, corridor, night landscape), or lets AI curate open-licensed/local real clips matching each lyric cue.
-     - **Zero-Asset Built-In Fallback Plates (`plate`)** — Fast offline mode using the 15 built-in darkroom matte/procedural plates when no footage folder is provided.
-   - **Darkroom Halation Tone:** Classic Cold Cyan-Mint (`#7ADCF0` / `#7DE3CC`, flips to warm peach on negative invert) *(Recommended)*, Icy Winter Slate (`warmth: -0.3`), or Champagne Rose Amber (`warmth: +0.75`).
+1. **Song Source First:** Ask whether to **use their own song** *(local audio file, YouTube/TikTok link, or song title + optional `20–45 s` highlight range — trim cleanly at a lyric/musical ending with a smooth tail fade)* or **let AI choose a fitting song** *(propose 2–3 tracks suited to moody 35mm darkroom hybrid 2D/3D storytelling and wait for approval)*. Extract audio timestamps and study the real lyrics, emotional shifts, and climaxes first.
+2. **Real Media Assets, Halation Mood & Canvas Options Second:**
+   - **Background Visual Source (Sparing `<= 35%` Real-Media Rhythm):**
+     - **Real cinema footage & real photography (`footage_path`, Recommended)** — Supply 3–5 local `.mp4`/`.webm` B-roll clips and/or `.jpg`/`.png` photographs (e.g., silhouettes, macro blinking eye, dark corridor, moonlit landscape) alternating rhythmically with sculptural 3D darkroom voids (`>= 65%`), or let AI curate matching real media.
+     - **Zero-Asset Built-In Fallback Plates (`plate`)** — Fast offline mode using the 15 built-in darkroom matte/procedural plates when no footage folder is supplied.
+   - **Darkroom Halation Mood:** Luminous Cyan-Mint Void (`#7CE6F5`) + Champagne-Rose Climax Shift (`warmth: +0.64`) *(Recommended)*, Classic Cyan-Mint Only, or Icy Winter Slate (`warmth: -0.28`).
+   - **Visual Architecture Mode:** Hybrid 2D-on-Footage / Sculptural 3D-in-Void (`camera_mode: "3d_onetake"`, `hybrid_2d_on_footage: true`) *(Recommended default)* vs Classic 2D Tripod Darkroom (`camera_mode: "2d_classic"`).
    - **Canvas Aspect Ratio:** `4:3` Cinema Academy (`1440×1080`, `60 fps` default) *(Recommended)*, `16:9` (`1920×1080`), `9:16` (`1080×1920`), or `1:1` (`1080×1080`).
 
 ### Phase 1 — Install Dependencies & Run Unit Tests
@@ -78,7 +73,7 @@ If the user invokes `/noir-halation-lyric` (or `$noir-halation-lyric`) directly 
 pip install -r skills/noir-halation-lyric/engine/requirements.txt
 python -I -B skills/noir-halation-lyric/engine/test_engine.py
 ```
-Expected: **`Ran 7 tests ... OK`** (verifies manifest schema validation, portability & cross-OS fonts, `--previews-only` without audio, `bt709` encode + `video_qa.py` `failed: []` + `0.0 ms` drift, real moving `.mp4` + still `.jpg` playback via `plate == 99`, final invert margin protection, and all 6 extended segment types + 5 extended plates).
+Expected: **`Ran 10 tests ... OK`** (verifies manifest validation, portability & cross-OS 5-role fonts, 24-slice 3D bevel + continuous PCHIP camera, `--previews-only` without audio, `bt709` encode + `video_qa.py` `failed: []` + `0.0 ms` drift, full-bleed real `.mp4` + `.jpg` playback, 3D frustum safety on final invert, all 6 extended v1 segments + plates, mathematical `G == 0.0` vs `G > 0.0` hybrid 2D-vs-3D proof, and `sculpture_3d` giant `"O"` portal + lower-left `editorial_2d_print` negative-space contract).
 
 ### Phase 2 — Extract Word Timestamps & Vocal Peaks
 ```bash
@@ -88,13 +83,13 @@ python shared/tools/extract_audio_features.py \
   --out-rms ./my_song_rms_60fps.json \
   --out-words ./my_song_words.json
 ```
-Ensure `duration_s` lands cleanly on an integer frame boundary (`duration_s * fps` is an exact integer) and trim the audio cleanly around the final lyric ring-out.
+Ensure `duration_s` lands cleanly on an integer frame boundary (`duration_s * fps` is an exact integer) and trim audio cleanly around the final lyric ring-out.
 
 ### Phase 3 — Author the Song Manifest
 Start from `skills/noir-halation-lyric/engine/songs/template_noir_halation.json` (or study `songs/december_noir_halation.json`):
-- Set relative `"audio_path": "./my_song_clip.wav"` and exact `"duration_s"`.
-- Bind real clips/photos via relative `"footage_path": "./media/clip_01.mp4"` (plus `footage_offset_s`, `footage_crop: [cx, cy, zoom]`, `footage_gain`, and `"use_eye_tint": true` for macro eye shots), or use built-in `"plate"` names for zero-asset testing.
-- Map `swash_indices[]` onto 1–2 focal characters per phrase (`serif_swash`, `hero_sans_swash`, `sans_swash`) and align `flash_white_s`, `invert_s`, `split_invert`, `exit_burn`, `whip_pan`, `projector_roll`, and `silver_coda` strictly to vocal onsets.
+- Set `"camera_mode": "3d_onetake"`, `"hybrid_2d_on_footage": true`, `"extrude_depth": 0.108`, `"extrude_slices": 24`, relative `"audio_path": "./my_song_clip.wav"`, and exact `"duration_s"`.
+- Alternate **`sculpture_3d`** darkroom void acts (`>= 65%` total duration — mixing margin monoliths with `face_gain: 0.16` at `pos_offset: [±1.34..1.38, y, -0.38]`, hollow `"O"` portal fly-throughs with `scale: 2.88` & `dist: 3.18 -> 1.24`, and clean left/center 3D lyric columns) with sparing **`editorial_2d_print`** real-footage moments (`<= 35%` total duration, `0` consecutive footage blocks, lower-left `x_rel: 0.065–0.09`, `y_rel: 0.65–0.88`, `max_w_frac: 0.30–0.48`).
+- Weld key Void ↔ Footage transitions with cross-segment `exit_burn` (`peak_s` placed directly on the segment seam) and keep `swash_indices[]` clean on focal capitals.
 
 ### Phase 4 — Mandatory Preview Stills Inspection (Before Full Render)
 Never encode 2,000+ frames before inspecting representative keyframes:
@@ -105,11 +100,14 @@ python -I -B skills/noir-halation-lyric/engine/render.py \
   --previews-only \
   --qa-dir ./tmp_previews_noir
 ```
-Visually inspect the PNG frames in `./tmp_previews_noir/` to confirm crisp calligraphic swashes, clean left/right safety margins on every zoomed waterfall/invert line, balanced darkroom contrast behind text, and natural framing of real footage/photographs.
+Visually inspect the PNG frames in `./tmp_previews_noir/` to confirm:
+- Zero overlapping words in 3D voids and unobstructed framing inside hollow `"O"` portals from frame 1.
+- Strictly flat 2D text (`0` bevel/tilt) tucked cleanly in negative space on every real-footage frame, keeping faces/eyes/silhouettes 100% open.
+- Crisp dark brushed-titanium monolith rims with luminous glow-in-the-dark ivory lyrics on top.
 
 ### Phase 5 — Full 60 fps GPU Render & Hard Visual + Automated QA
 ```bash
-# Full 60 fps BT.709 MP4 render (--encoder auto uses AMD AMF if available or portable libx264; use --encoder x264 for highest compression efficiency)
+# Full 60 fps BT.709 MP4 render (--encoder x264 recommended for crisp CRF 19 distribution)
 python -I -B skills/noir-halation-lyric/engine/render.py \
   --manifest ./my_song_noir.json \
   --out ./my_song_noir_60fps.mp4 \
@@ -119,7 +117,8 @@ python -I -B skills/noir-halation-lyric/engine/render.py \
 # Full automated QA, 8-panel hero, 2 fps contact sheet & 3 x 10 fps transition strips
 python -I -B skills/noir-halation-lyric/engine/qa_tools.py \
   --video ./my_song_noir_60fps.mp4 \
-  --out-dir ./qa_out
+  --out-dir ./qa_out \
+  --mode 3d_onetake
 python shared/tools/video_qa.py ./my_song_noir_60fps.mp4
 ```
 
@@ -131,6 +130,6 @@ python shared/tools/video_qa.py ./my_song_noir_60fps.mp4
 5. Audio peak inside `[-3.5, -1.5] dB` (both float32 stereo and `video_qa.py` mono-downmix; zero clipping).
 6. Darkroom exposure balance: `mean_luma` in `[30.0, 68.0]`.
 7. Protected black floor: `min_luma >= 10.5` & `dark_lt10_frames == 0`.
-8. Controlled tripod-steady darkroom pacing: `pct_slow_flow_lt1_5` in `[50.0%, 88.0%]`.
-9. Smoothness & living grain continuity: `mean_jerk_30fps_full <= 2.60` & `near_static_10fps_pct <= 3.0%`.
-10. `shared/tools/video_qa.py` returns `failed: []` + visual inspection of `preview_hero.jpg`, `qa_sheet_2fps.jpg`, and all 3 `qa_strip_10fps_*.jpg` confirms crisp typography and real-footage grading.
+8. Continuous hybrid 3D flow (`--mode 3d_onetake`): `subject_pct_active_gt0_8 >= 55.0%` & `near_static_10fps_pct <= 1.0%` *(or `pct_slow_flow_lt1_5` in `[50.0%, 88.0%]` for `--mode 2d_classic`)*.
+9. Smoothness & living grain continuity: `mean_jerk_30fps_full <= 2.40` & `near_static_10fps_pct <= 2.5%`.
+10. `shared/tools/video_qa.py` returns `failed: []` + visual inspection of `preview_hero.jpg`, `qa_sheet_2fps.jpg`, and all 3 `qa_strip_10fps_*.jpg` confirms 0 word overlaps, crisp 3D monoliths/portals in void, and clean flat 2D negative-space prints on footage.

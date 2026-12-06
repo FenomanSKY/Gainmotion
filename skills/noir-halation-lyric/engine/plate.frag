@@ -1,9 +1,12 @@
 #version 330
-// [Modified by Gemini - 2026-12-05] Extended with Gemini chiaroscuro eye + 5 original December cinema plates
+// [Modified by Gemini - 2026-12-05] 35mm Darkroom Cinema Plate Shader v2:
+// Adds full-bleed 3D camera-coupled parallax, smooth roll overscan (zero edge bars),
+// panchromatic 35mm film curve for real video & real photography (plate == 99), and 15 fallback plates.
 in vec2 uv;
 out vec4 outColor;
-uniform float clock,age,footageGain;
+uniform float clock,age,footageGain,camRoll,camZoom,aspect;
 uniform int plate;
+uniform vec2 camParallax;
 uniform vec3 tint,footageCrop;
 uniform sampler2D layers;
 
@@ -38,6 +41,19 @@ float flakes(vec2 p,float scale,float speed){
     return smoothstep(.075,.006,length(q*vec2(1.6,.75)))*step(.61,hash(id+7.));
 }
 
+vec2 camera_coupled_uv(vec2 in_uv, vec2 center_xy, float user_zoom){
+    // Aspect-correct rotation around center + camera-coupled parallax with mathematical overscan safety
+    float eff_zoom = max(max(1.0, user_zoom), camZoom);
+    vec2 d = (in_uv - 0.5) / eff_zoom;
+    vec2 da = vec2(d.x * aspect, d.y);
+    float c = cos(camRoll), s = sin(camRoll);
+    vec2 rot = vec2(da.x * c - da.y * s, da.x * s + da.y * c);
+    vec2 un = vec2(rot.x / max(0.25, aspect), rot.y);
+    // Keep crop center inside safe region so rotation + parallax NEVER clips border pixels
+    vec2 safe_c = clamp(center_xy + camParallax, vec2(0.5 - (0.48 - 0.5 / eff_zoom)), vec2(0.5 + (0.48 - 0.5 / eff_zoom)));
+    return clamp(un + safe_c, vec2(0.004), vec2(0.996));
+}
+
 float sea(vec2 p){
     float depth=.20+.95*p.y*p.y;
     vec2 q=vec2(p.x*2.+age*.34,(1.-p.y)/(depth+.17)*1.45);
@@ -58,226 +74,147 @@ float sea(vec2 p){
 float rain(vec2 p){
     vec2 glass=p*vec2(10.,6.);
     float light=0.;
-    for(int k=0;k<2;k++){
-        vec2 cell=glass+vec2(float(k)*3.1,clock*(.45+float(k)*.2));
-        vec2 id=floor(cell), q=fract(cell);
-        float x=hash(id+15.)*.66+.17;
-        float h=hash(id+5.);
-        q.x+=(sin(q.y*5.+h*14.)*.021);
-        vec2 d=(q-vec2(x,.32+h*.29))*vec2(1.6,.62);
-        float drop=exp(-dot(d,d)*230.);
-        float trail=strand(q.x-x,.024)*smoothstep(.8,.3,q.y)*smoothstep(.02,.25,q.y);
-        light+=(drop*.8+trail*.19)*(.45+.55*h);
-        glass=glass*1.76+3.59;
+    for(int o=-1;o<=1;o++) for(int r=-1;r<=1;r++){
+        vec2 id=floor(glass)+vec2(o,r);
+        vec2 d=glass-id-.5;
+        d.x+=(hash(id)-.5)*.62;
+        float speed=.28+.62*hash(id+9.);
+        d.y=fract(d.y-clock*speed+hash(id+21.))-.5;
+        light+=exp(-dot(d*vec2(4.2,1.6),d*vec2(4.2,1.6)))*(.25+.75*hash(id+3.));
+        float streak=exp(-d.x*d.x*34.)*smoothstep(.5,-.1,d.y)*smoothstep(-.55,-.1,d.y);
+        light+=.24*streak;
     }
-    vec2 b=p+vec2(light*.05,-light*.025);
-    float city=.10+.22*fb(b*vec2(4.,1.7)+vec2(.11*clock,0));
-    for(int i=0;i<14;i++){
-        vec2 pos=vec2(hash(vec2(i,3)),.31+.53*hash(vec2(i,7)));
-        float r=length((b-pos)*vec2(1.33,1.));
-        float rad=.012+.046*hash(vec2(i,2));
-        city+=(.07+.2*hash(vec2(i,8)))*smoothstep(rad+.012,rad-.005,r);
+    float bokeh=0.;
+    for(int i=0;i<11;i++){
+        float fi=float(i);
+        vec2 c=vec2(hash(vec2(fi,1.7)),.16+.64*hash(vec2(fi,4.3)));
+        float rad=.025+.062*hash(vec2(fi,8.1));
+        bokeh+=smoothstep(rad,rad*.22,length((p-c)*vec2(1.33,1.)))*(.12+.22*hash(vec2(fi,2.9)));
     }
-    return city+.23*light;
+    return clamp(.10+.15*fb(p*4.+vec2(0,-clock*.18))+.33*light+.32*bokeh,0.,1.);
 }
 
-// Gemini dark chiaroscuro 35mm macro human eye
-float eye(vec2 uv_in){
-    float winter_mode = plate==9 ? 1.0 : 0.0;
-    float t = age;
-    float sc = 1.0 / (1.0 + 0.095 * clamp(t, 0.0, 2.5));
-    vec2 p = (uv_in - vec2(0.50, 0.49)) * sc;
-    p.x *= 1.3333333;
-    float ca = cos(0.06), sa = sin(0.06);
-    p = mat2(ca, -sa, sa, ca) * p;
-
-    float open_h = 0.165 + 0.016 * smoothstep(0.0, 0.65, t) + 0.004 * sin(clock * 1.4);
-    float x_norm = clamp((p.x - 0.02) / 0.56, -1.0, 1.0);
-    float arch = sqrt(max(0.0, 1.0 - x_norm * x_norm));
-    float upper_lid = -open_h * (0.72 * pow(arch, 0.72) + 0.28 * arch) - 0.038 * x_norm - 0.015;
-    float lower_lid = open_h * 0.88 * pow(arch, 0.86) - 0.022 * x_norm + 0.020;
-
-    float in_eye = smoothstep(upper_lid - 0.018, upper_lid + 0.016, p.y)
-                 * smoothstep(lower_lid + 0.014, lower_lid - 0.014, p.y)
-                 * smoothstep(0.57, 0.46, abs(p.x - 0.02));
-
-    float pores = (fb(p * 34.0) - 0.5) * 0.055 + (noise(p * 115.0) - 0.5) * 0.028;
-    float crease_wave = sin((p.y - lower_lid) * 62.0 + fb(p * 12.0) * 2.2) * 0.018
-                      * smoothstep(0.02, 0.22, p.y - lower_lid) * smoothstep(0.38, 0.12, p.y - lower_lid);
-    float lower_cheek_light = exp(-pow((p.y - (lower_lid + 0.13)) * 5.8, 2.0)) * smoothstep(0.75, 0.05, abs(p.x - 0.06)) * 0.24;
-    float lower_trough_shadow = exp(-pow((p.y - (lower_lid + 0.30)) * 6.5, 2.0)) * 0.14;
-    float upper_fold = exp(-pow((p.y - (upper_lid - 0.105)) * 13.5, 2.0)) * 0.24;
-    float upper_brow_dark = smoothstep(upper_lid + 0.02, upper_lid - 0.28, p.y);
-
-    float skin = 0.28 + lower_cheek_light - lower_trough_shadow - upper_fold + pores + crease_wave;
-    skin = mix(skin, 0.08 + pores * 0.4, upper_brow_dark * 0.78);
-    float waterline = exp(-pow((p.y - (lower_lid + 0.010)) * 64.0, 2.0)) * smoothstep(0.52, 0.12, abs(p.x - 0.02)) * (0.22 + 0.04 * sin(clock * 2.1));
-    skin += waterline;
-
-    vec2 eye_c = vec2(0.04 + sin(t * 0.8) * 0.014, -0.025);
-    vec2 ep = p - eye_c;
-    float r = length(ep);
-    float ang = atan(ep.y, ep.x);
-
-    float lid_cast_shadow = smoothstep(upper_lid - 0.01, upper_lid + 0.145, p.y);
-    float corner_ao = smoothstep(0.56, 0.14, abs(p.x - 0.02));
-    float sclera = (0.48 - 0.16 * r) * mix(0.24, 1.0, lid_cast_shadow) * mix(0.32, 1.0, corner_ao);
-    sclera += (fb(ep * 18.0) - 0.5) * 0.025;
-
-    float iris_r = 0.235;
-    float iris_mask = smoothstep(iris_r + 0.014, iris_r - 0.014, r);
-    float rad_fibers = fb(vec2(ang * 16.0, r * 28.0)) * 0.55 + ridge_fb(vec2(ang * 26.0, r * 18.0)) * 0.45;
-    float limbal = smoothstep(iris_r - 0.045, iris_r, r);
-    float lower_iris_glow = smoothstep(-0.04, 0.18, ep.y) * 0.14;
-    float iris_val = mix(0.11 + rad_fibers * 0.18 + lower_iris_glow, 0.04, limbal * 0.90);
-    iris_val *= mix(0.28, 1.0, lid_cast_shadow);
-
-    float pupil_r = 0.088 - 0.006 * sin(t * 1.8);
-    float pupil_mask = smoothstep(pupil_r + 0.012, pupil_r - 0.008, r);
-    float eyeball = mix(sclera, iris_val, iris_mask);
-    eyeball = mix(0.035, eyeball, 1.0 - pupil_mask);
-
-    vec2 w1 = (ep - vec2(-0.068, -0.028)) * vec2(1.0, 1.35);
-    float catch1 = smoothstep(0.044, 0.014, max(abs(w1.x), abs(w1.y))) * (0.42 + 0.14 * winter_mode) * lid_cast_shadow;
-    vec2 w2 = ep - vec2(0.055, 0.048);
-    float catch2 = smoothstep(0.020, 0.006, length(w2)) * 0.24;
-    eyeball = clamp(eyeball + catch1 + catch2, 0.03, 0.68);
-
-    float lum = mix(skin, eyeball, in_eye);
-
-    float upper_lash_band = exp(-pow((p.y - (upper_lid - 0.016)) * 28.0, 2.0)) * smoothstep(0.56, 0.08, abs(p.x - 0.02));
-    float lash_wisp = 0.55 + 0.45 * fb(vec2(p.x * 52.0 + p.y * 18.0, p.y * 14.0));
-    float upper_shadow = upper_lash_band * lash_wisp * 0.82;
-
-    float lower_lash_band = exp(-pow((p.y - (lower_lid + 0.032)) * 32.0, 2.0)) * smoothstep(0.50, 0.10, abs(p.x - 0.04));
-    float lower_wisp = smoothstep(0.42, 0.78, fb(vec2(p.x * 68.0 - p.y * 16.0, p.y * 16.0)));
-    float lower_shadow = lower_lash_band * lower_wisp * 0.34;
-
-    lum = mix(lum, 0.045, clamp(max(upper_shadow, lower_shadow), 0.0, 0.85));
-    float pvig = smoothstep(0.88, 0.22, length(p * vec2(0.95, 1.25)));
-    lum *= mix(0.32, 1.0, pvig);
-    return clamp(lum, 0.045, 0.64);
+float eye(vec2 p){
+    vec2 c=vec2(.445,.475);
+    float a=-.07;
+    vec2 q=p-c;
+    vec2 r=vec2(q.x*cos(a)-q.y*sin(a),q.x*sin(a)+q.y*cos(a));
+    r/=1.+.075*age;
+    float ew=.405;
+    float u=clamp(r.x/ew,-1.1,1.1);
+    float eye_open=1.-.88*smoothstep(.76,.88,age)*(1.-smoothstep(.88,1.02,age));
+    float top_lid=-.225*(1.-u*u)*.96*eye_open+.014*u;
+    float bot_lid=.168*(1.-u*u)*.92+.010*u;
+    float inside=smoothstep(top_lid-.014,top_lid+.014,r.y)*smoothstep(bot_lid+.014,bot_lid-.014,r.y)*step(abs(u),1.00);
+    float brow_d=abs(r.y-(-.315-.045*(1.-u*u)-.025*u));
+    float brow_m=exp(-brow_d*brow_d/.0016)*smoothstep(1.22,.45,abs(u));
+    float brow_hair=ridge_fb(vec2(r.x*22.+r.y*7.,r.y*52.));
+    float pore=fb(r*vec2(52.,58.))*0.55+fb(r*vec2(120.,115.))*0.45;
+    float skin=.17+.18*exp(-pow((r.y-.24)/.15,2.))*exp(-pow((r.x+.12)/.42,2.))
+               +.14*exp(-pow((r.y+.24)/.12,2.))*exp(-pow((r.x-.08)/.35,2.))
+               -.07*exp(-pow((r.y-(top_lid-.055))/.028,2.))*smoothstep(1.05,.25,abs(u))
+               -.08*exp(-pow((r.x-.44)/.16,2.))
+               +.04*(pore-.5);
+    skin=mix(skin,.045+.025*brow_hair,brow_m*.82);
+    float iris_r=length((r-vec2(.028,.010))*vec2(1.04,1.));
+    float iris_ang=atan(r.y-.010,r.x-.028);
+    float fibers=ridge_fb(vec2(iris_ang*10.,iris_r*22.+clock*.08));
+    float fibers2=fb(vec2(iris_ang*24.,iris_r*36.));
+    float iris_ring=smoothstep(.178,.154,iris_r)*smoothstep(.042,.064,iris_r);
+    float limbal=smoothstep(.146,.176,iris_r)*smoothstep(.192,.166,iris_r);
+    float iris_col=(.12+.24*fibers+.10*fibers2)*(1.-.55*limbal);
+    iris_col*=.65+.35*smoothstep(-.16,.14,r.y);
+    float pupil=smoothstep(.058,.044,iris_r);
+    float sclera=.44-.17*smoothstep(.10,.40,abs(r.x))-.11*smoothstep(-.05,-.20,r.y);
+    sclera+=.03*(fb(r*vec2(18.,24.))-.5);
+    float eyeball=mix(sclera,iris_col,iris_ring);
+    eyeball=mix(eyeball,.016,pupil);
+    eyeball*=smoothstep(top_lid-.004,top_lid+.065,r.y)*0.55+0.45;
+    vec2 gl1=r-vec2(-.056,-.042);
+    vec2 gl2=r-vec2(.084,.044);
+    float catch1=smoothstep(.046,.014,length(gl1*vec2(1.1,1.35)))*.86;
+    float catch2=smoothstep(.022,.006,length(gl2))*.38;
+    float wet=exp(-pow((r.y-(bot_lid-.007))/.008,2.))*smoothstep(.92,.25,abs(u))*.28;
+    eyeball+=catch1+catch2+wet;
+    float v=mix(skin,eyeball,inside);
+    float lash_band=exp(-pow((r.y-(top_lid+.004))/.020,2.))*smoothstep(1.02,.32,abs(u));
+    float lash_tex=smoothstep(.35,.78,ridge_fb(vec2(r.x*58.+r.y*18.,r.y*28.)));
+    v=mix(v,.022,lash_band*(.55+.38*lash_tex));
+    float lower_lash=exp(-pow((r.y-(bot_lid+.014))/.012,2.))*smoothstep(.96,.30,abs(u));
+    v=mix(v,.045,lower_lash*.42);
+    float vig=smoothstep(1.05,.20,length((p-vec2(.46,.49))*vec2(1.15,1.25)));
+    v*=.38+.62*vig;
+    if(plate==9) v+=.12*flakes(p,24.,.85);
+    return clamp(v,0.032,0.92);
 }
 
-// Plate 13: 35mm Darkroom Contact-Sheet Filmstrip passing through projector gate
 float contact_sheet(vec2 p){
-    // Slow vertical reel pull with slight projector cadence
-    float scroll = age * 0.36;
-    float fy = p.y * 1.42 + scroll;
-    float cell = floor(fy);
-    float ly = fract(fy);
-    float lx = p.x;
-
-    // 35mm sprocket rails on far left (<0.105) and far right (>0.895)
-    float in_frame = smoothstep(0.105, 0.116, lx) * smoothstep(0.895, 0.884, lx)
-                   * smoothstep(0.048, 0.064, ly) * smoothstep(0.952, 0.936, ly);
-
-    // Sprocket perforations marching cleanly down the dark celluloid edges
-    float sp_y = fract(p.y * 10.5 + scroll * 7.4);
-    float sp_l = smoothstep(0.024, 0.017, abs(lx - 0.052)) * smoothstep(0.27, 0.18, abs(sp_y - 0.5));
-    float sp_r = smoothstep(0.024, 0.017, abs(lx - 0.948)) * smoothstep(0.27, 0.18, abs(sp_y - 0.5));
-    float sprockets = max(sp_l, sp_r);
-
-    // Subtle darkroom celluloid base with faint back-table light through sprockets
-    float rail = 0.068 + 0.018 * fb(vec2(p.x * 8.0, fy * 4.0)) + sprockets * (0.28 + 0.05 * sin(clock * 4.0));
-
-    // Inside each 35mm film frame: rotating living winter memories (3 distinct themes!)
-    vec2 fuv = vec2((lx - 0.115) / 0.77, (ly - 0.06) / 0.88);
-    int kind = int(mod(abs(cell), 3.0));
-    float mem = 0.12;
-    if (kind == 0) {
-        // Memory A: moonlit misty horizon & twin silhouettes drifting apart
-        float moon = exp(-length((fuv - vec2(0.50, 0.34)) * vec2(1.3, 1.0)) * 5.2) * 0.52;
-        float mist = fb(fuv * vec2(4.2, 3.0) + vec2(clock * 0.16, 0.0)) * 0.24;
-        float horizon = smoothstep(0.64, 0.68, fuv.y);
-        float s1 = smoothstep(0.085, 0.035, length((fuv - vec2(0.36 - age * 0.012, 0.56)) * vec2(1.8, 0.65)));
-        float s2 = smoothstep(0.085, 0.035, length((fuv - vec2(0.64 + age * 0.012, 0.55)) * vec2(1.8, 0.65)));
-        mem = mix(0.14 + moon + mist, 0.09 + moon * 0.45 * (0.6 + 0.4 * sin(fuv.y * 55.0 + clock * 2.0)), horizon);
-        mem = mix(mem, 0.055, clamp(s1 + s2, 0.0, 0.92));
-    } else if (kind == 1) {
-        // Memory B: falling snow beneath a lone glowing winter streetlight
-        float lamp = exp(-length((fuv - vec2(0.52, 0.26)) * vec2(1.2, 1.0)) * 5.5) * 0.62;
-        float cone = smoothstep(0.24, 0.92, fuv.y) * exp(-pow((fuv.x - 0.52) / (0.10 + 0.42 * max(0.0, fuv.y - 0.24)), 2.0)) * 0.25;
-        float pole = smoothstep(0.014, 0.006, abs(fuv.x - 0.64)) * smoothstep(0.20, 0.24, fuv.y);
-        mem = 0.09 + lamp + cone + 0.14 * fb(fuv * 3.5 + vec2(clock * 0.2, 0.0)) + 0.26 * flakes(fuv, 18.0, 0.85);
-        mem = mix(mem, 0.05, pole);
-    } else {
-        // Memory C: silver ocean crests under overcast winter night
-        mem = sea(clamp(fuv, 0.0, 1.0)) * 0.95;
-    }
-    // Delicate inner film-gate border burn & soft exposure flicker
-    float frame_vig = smoothstep(0.75, 0.18, length(fuv - 0.5));
-    mem = mem * mix(0.55, 1.05, frame_vig) + 0.015 * sin(clock * 11.0 + cell * 2.3);
-
-    // Subtle film edge code dash marks between sprockets
-    float edge_mark = smoothstep(0.008, 0.003, abs(lx - 0.088)) * step(0.84, fract(fy * 4.0)) * 0.14;
-    return clamp(mix(rail + edge_mark, mem, in_frame), 0.05, 0.88);
+    vec2 gp = vec2(p.x, fract(p.y + age * 0.14));
+    float bx = abs(p.x - 0.5);
+    float edge_band = smoothstep(0.41, 0.425, bx);
+    float sprock_y = fract(gp.y * 14.0);
+    float hole_x = smoothstep(0.468, 0.462, bx) * smoothstep(0.432, 0.438, bx);
+    float hole_y = smoothstep(0.22, 0.27, sprock_y) * smoothstep(0.78, 0.73, sprock_y);
+    float sprock = hole_x * hole_y;
+    float row_y = fract(gp.y * 2.0);
+    float cell_border = smoothstep(0.035, 0.048, row_y) * smoothstep(0.965, 0.952, row_y) * (1.0 - edge_band);
+    float row_id = floor((p.y + age * 0.14) * 2.0);
+    vec2 cell_uv = vec2((p.x - 0.09) / 0.82, row_y);
+    float scene_a = 0.12 + 0.34 * fb(cell_uv * vec2(4.2, 3.1) + vec2(row_id * 3.7, clock * 0.15));
+    float beam = exp(-pow((cell_uv.x - 0.5 - 0.18 * sin(row_id * 1.9)) * 4.2, 2.0)) * 0.26;
+    float sil = smoothstep(0.58, 0.42, length((cell_uv - vec2(0.5, 0.62)) * vec2(1.4, 0.9)));
+    float frame_lum = clamp(scene_a + beam - sil * 0.22, 0.06, 0.68);
+    float v = mix(0.055, frame_lum, cell_border);
+    v = mix(v, 0.52, sprock * 0.65);
+    v += (1.0 - edge_band) * 0.03 * sin(gp.y * 180.0);
+    return clamp(v, 0.045, 0.78);
 }
 
-// Plate 14: Frozen Winter Lake & Crescent Moon Reflection (Act IV-A Bridge & Act VI Coda)
 float frozen_lake(vec2 p){
-    float horizon = 0.54;
-    // Pale silver moon slightly left of center casting a wide atmospheric corona
-    vec2 mpos = vec2(0.36 + age * 0.008, 0.24);
-    float d_moon = length((p - mpos) * vec2(1.33, 1.0));
-    float corona = 0.34 * exp(-d_moon * 3.2) + 0.16 * exp(-d_moon * 1.15);
-    // Crescent moon disk (outer circle minus offset inner shadow circle)
-    float disc = smoothstep(0.048, 0.041, d_moon);
-    float bite = smoothstep(0.042, 0.036, length((p - (mpos + vec2(0.018, -0.008))) * vec2(1.33, 1.0)));
-    float moon = max(0.0, disc - bite * 0.86) * 0.72;
-
-    // Drifting high winter clouds across sky
-    float clouds = fb(p * vec2(3.6, 5.2) + vec2(clock * 0.09, -clock * 0.02));
-    float sky = 0.09 + 0.18 * clouds * smoothstep(0.0, 0.56, p.y) + corona + moon;
-
-    // Distant jagged pine treeline silhouette along the horizon
-    float tree_h = 0.055 * ridge_fb(vec2(p.x * 16.0, 1.2)) + 0.018 * noise(vec2(p.x * 65.0, 3.4));
+    float horizon = 0.58;
+    vec2 mpos = vec2(0.50, 0.26);
+    float md = length((p - mpos) * vec2(1.33, 1.0));
+    float moon_disc = smoothstep(0.062, 0.048, md) * 0.62;
+    float corona = exp(-md * 5.2) * 0.34 + exp(-md * 1.9) * 0.14;
+    float clouds = fb(p * vec2(3.6, 5.2) + vec2(clock * 0.09, -clock * 0.03));
+    float sky = 0.075 + 0.14 * clouds * smoothstep(0.0, 0.65, p.y) + corona + moon_disc;
+    float ridge = fb(vec2(p.x * 16.0, 2.3)) * 0.075 + ridge_fb(vec2(p.x * 38.0, 1.1)) * 0.042;
+    float tree_h = 0.028 + ridge * (0.45 + 0.55 * smoothstep(0.08, 0.45, abs(p.x - 0.50)));
     float trees = smoothstep(horizon - tree_h + 0.008, horizon - tree_h - 0.006, p.y) * smoothstep(horizon + 0.01, horizon - 0.005, p.y);
     float upper = mix(sky, 0.055 + 0.04 * corona, trees * 0.92);
-
-    // Lower half: glassy dark ice/water reflecting moonlight with delicate horizontal ripples
     float wy = max(0.0, p.y - horizon) / (1.0 - horizon);
     float ripple = sin(wy * 85.0 - clock * 2.4 + fb(vec2(p.x * 9.0, wy * 18.0)) * 5.0);
     float refl_x = abs(p.x - mpos.x) / (0.04 + 0.24 * wy);
     float shimmer = exp(-refl_x * refl_x * 2.4) * (0.28 + 0.22 * smoothstep(-0.3, 0.9, ripple)) * smoothstep(1.0, 0.08, wy);
     float ice_crack = (1.0 - smoothstep(0.012, 0.045, abs(ridge_fb(vec2(p.x * 5.0, wy * 8.0 + 0.4)) - 0.62))) * 0.08 * wy;
     float water = 0.075 + 0.10 * clouds * (1.0 - wy * 0.5) + shimmer + ice_crack;
-
     float v = mix(upper, water, smoothstep(horizon - 0.006, horizon + 0.012, p.y));
-    // Slow descending winter snow motes
     v += 0.20 * flakes(p, 19.0, 0.62) + 0.11 * flakes(p, 38.0, 0.92);
     return clamp(v, 0.055, 0.86);
 }
 
 void main(){
-    vec2 p=(uv-.5)/(1.+.073*age)+.5;
+    vec2 p = camera_coupled_uv(uv, vec2(0.5, 0.5), 1.0 + 0.04 * min(2.0, age));
     float v=0.;
     if(plate==99){
-        // [Modified by Gemini - 2026-12-05] 35mm panchromatic silver-halide darkroom grading for real footage & real photos
-        float zoom = max(1.0, footageCrop.z) * (1.03 + min(0.085, age * 0.026));
-        vec2 drift = vec2(sin(age * 0.42) * 0.008, -min(0.014, age * 0.004));
-        vec2 q = clamp((uv - 0.5) / zoom + footageCrop.xy + drift, vec2(0.004), vec2(0.996));
+        // 35mm panchromatic darkroom grading on full-bleed camera-coupled real footage & photography
+        float user_z = max(1.0, footageCrop.z) * (1.02 + min(0.06, age * 0.018));
+        vec2 q = camera_coupled_uv(uv, footageCrop.xy, user_z);
         vec3 src = texture(layers, q).rgb;
         float lum = dot(src, vec3(0.26, 0.64, 0.10));
         float film = mix(pow(clamp(lum, 0.0, 1.0), 1.06), smoothstep(0.04, 0.94, lum), 0.58);
         v = clamp(0.062 + 0.74 * film * max(0.35, footageGain), 0.058, 0.86);
     }else if(plate==8 || plate==9){
-        v=eye(uv);
+        v=eye(p);
     }else if(plate==1){
         v=sea(p);
     }else if(plate==6){
         v=rain(p);
     }else if(plate==13){
-        v=contact_sheet(uv);
+        v=contact_sheet(p);
     }else if(plate==14){
         v=frozen_lake(p);
     }else{
-        float pan=(plate==2 || plate==4 || plate==11)?-1.:1.;
-        // Smooth bounded pan so long-duration clips (3s-12s) NEVER hit texture CLAMP_TO_EDGE streaks!
-        float scale = 1.24;
-        float drift_x = sin(age * 0.48) * 0.058 * pan + clamp((age - 0.3) * 0.028, -0.032, 0.032) * pan;
-        float drift_y = clamp((age - 0.3) * 0.012, -0.025, 0.025);
-        p = clamp((uv - .5) / scale + .5 + vec2(drift_x, drift_y), vec2(0.015), vec2(0.985));
         vec2 wind=vec2(sin(p.y*6.+clock*2.7)+.32*sin(p.x*15.+clock*2.8),cos(p.x*7.+clock*1.2))*.009;
         float a=texture(layers,clamp(p+wind*(plate==4 || plate>=10 ? .12 : 1.), 0.01, 0.99)).r;
         float b=texture(layers,clamp(p+wind*.38, 0.01, 0.99)).g;
@@ -308,7 +245,6 @@ void main(){
             v+=.16*max(0.,texture(layers,clamp(p+wind*.45+vec2(0,.004),0.01,0.99)).g-b);
             v+=.17*flakes(p,33.,.95);
         }else if(plate==10){
-            // Ballroom chandelier swaying gently over polished misty dance floor
             float sway = sin(clock * 1.15) * 0.012 * p.y;
             vec2 sp = clamp(p + vec2(sway, 0.0), 0.01, 0.99);
             float sa = texture(layers, sp).r;
@@ -321,7 +257,6 @@ void main(){
             v = mix(v, 0.055, sa * 0.88);
             v += sb * (0.56 + 0.12 * sin(clock * 6.5 + p.x * 19.0)) + 0.15 * flakes(p, 26.0, 0.45);
         }else if(plate==11){
-            // Rose doorway: moody twilight chiaroscuro slit (capped <= 0.54 so white rose-ember type stays razor-legible!)
             float slit_glow = exp(-length((p - vec2(0.58, 0.46)) * vec2(1.7, 0.72)) * 2.6) * 0.22;
             float beam = exp(-pow((p.x - 0.56 - (p.y - 0.45) * 0.38) * 3.2, 2.0)) * 0.15 * smoothstep(0.05, 0.95, p.y);
             float petal_drift = texture(layers, clamp(p + vec2(-age * 0.045, -age * 0.03) + wind * 2.0, 0.01, 0.99)).b;
@@ -331,7 +266,6 @@ void main(){
             v += 0.12 * flakes(p, 22.0, 0.68);
             v = min(v, 0.54);
         }else if(plate==12){
-            // Empty hallway floor POV: slanted window light across wooden boards & distant door glow
             float door_glow = exp(-length((p - vec2(0.50, 0.35)) * vec2(2.4, 1.1)) * 4.5) * 0.40;
             v = 0.08 + 0.10 * fog + door_glow + b * 0.38;
             v += a * 0.14 * smoothstep(0.42, 0.95, p.y);

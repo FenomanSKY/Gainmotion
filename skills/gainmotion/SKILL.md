@@ -4,7 +4,7 @@ description: Interactive studio launcher and skill router for Gainmotion. Use wh
 metadata:
   skill_id: "00"
   author: FenomanSKY
-  version: "1.7.0"
+  version: "1.8.0"
   repository: https://github.com/FenomanSKY/Gainmotion
   category: router
 ---
@@ -48,7 +48,7 @@ Use your platform's native multiple-choice UI tool whenever available (`AskUserQ
   5. **`#06 kinetic-3d-sculpture`** — *Zero-Pause One-Take 3D Kinetic Typography Sculpture* (`1920×1080` or custom, `60 fps` OpenGL 3.3 GPU): true SDF + solid triangular extruded 3D text monument, overlapping C² quintic camera across 18 moves (90° rolls, floor-tilt, 180° backside orbit, 3-row echo stacks & Z-fly-through climax), anticipation-overlapped wave reveal, 3D bokeh dust, Cobalt-Blue optical flares & 6× shutter blur.
   6. **`#09 editorial-loop-lyric`** — *Auto-Theme 7-Act Theatrical Editorial Loop* (`1440×1080` 4:3 or custom, `60 fps` OpenGL 3.3 Float16 HDR GPU): seamless Act 1↔Act 7 orbital loop featuring dark-to-light card flip inversion, 6 code-only procedural corridors, 3 portal facades + 6 animated emblems, `-10°` GPU shutter, stacked monument + organic film burn, 3D Z-woven ribbons with snap zoom-out, and 38 DoF 3D props — automatically matching 1 of 6 code-only worlds strictly from lyrics with zero AI image generation.
   7. **`#10 desktop-atlas-lyric`** — *12-World Desktop OS, Vector Atlas & Living Broadsheet* (`1080×1080` 1:1 or custom, `60 fps` OpenGL 3.3 `4× MSAA` + `4×–6×` Float16 shutter GPU): seamless 12-scene Windows desktop, Google pill tracking, 3D folder vortex + VLC, VS Code IDE, procedural vector atlas + shadowed circular medallions & dark-outlined arc text, night GPS pin trail + luminous horizon mirror split morphing straight into Quick Settings `>`, Maps Place Card + theme-reactive monument ring, 2-column broadsheet, Dark Social Feed, Spotify Lyrics, and 6 chiaroscuro beat photos pulling back onto a rustic dark-oak desk — 24 pure PIL vector icons & optional custom media slots.
-  8. **`#11 noir-halation-lyric`** — *35mm Darkroom Noir Halation & Real-Cinema Lyric* (`1440×1080` 4:3 or custom, `60 fps` OpenGL 3.3 GPU): dual-tier cyan-mint halation bloom on obsidian `#0D0E10` stock grain, true `1.0 - RGB` negative inversions (flipping cyan to warm peach-salmon), inline calligraphic swash + serif/sans typography, native real-cinema footage (`.mp4`/`.webm`) & real photography (`.jpg`/`.png`) panchromatic darkroom grading with smooth ping-pong looping, 35mm film burns, 2D whip-pan & vertical projector-roll blur, seeded letter scramble/evaporation, and 15 segment types + 15 offline fallback plates.
+  8. **`#11 noir-halation-lyric`** — *35mm Darkroom Noir Halation Hybrid 2D/3D Lyric (v2)* (`1440×1080` 4:3 or custom, `60 fps` OpenGL 3.3 `4× MSAA` + `4×–12×` Float16 shutter GPU): alternates glow-in-the-dark sculptural 3D empty voids (`>= 65%` — 24-slice brushed gunmetal-silver bevels, dark brushed-titanium monoliths & giant hollow `"O"` portal fly-throughs, cyan-mint + champagne-rose halation, continuous `C¹` PCHIP camera) with strictly flat orthographic 2D negative-space prints (`<= 35%`, `G == 0.0`) on real cinema footage (`.mp4`/`.webm`) & real photography (`.jpg`/`.png`) graded into 35mm panchromatic monochrome, plus cross-segment 35mm film burns, 17 segment types & 15 offline fallback plates.
 
 - **If Category = `Preset Edit` (`preset-edit`):**
   1. **`#05 social-ui-edit`** — *Viral Phone/Social-UI & Portrait Montage* (`1440×1080` 4:3 or custom, `60 fps` OpenGL 3.3 GPU): 11 social/editorial templates driven by 38 frame-sampled curves (`T01–T38`), 2-stage cinema letterbox CD-R, GL-scissored 1-tile Library column reels, GLSL page-peel/iris/warmGrade, native JPG/MP4/WebM support & 4× shutter blur.
@@ -174,12 +174,15 @@ Present **one focused intake pass** tailored to the chosen skill **and** the cho
   2. **Canvas Aspect Ratio:** `1:1` (`1080×1080`, `60 fps` default square reel) *(Recommended)*, `9:16` (`1080×1920`), or `16:9` (`1920×1080`).
 
 #### If `#11 noir-halation-lyric` was selected:
-- **Real Media, Halation Tone & Canvas Options (choice):**
-  1. **Background Visual Source:**
-     - **Real Cinema Footage & Real Photography (`footage_path`, Recommended)** — Supply local `.mp4`/`.webm` B-roll clips and/or `.jpg`/`.png` photos (e.g., macro blinking eye, rain window, silhouettes, dark corridor, moonlit lake) or let AI curate matching real media graded via `plate == 99` panchromatic 35mm darkroom optics.
+- **Hybrid 2D/3D Mode, Real Media, Halation Mood & Canvas Options (choice):**
+  1. **Visual Architecture Mode:**
+     - **Hybrid 2D-on-Footage / Sculptural 3D-in-Void (`v2` Default, Recommended)** — Alternates glow-in-the-dark 3D monoliths, hollow `"O"` portal fly-throughs & continuous PCHIP orbits in empty obsidian void (`>= 65%`) with strictly flat orthographic 2D negative-space prints on sparing real cinema footage (`<= 35%`, `0` consecutive footage blocks).
+     - **Classic 2D Tripod Darkroom (`camera_mode: "2d_classic"`)** — Flat 2D kinetic darkroom typography across all segments.
+  2. **Background Visual Source:**
+     - **Sparing Real Cinema Footage & Real Photography (`footage_path`, Recommended)** — Supply 3–5 local `.mp4`/`.webm` B-roll clips and/or `.jpg`/`.png` photos (e.g., silhouettes, macro blinking eye, dark corridor, moonlit lake) or let AI curate matching real media graded via `plate == 99` panchromatic 35mm darkroom optics.
      - **Zero-Asset Built-In Fallback Plates (`plate`)** — Offline mode using the 15 built-in darkroom matte/procedural plates when no local footage is supplied.
-  2. **Darkroom Halation Tone:** Classic Cold Cyan-Mint (`#7ADCF0`, flips to warm peach on negative invert) *(Recommended)*, Icy Winter Slate (`warmth: -0.3`), or Champagne Rose Ember (`warmth: +0.75`).
-  3. **Canvas Aspect Ratio:** `4:3` Cinema Academy (`1440×1080`, `60 fps` default) *(Recommended)*, `16:9` (`1920×1080`), `9:16` (`1080×1920`), or `1:1` (`1080×1080`).
+  3. **Darkroom Halation Mood:** Luminous Cyan-Mint Void (`#7CE6F5`) + Champagne-Rose Shift (`warmth: +0.64`) *(Recommended)*, Classic Cyan-Mint Only, or Icy Winter Slate (`warmth: -0.28`).
+  4. **Canvas Aspect Ratio:** `4:3` Cinema Academy (`1440×1080`, `60 fps` default) *(Recommended)*, `16:9` (`1920×1080`), `9:16` (`1080×1920`), or `1:1` (`1080×1080`).
 
 ---
 

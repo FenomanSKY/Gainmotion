@@ -1,4 +1,4 @@
-"""[Modified by Gemini - 2026-12-05] Portable QA audit, hero grid, 2 fps sheet & 10 fps strips for Skill #11 noir-halation-lyric."""
+"""[Modified by Gemini - 2026-12-06] Portable QA audit, hero grid, 2 fps sheet & 10 fps hybrid 2D/3D strips for Gainmotion Skill #11 (noir-halation-lyric v2)."""
 import argparse
 from fractions import Fraction
 import json
@@ -65,7 +65,7 @@ def measure(path: Path) -> dict:
     if not cap.isOpened():
         raise ValueError(f"Cannot open {path}")
     fps = cap.get(cv2.CAP_PROP_FPS) or 60.0
-    lumas, flows, diffs, diffs10 = [], [], [], []
+    lumas, flows, flows98, diffs, diffs10 = [], [], [], [], []
     prev30 = prev10 = None
     index = sample = 0
     step10 = max(1, round(fps / 10.0))
@@ -84,7 +84,9 @@ def measure(path: Path) -> dict:
                 lumas.append(float(gray.mean()))
                 if prev30 is not None:
                     flow = cv2.calcOpticalFlowFarneback(prev30, gray, None, 0.5, 3, 15, 3, 5, 1.2, 0)
-                    flows.append(float(np.percentile(np.hypot(flow[:, :, 0], flow[:, :, 1]), 90)))
+                    mag = np.hypot(flow[:, :, 0], flow[:, :, 1])
+                    flows.append(float(np.percentile(mag, 90)))
+                    flows98.append(float(np.percentile(mag, 98)))
                     diffs.append(float(np.abs(gray.astype(np.float32) - prev30.astype(np.float32)).mean()))
                 prev30 = gray
                 sample += 1
@@ -97,7 +99,7 @@ def measure(path: Path) -> dict:
         cap.release()
     if len(flows) < 2:
         raise ValueError("At least three 30 Hz samples required for jerk")
-    l, f, d = map(np.array, (lumas, flows, diffs))
+    l, f, f98, d = map(np.array, (lumas, flows, flows98, diffs))
     d10 = np.array(diffs10) if diffs10 else np.array([1.0])
     return {
         "frames_30fps": int(len(l)),
@@ -110,6 +112,8 @@ def measure(path: Path) -> dict:
         "pct_slow_flow_lt1_5": round(float(np.mean(f < 1.5) * 100.0), 2),
         "flow_p50": round(float(np.percentile(f, 50)), 3),
         "flow_p90": round(float(np.percentile(f, 90)), 3),
+        "subject_flow_p98_median": round(float(np.percentile(f98, 50)), 3),
+        "subject_pct_active_gt0_8": round(float(np.mean(f98 > 0.8) * 100.0), 2),
         "diff_mean": round(float(d.mean()), 3),
         "diff_cv": round(float(d.std() / max(1e-6, d.mean())), 3),
         "mean_jerk_30fps_full": round(float(np.abs(np.diff(f)).mean()), 3),
@@ -195,10 +199,16 @@ def save_10fps_strip(video: Path, out_path: Path, start_s: float, title: str, fr
     sheet.save(out_path, quality=92)
 
 
-def verify(m: dict, p: dict, v: dict | None) -> dict:
+def verify(m: dict, p: dict, v: dict | None, mode: str = "3d_onetake") -> dict:
     vqa_ok = True if v is None else (len(v.get("failed", [])) == 0)
     vqa_peak = None if v is None else v.get("peak_db")
     peak_ok = (-3.5 <= p["audio_peak_db"] <= -1.5) and (vqa_peak is None or -3.5 <= vqa_peak <= -1.5)
+    # Continuous 3D One-Take camera stays smoothly flowing (measuring active 3D subject flow + reduced slow-frame rate)
+    flow_ok = (
+        (m["subject_pct_active_gt0_8"] >= 55.0 and m["near_static_10fps_pct"] <= 1.0)
+        if mode == "3d_onetake"
+        else (50.0 <= m["pct_slow_flow_lt1_5"] <= 88.0)
+    )
     return {
         "format": (p["fps"], p["r_frame_rate"], p["pixel_format"], p["video_codec"]) == ("60/1", "60/1", "yuv420p", "h264")
         and p["width"] % 2 == 0 and p["height"] % 2 == 0 and p["colors"] == ["bt709"] * 3,
@@ -207,9 +217,9 @@ def verify(m: dict, p: dict, v: dict | None) -> dict:
         "peak": peak_ok,
         "mean_luma": 30.0 <= m["mean_luma"] <= 68.0,
         "black_floor": m["min_luma"] >= 10.5 and m["dark_lt10_frames"] == 0,
-        "slow_flow": 50.0 <= m["pct_slow_flow_lt1_5"] <= 88.0,
-        "jerk": m["mean_jerk_30fps_full"] <= 2.60,
-        "near_static": m["near_static_10fps_pct"] <= 3.0,
+        "continuous_3d_flow": flow_ok,
+        "jerk": m["mean_jerk_30fps_full"] <= 2.40,
+        "near_static": m["near_static_10fps_pct"] <= 2.5,
         "video_qa": vqa_ok,
     }
 
@@ -219,6 +229,7 @@ def main():
     p.add_argument("--video", required=True, type=Path)
     p.add_argument("--out-dir", required=True, type=Path)
     p.add_argument("--video-qa", type=Path, default=default_video_qa())
+    p.add_argument("--mode", choices=("3d_onetake", "2d_classic"), default="3d_onetake")
     p.add_argument("--no-sheets", action="store_true")
     args = p.parse_args()
 
@@ -228,9 +239,10 @@ def main():
     if args.video_qa and args.video_qa.is_file():
         v = json.loads(subprocess.check_output([sys.executable, "-I", "-B", str(args.video_qa), str(args.video)], text=True))
 
-    checks = verify(m, props, v)
+    checks = verify(m, props, v, args.mode)
     report = {
         "file": args.video.name,
+        "mode": args.mode,
         "ffprobe": props,
         "video_qa": v,
         "metrics_30fps": m,
@@ -244,26 +256,26 @@ def main():
         dur = props["video_duration_s"]
         if abs(dur - 35.0) < 1.5:
             hero = [
-                (0.55, "Beat Flash Opening"),
-                (5.00, "Stacked Waterfall"),
-                (10.90, "Doors Flashback - Ice Couple"),
-                (12.15, "Doors Flashback - Rain Window"),
-                (18.10, "4K Macro Blinking Eye"),
-                (23.70, "Projector Roll - Dark Corridor"),
-                (27.20, "Whip Pan - Rain Ripples"),
-                (32.90, "Silver Coda - Moonlit Lake"),
+                (1.90, "VOID 3D - Monolith P + Swash Stack"),
+                (4.65, "FOOTAGE 2D - Ice Couple Neg-Space"),
+                (8.55, "VOID 3D - Giant 'O' Portal + BaLLroom"),
+                (11.60, "VOID 3D - Rose Chamber 'Doors' + D"),
+                (18.20, "FOOTAGE 2D - 4K Eye Neg-Space"),
+                (21.65, "VOID 3D - Monolith S + Less Is More"),
+                (24.75, "FOOTAGE 2D - Corridor Neg-Space"),
+                (31.65, "VOID 3D - Climax Cascade"),
             ]
             strip_specs = [
-                ("qa_strip_10fps_burn_doors.jpg", 8.60, "Film Burn into Doors Flashback"),
-                ("qa_strip_10fps_eye_macro.jpg", 17.40, "4K Macro Eye Scramble"),
-                ("qa_strip_10fps_coda_evap.jpg", 33.20, "Silver Coda Evaporation"),
+                ("qa_strip_10fps_portal_O.jpg", 7.80, "VOID 3D Giant 'O' Portal Fly-Through"),
+                ("qa_strip_10fps_footage_to_void.jpg", 4.75, "FOOTAGE 2D Ice -> Burn -> VOID 3D"),
+                ("qa_strip_10fps_climax_3d_to_2d.jpg", 32.00, "VOID 3D Climax -> Burn -> FOOTAGE 2D Coda"),
             ]
         else:
             hero = [(dur * frac, f"Beat {idx + 1}") for idx, frac in enumerate((0.04, 0.14, 0.30, 0.42, 0.54, 0.68, 0.82, 0.94))]
             strip_specs = [
-                ("qa_strip_10fps_burn_doors.jpg", max(0.0, dur * 0.24), "Opening Transition"),
-                ("qa_strip_10fps_eye_macro.jpg", max(0.0, dur * 0.50), "Mid-Clip Focal Shot"),
-                ("qa_strip_10fps_coda_evap.jpg", max(0.0, dur - 1.5), "Closing Coda"),
+                ("qa_strip_10fps_opening_flythrough.jpg", max(0.0, dur * 0.05), "Opening 3D Fly-Through"),
+                ("qa_strip_10fps_burn_doors.jpg", max(0.0, dur * 0.28), "Mid-Clip 3D Orbit"),
+                ("qa_strip_10fps_crane_drop.jpg", max(0.0, dur - 1.5), "Closing 3D Coda"),
             ]
         save_hero_grid(args.video, args.out_dir / "preview_hero.jpg", hero, cols=4)
         save_2fps_sheet(args.video, args.out_dir / "qa_sheet_2fps.jpg", cols=7)

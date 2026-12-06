@@ -1,6 +1,6 @@
 {
   "name": "gainmotion",
   "description": "Categorized collection of code-driven Motion Text (#01–#04, #06, #09, #10, #11), Preset Edit (#05, #07), and Product Launch (#08) skills, portable rendering engines, and visual QA tools.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "contextFileName": "GEMINI.md"
 }

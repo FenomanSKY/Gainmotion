@@ -1,7 +1,7 @@
 {
   "name": "gainmotion",
   "displayName": "Gainmotion",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "description": "Categorized collection of code-driven Motion Text (#01–#04, #06, #09, #10, #11), Preset Edit (#05, #07), and Product Launch (#08) skills with an interactive /gainmotion launcher (#00), portable rendering engines, and visual QA tools.",
   "suggestedPrompts": [
     "Launch the interactive /gainmotion studio picker so I can choose my video category and edit style.",

@@ -1,16 +1,21 @@
 {
-  "title": "December (again) — 35s Darkroom Halation Showcase Manifest",
+  "title": "December (again) - 35s Darkroom Halation v2 Hybrid 2D/3D Showcase Manifest",
   "artist": "Neck Deep ft. Chris Carrabba",
   "audio_path": "./december_35s.wav",
   "duration_s": 35.0,
   "width": 1440,
   "height": 1080,
   "fps": 60,
+  "camera_mode": "3d_onetake",
+  "hybrid_2d_on_footage": true,
+  "extrude_depth": 0.108,
+  "extrude_slices": 24,
+  "dust_count": 64,
   "theme": {
     "bg_hex": "#0D0E10",
     "text_hex": "#FDFCFA",
-    "halation_hex": "#7ADCF0",
-    "halation_strength": 1.05,
+    "halation_hex": "#7CE6F5",
+    "halation_strength": 1.18,
     "burn_warm_hex": "#CEB6A9",
     "clip_tint_hex": "#566E76",
     "eye_tint_hex": "#B2B2B8",
@@ -18,596 +23,1358 @@
   },
   "segments": [
     {
-      "id": "a1_01_beat_flash",
-      "type": "beat_flash",
+      "id": "s01_void3d_opening_monolith_P",
+      "type": "sculpture_3d",
       "start_s": 0.0,
-      "end_s": 2.45,
-      "words": [
+      "end_s": 2.65,
+      "z_advance": 4.2,
+      "monoliths": [
+        {
+          "text": "P",
+          "font_style": "monumental",
+          "size_rel": 0.44,
+          "scale": 2.32,
+          "pos_offset": [
+            -1.38,
+            0.04,
+            -0.38
+          ],
+          "yaw_deg": 28.0,
+          "pitch_deg": -5.0,
+          "roll_deg": -4.0,
+          "depth": 0.24,
+          "face_gain": 0.16,
+          "opacity": 0.78,
+          "start_s": 0.0,
+          "end_s": 2.65,
+          "fade_in_s": 0.22,
+          "fade_out_s": 0.12
+        }
+      ],
+      "lines": [
         {
           "text": "Pain",
-          "swash_indices": [0],
+          "swash_indices": [
+            0
+          ],
           "font_style": "serif_swash",
+          "size_rel": 0.108,
+          "align": "left",
+          "x_rel": 0.31,
+          "y_rel": 0.31,
+          "z_offset": 0.18,
+          "yaw_deg": -6.0,
           "start_s": 0.14,
-          "end_s": 0.96,
-          "flash_white_s": 0.034,
-          "invert_s": 0.034,
-          "size_rel": 0.088
+          "end_s": 2.65,
+          "reveal_dur_s": 0.22,
+          "fade_in_s": 0.06,
+          "fade_out_s": 0.08,
+          "depth": 0.125
         },
         {
-          "text": "is",
+          "text": "IS NEVER",
           "swash_indices": [],
-          "font_style": "serif_swash",
+          "font_style": "sans_upper",
+          "size_rel": 0.03,
+          "tracking_extra": 0.24,
+          "align": "left",
+          "x_rel": 0.32,
+          "y_rel": 0.49,
+          "z_offset": -0.06,
+          "yaw_deg": -4.0,
           "start_s": 0.96,
-          "end_s": 1.24,
-          "flash_white_s": 0.034,
-          "invert_s": 0.034,
-          "size_rel": 0.08
+          "end_s": 2.65,
+          "reveal_dur_s": 0.24,
+          "fade_in_s": 0.08,
+          "fade_out_s": 0.08,
+          "depth": 0.095
         },
         {
-          "text": "never",
-          "swash_indices": [0],
+          "text": "Permanent",
+          "swash_indices": [
+            0
+          ],
           "font_style": "serif_swash",
-          "start_s": 1.24,
-          "end_s": 1.62,
-          "flash_white_s": 0.034,
-          "invert_s": 0.034,
-          "size_rel": 0.082
-        },
-        {
-          "text": "permanent",
-          "swash_indices": [0],
-          "font_style": "serif_swash",
+          "size_rel": 0.096,
+          "align": "left",
+          "x_rel": 0.31,
+          "y_rel": 0.67,
+          "z_offset": 0.24,
+          "yaw_deg": -8.0,
           "start_s": 1.62,
-          "end_s": 2.45,
-          "flash_white_s": 0.034,
-          "invert_s": 0.034,
-          "size_rel": 0.076
+          "end_s": 2.65,
+          "reveal_dur_s": 0.28,
+          "fade_in_s": 0.08,
+          "fade_out_s": 0.08,
+          "depth": 0.125
+        }
+      ],
+      "flashes": [
+        {
+          "t": 0.14,
+          "dur_s": 0.034,
+          "strength": 0.85
+        },
+        {
+          "t": 2.616,
+          "dur_s": 0.034,
+          "strength": 0.9
+        }
+      ],
+      "camera_keys": [
+        {
+          "t_s": 0.0,
+          "target_offset": [
+            -0.04,
+            0.08,
+            0.0
+          ],
+          "yaw_deg": -22.0,
+          "pitch_deg": -7.0,
+          "dist": 2.98,
+          "roll_deg": -4.2,
+          "fov": 42.0
+        },
+        {
+          "t_s": 1.25,
+          "target_offset": [
+            0.02,
+            0.0,
+            0.04
+          ],
+          "yaw_deg": 4.0,
+          "pitch_deg": 2.0,
+          "dist": 2.66,
+          "roll_deg": 1.2,
+          "fov": 42.0
+        },
+        {
+          "t_s": 2.48,
+          "target_offset": [
+            0.06,
+            -0.1,
+            0.18
+          ],
+          "yaw_deg": 18.0,
+          "pitch_deg": 5.0,
+          "dist": 2.28,
+          "roll_deg": 3.6,
+          "fov": 43.0
         }
       ]
     },
     {
-      "id": "a1_02_stacked_waterfall",
-      "type": "stacked_waterfall",
-      "start_s": 2.45,
-      "end_s": 5.55,
-      "zoom_start": 0.86,
-      "zoom_end": 1.36,
+      "id": "s02_footage2d_ice_couple",
+      "type": "editorial_2d_print",
+      "start_s": 2.65,
+      "end_s": 5.15,
+      "footage_gain": 1.0,
+      "iris_vignette": 0.18,
+      "gate_weave": 0.22,
       "lines": [
         {
-          "text": "but",
+          "text": "BUT",
           "swash_indices": [],
-          "font_style": "serif_swash",
-          "reveal_start_s": 2.66,
-          "reveal_dur_s": 0.24,
-          "size_rel": 0.1,
-          "y_rel": 0.29,
-          "x_offset_rel": 0.01
+          "font_style": "sans_upper",
+          "size_rel": 0.025,
+          "tracking_extra": 0.24,
+          "align": "left",
+          "x_rel": 0.08,
+          "y_rel": 0.65,
+          "start_s": 2.68,
+          "end_s": 5.15,
+          "reveal_dur_s": 0.16,
+          "fade_in_s": 0.12,
+          "fade_out_s": 0.12,
+          "slide_y_px": 12.0,
+          "max_w_frac": 0.34
         },
         {
           "text": "tonight",
           "swash_indices": [],
           "font_style": "serif_swash",
-          "reveal_start_s": 3.18,
-          "reveal_dur_s": 0.36,
-          "size_rel": 0.104,
-          "y_rel": 0.39,
-          "x_offset_rel": -0.01
+          "size_rel": 0.082,
+          "align": "left",
+          "x_rel": 0.08,
+          "y_rel": 0.745,
+          "start_s": 3.18,
+          "end_s": 5.15,
+          "reveal_dur_s": 0.28,
+          "fade_in_s": 0.14,
+          "fade_out_s": 0.12,
+          "slide_y_px": 16.0,
+          "max_w_frac": 0.4
         },
         {
-          "text": "it's kiLLing",
-          "swash_indices": [7],
+          "text": "it's kiLLing me",
+          "swash_indices": [
+            7
+          ],
           "font_style": "serif_swash",
-          "reveal_start_s": 3.84,
-          "reveal_dur_s": 0.52,
-          "size_rel": 0.114,
-          "y_rel": 0.52,
-          "x_offset_rel": 0.0
-        },
-        {
-          "text": "me",
-          "swash_indices": [0],
-          "font_style": "serif_swash",
-          "reveal_start_s": 4.68,
-          "reveal_dur_s": 0.3,
-          "size_rel": 0.138,
-          "y_rel": 0.67,
-          "x_offset_rel": 0.0
+          "size_rel": 0.056,
+          "align": "left",
+          "x_rel": 0.08,
+          "y_rel": 0.855,
+          "start_s": 3.84,
+          "end_s": 5.15,
+          "reveal_dur_s": 0.42,
+          "fade_in_s": 0.14,
+          "fade_out_s": 0.12,
+          "slide_y_px": 14.0,
+          "max_w_frac": 0.42
         }
       ],
       "exit_burn": {
-        "start_s": 5.08,
-        "peak_s": 5.32,
-        "end_s": 5.56,
+        "start_s": 4.86,
+        "peak_s": 5.15,
+        "end_s": 5.44,
         "direction": "right_to_left"
-      }
+      },
+      "plate": "backlit_couple"
     },
     {
-      "id": "a1_03_split_glide",
-      "type": "split_glide",
-      "start_s": 5.55,
-      "end_s": 9.1,
-      "words": [
+      "id": "s03_void3d_ihope_glide",
+      "type": "sculpture_3d",
+      "start_s": 5.15,
+      "end_s": 7.43,
+      "z_advance": 4.0,
+      "lines": [
         {
           "text": "I hope",
-          "swash_indices": [0],
+          "swash_indices": [
+            0
+          ],
           "font_style": "serif_swash",
-          "start_s": 5.55,
-          "end_s": 6.55,
-          "reveal_dur_s": 0.24,
-          "size_rel": 0.15,
-          "enter_invert_s": 0.034,
-          "split_invert": {
-            "start_s": 6.38,
-            "dur_s": 0.1,
-            "order": "left_then_right"
-          },
-          "glide_out_s": 0.12
+          "size_rel": 0.122,
+          "align": "left",
+          "x_rel": 0.18,
+          "y_rel": 0.37,
+          "z_offset": 0.16,
+          "yaw_deg": 10.0,
+          "start_s": 5.25,
+          "end_s": 7.4,
+          "reveal_dur_s": 0.26,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.12,
+          "depth": 0.125
         },
         {
-          "text": "you get",
-          "swash_indices": [0],
-          "font_style": "serif_swash",
-          "start_s": 6.53,
-          "end_s": 7.45,
-          "reveal_dur_s": 0.24,
-          "size_rel": 0.135,
-          "enter_invert_s": 0.0,
-          "split_invert": null,
-          "glide_out_s": 0.12
-        },
-        {
-          "text": "BaLLroom",
-          "swash_indices": [0, 3],
-          "font_style": "serif_swash",
-          "start_s": 7.43,
-          "end_s": 9.1,
-          "reveal_dur_s": 0.28,
-          "size_rel": 0.138,
-          "enter_invert_s": 0.0,
-          "split_invert": {
-            "start_s": 8.15,
-            "dur_s": 0.1,
-            "order": "right_then_left"
-          },
-          "glide_out_s": 0.0
+          "text": "YOU GET YOUR",
+          "swash_indices": [],
+          "font_style": "sans_upper",
+          "size_rel": 0.032,
+          "tracking_extra": 0.26,
+          "align": "left",
+          "x_rel": 0.38,
+          "y_rel": 0.62,
+          "z_offset": -0.16,
+          "yaw_deg": -8.0,
+          "start_s": 6.45,
+          "end_s": 7.4,
+          "reveal_dur_s": 0.26,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.12,
+          "depth": 0.095
         }
       ],
-      "exit_burn": {
-        "start_s": 8.66,
-        "peak_s": 8.9,
-        "end_s": 9.14,
-        "direction": "right_to_left"
-      }
-    },
-    {
-      "id": "a1_04_hero_flashback",
-      "type": "hero_flashback",
-      "start_s": 9.06,
-      "end_s": 13.15,
-      "hero_text": "Doors",
-      "hero_swash_indices": [0, 4],
-      "hero_font_style": "hero_sans_swash",
-      "hero_size_rel": 0.182,
-      "satellites": [
+      "inversions": [
         {
-          "text": "YOUR",
-          "x_rel": 0.34,
-          "y_rel": 0.422,
-          "size_rel": 0.027,
-          "reveal_start_s": 9.2,
-          "reveal_dur_s": 0.2,
-          "style": "sans_upper",
-          "width_rel": 0.09
-        },
-        {
-          "text": "PERFECT",
-          "x_rel": 0.475,
-          "y_rel": 0.432,
-          "size_rel": 0.023,
-          "reveal_start_s": 9.55,
-          "reveal_dur_s": 0.24,
-          "style": "sans_upper",
-          "width_rel": 0.13
-        },
-        {
-          "text": "house with rose",
-          "x_rel": 0.335,
-          "y_rel": 0.595,
-          "size_rel": 0.025,
-          "reveal_start_s": 9.85,
-          "reveal_dur_s": 0.4,
-          "style": "sans_justified",
-          "width_rel": 0.195
-        },
-        {
-          "text": "red  doors",
-          "x_rel": 0.335,
-          "y_rel": 0.625,
-          "size_rel": 0.025,
-          "reveal_start_s": 10.2,
-          "reveal_dur_s": 0.38,
-          "style": "sans_justified",
-          "width_rel": 0.195
+          "start_s": 6.38,
+          "dur_s": 0.06,
+          "mode": 2
         }
       ],
-      "clips": [
+      "camera_keys": [
         {
-          "start_s": 10.62,
-          "end_s": 11.24,
-          "plate": "backlit_couple",
-          "flash_s": 0.034
+          "t_s": 5.25,
+          "target_offset": [
+            -0.14,
+            0.1,
+            0.06
+          ],
+          "yaw_deg": 24.0,
+          "pitch_deg": -5.0,
+          "dist": 2.86,
+          "roll_deg": 4.0,
+          "fov": 42.0
         },
         {
-          "start_s": 11.24,
-          "end_s": 11.86,
-          "plate": "ocean_waves",
-          "flash_s": 0.034
+          "t_s": 6.45,
+          "target_offset": [
+            0.06,
+            -0.04,
+            0.0
+          ],
+          "yaw_deg": 2.0,
+          "pitch_deg": 2.0,
+          "dist": 2.52,
+          "roll_deg": -0.8,
+          "fov": 42.0
         },
         {
-          "start_s": 11.86,
-          "end_s": 12.48,
-          "plate": "rain_window",
-          "flash_s": 0.034
-        },
-        {
-          "start_s": 12.48,
-          "end_s": 13.05,
-          "plate": "rose_doorway",
-          "flash_s": 0.034
-        }
-      ],
-      "exit_climax": {
-        "invert_s": 0.034,
-        "white_s": 0.067
-      }
-    },
-    {
-      "id": "a1_05_whip_pan",
-      "type": "whip_pan",
-      "start_s": 13.15,
-      "end_s": 15.32,
-      "words": [
-        {
-          "text": "I'm",
-          "swash_indices": [0],
-          "font_style": "serif_swash",
-          "start_s": 13.15,
-          "end_s": 13.65,
-          "size_rel": 0.115,
-          "whip_in_s": 0.11,
-          "whip_out_s": 0.07,
-          "blur_px": 115.0,
-          "wrap_tile": true,
-          "flash_start_s": 0.034,
-          "flash_end_s": 0.0
-        },
-        {
-          "text": "the LaSt",
-          "swash_indices": [4, 6],
-          "font_style": "serif_swash",
-          "start_s": 13.65,
-          "end_s": 14.32,
-          "size_rel": 0.105,
-          "whip_in_s": 0.07,
-          "whip_out_s": 0.07,
-          "blur_px": 98.0,
-          "wrap_tile": false,
-          "flash_start_s": 0.0,
-          "flash_end_s": 0.0
-        },
-        {
-          "text": "reMemBer",
-          "swash_indices": [2, 5],
-          "font_style": "serif_swash",
-          "start_s": 14.32,
-          "end_s": 15.32,
-          "size_rel": 0.108,
-          "whip_in_s": 0.07,
-          "whip_out_s": 0.12,
-          "blur_px": 125.0,
-          "wrap_tile": true,
-          "flash_start_s": 0.0,
-          "flash_end_s": 0.034
+          "t_s": 7.35,
+          "target_offset": [
+            0.14,
+            -0.08,
+            -0.1
+          ],
+          "yaw_deg": -12.0,
+          "pitch_deg": 3.0,
+          "dist": 2.34,
+          "roll_deg": -2.5,
+          "fov": 42.5
         }
       ]
     },
     {
-      "id": "a1_06_step_push",
-      "type": "step_push",
-      "start_s": 15.32,
-      "end_s": 17.36,
-      "steps": [
+      "id": "s04_void3d_portal_O_ballroom",
+      "type": "sculpture_3d",
+      "start_s": 7.43,
+      "end_s": 9.35,
+      "z_advance": 4.2,
+      "monoliths": [
         {
-          "text": "IT'S",
-          "start_s": 15.32,
-          "end_s": 15.88,
-          "size_rel": 0.025,
-          "snap_blur_s": 0.04,
-          "growth_end": 1.04
+          "text": "O",
+          "font_style": "monumental",
+          "size_rel": 0.44,
+          "scale": 2.88,
+          "pos_offset": [
+            0.0,
+            0.0,
+            1.15
+          ],
+          "yaw_deg": -3.0,
+          "pitch_deg": 2.0,
+          "roll_deg": -6.0,
+          "depth": 0.24,
+          "face_gain": 0.22,
+          "opacity": 0.88,
+          "start_s": 7.43,
+          "end_s": 9.35,
+          "fade_in_s": 0.14,
+          "fade_out_s": 0.16,
+          "near_fade_min": 0.05,
+          "near_fade_span": 0.15
+        }
+      ],
+      "lines": [
+        {
+          "text": "BaLLroom",
+          "swash_indices": [
+            0,
+            3
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.084,
+          "max_w_frac": 0.38,
+          "align": "center",
+          "x_rel": 0.5,
+          "y_rel": 0.46,
+          "z_offset": 0.0,
+          "yaw_deg": -5.0,
+          "start_s": 7.43,
+          "end_s": 9.32,
+          "reveal_dur_s": 0.26,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.14,
+          "depth": 0.115
+        },
+        {
+          "text": "fLoor",
+          "swash_indices": [
+            1
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.072,
+          "max_w_frac": 0.28,
+          "align": "center",
+          "x_rel": 0.54,
+          "y_rel": 0.615,
+          "z_offset": -0.14,
+          "yaw_deg": -3.0,
+          "start_s": 8.16,
+          "end_s": 9.32,
+          "reveal_dur_s": 0.26,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.14,
+          "depth": 0.105
+        }
+      ],
+      "camera_keys": [
+        {
+          "t_s": 7.46,
+          "target_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": -4.0,
+          "pitch_deg": -2.0,
+          "dist": 3.18,
+          "roll_deg": -2.5,
+          "fov": 42.0
+        },
+        {
+          "t_s": 8.38,
+          "target_offset": [
+            0.0,
+            -0.02,
+            0.0
+          ],
+          "yaw_deg": 0.0,
+          "pitch_deg": 1.5,
+          "dist": 2.3,
+          "roll_deg": 0.4,
+          "fov": 42.5
+        },
+        {
+          "t_s": 9.26,
+          "target_offset": [
+            0.02,
+            -0.04,
+            -0.12
+          ],
+          "yaw_deg": 6.0,
+          "pitch_deg": 3.0,
+          "dist": 1.24,
+          "roll_deg": 2.5,
+          "fov": 43.5
+        }
+      ]
+    },
+    {
+      "id": "s05_void3d_doors_rose_chamber",
+      "type": "sculpture_3d",
+      "start_s": 9.35,
+      "end_s": 13.15,
+      "warmth": 0.64,
+      "z_advance": 4.4,
+      "monoliths": [
+        {
+          "text": "D",
+          "font_style": "monumental",
+          "size_rel": 0.44,
+          "scale": 2.4,
+          "pos_offset": [
+            1.34,
+            0.02,
+            -0.36
+          ],
+          "yaw_deg": -28.0,
+          "pitch_deg": 4.0,
+          "roll_deg": 4.0,
+          "depth": 0.24,
+          "face_gain": 0.16,
+          "opacity": 0.78,
+          "start_s": 9.35,
+          "end_s": 13.1,
+          "fade_in_s": 0.22,
+          "fade_out_s": 0.12
+        }
+      ],
+      "lines": [
+        {
+          "text": "YOUR PERFECT",
+          "swash_indices": [],
+          "font_style": "sans_upper",
+          "size_rel": 0.028,
+          "tracking_extra": 0.24,
+          "align": "left",
+          "x_rel": 0.14,
+          "y_rel": 0.3,
+          "z_offset": 0.08,
+          "yaw_deg": 8.0,
+          "start_s": 9.38,
+          "end_s": 13.1,
+          "reveal_dur_s": 0.24,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.08,
+          "depth": 0.09
+        },
+        {
+          "text": "house with rose red",
+          "swash_indices": [],
+          "font_style": "serif_swash",
+          "size_rel": 0.056,
+          "max_w_frac": 0.54,
+          "align": "left",
+          "x_rel": 0.14,
+          "y_rel": 0.43,
+          "z_offset": -0.04,
+          "yaw_deg": 6.0,
+          "start_s": 9.85,
+          "end_s": 13.1,
+          "reveal_dur_s": 0.42,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.08,
+          "depth": 0.1
+        },
+        {
+          "text": "Doors",
+          "swash_indices": [
+            0,
+            4
+          ],
+          "font_style": "hero_sans_swash",
+          "size_rel": 0.155,
+          "max_w_frac": 0.54,
+          "align": "left",
+          "x_rel": 0.14,
+          "y_rel": 0.64,
+          "z_offset": 0.22,
+          "yaw_deg": 10.0,
+          "start_s": 10.62,
+          "end_s": 13.1,
+          "reveal_dur_s": 0.34,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.08,
+          "depth": 0.145
+        }
+      ],
+      "inversions": [
+        {
+          "start_s": 13.05,
+          "dur_s": 0.04,
+          "mode": 1
+        }
+      ],
+      "flashes": [
+        {
+          "t": 13.09,
+          "dur_s": 0.06,
+          "strength": 1.0
+        }
+      ],
+      "camera_keys": [
+        {
+          "t_s": 9.45,
+          "target_offset": [
+            -0.08,
+            0.06,
+            0.0
+          ],
+          "yaw_deg": -20.0,
+          "pitch_deg": -7.0,
+          "dist": 2.92,
+          "roll_deg": -3.8,
+          "fov": 42.0
+        },
+        {
+          "t_s": 11.2,
+          "target_offset": [
+            0.02,
+            -0.04,
+            0.06
+          ],
+          "yaw_deg": 2.0,
+          "pitch_deg": 1.0,
+          "dist": 2.6,
+          "roll_deg": 0.6,
+          "fov": 42.0
+        },
+        {
+          "t_s": 12.95,
+          "target_offset": [
+            0.1,
+            -0.08,
+            0.12
+          ],
+          "yaw_deg": 20.0,
+          "pitch_deg": 6.0,
+          "dist": 2.34,
+          "roll_deg": 3.8,
+          "fov": 43.0
+        }
+      ]
+    },
+    {
+      "id": "s06_void3d_gallery_staircase",
+      "type": "sculpture_3d",
+      "start_s": 13.15,
+      "end_s": 17.32,
+      "z_advance": 5.2,
+      "lines": [
+        {
+          "text": "I'm",
+          "swash_indices": [
+            0
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.098,
+          "align": "left",
+          "x_rel": 0.22,
+          "y_rel": 0.3,
+          "z_offset": 0.18,
+          "yaw_deg": -8.0,
+          "start_s": 13.15,
+          "end_s": 15.26,
+          "reveal_dur_s": 0.18,
+          "fade_in_s": 0.06,
+          "fade_out_s": 0.12,
+          "depth": 0.115
+        },
+        {
+          "text": "THE LAST THING",
+          "swash_indices": [],
+          "font_style": "sans_upper",
+          "size_rel": 0.036,
+          "tracking_extra": 0.2,
+          "align": "left",
+          "x_rel": 0.22,
+          "y_rel": 0.48,
+          "z_offset": 0.0,
+          "yaw_deg": -6.0,
+          "start_s": 13.65,
+          "end_s": 15.26,
+          "reveal_dur_s": 0.24,
+          "fade_in_s": 0.08,
+          "fade_out_s": 0.12,
+          "depth": 0.095
+        },
+        {
+          "text": "you'd reMemBer",
+          "swash_indices": [
+            8,
+            11
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.088,
+          "max_w_frac": 0.64,
+          "align": "left",
+          "x_rel": 0.22,
+          "y_rel": 0.67,
+          "z_offset": 0.14,
+          "yaw_deg": -8.0,
+          "start_s": 14.32,
+          "end_s": 15.26,
+          "reveal_dur_s": 0.28,
+          "fade_in_s": 0.08,
+          "fade_out_s": 0.12,
+          "depth": 0.12
         },
         {
           "text": "IT'S BEEN",
-          "start_s": 15.88,
-          "end_s": 16.38,
-          "size_rel": 0.026,
-          "snap_blur_s": 0.0,
-          "growth_end": 1.04
+          "swash_indices": [],
+          "font_style": "sans_upper",
+          "size_rel": 0.028,
+          "tracking_extra": 0.26,
+          "align": "center",
+          "x_rel": 0.5,
+          "y_rel": 0.32,
+          "z_offset": -2.1,
+          "yaw_deg": 8.0,
+          "start_s": 15.32,
+          "end_s": 17.32,
+          "reveal_dur_s": 0.22,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.08,
+          "depth": 0.09
         },
         {
-          "text": "A LONG",
-          "start_s": 16.38,
-          "end_s": 16.72,
-          "size_rel": 0.027,
-          "snap_blur_s": 0.0,
-          "growth_end": 1.04
+          "text": "a Long",
+          "swash_indices": [
+            2
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.092,
+          "align": "center",
+          "x_rel": 0.5,
+          "y_rel": 0.49,
+          "z_offset": -2.25,
+          "yaw_deg": 6.0,
+          "start_s": 16.05,
+          "end_s": 17.32,
+          "reveal_dur_s": 0.24,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.08,
+          "depth": 0.115
         },
         {
           "text": "LONELY",
-          "start_s": 16.72,
-          "end_s": 17.34,
-          "size_rel": 0.064,
-          "snap_blur_s": 0.065,
-          "growth_end": 1.15
+          "swash_indices": [],
+          "font_style": "sans_bold",
+          "size_rel": 0.072,
+          "tracking_extra": 0.14,
+          "align": "center",
+          "x_rel": 0.5,
+          "y_rel": 0.67,
+          "z_offset": -1.94,
+          "yaw_deg": 8.0,
+          "start_s": 16.66,
+          "end_s": 17.32,
+          "reveal_dur_s": 0.22,
+          "fade_in_s": 0.08,
+          "fade_out_s": 0.08,
+          "depth": 0.13
         }
       ],
       "exit_burn": {
-        "start_s": 17.02,
-        "peak_s": 17.2,
-        "end_s": 17.4,
+        "start_s": 17.04,
+        "peak_s": 17.32,
+        "end_s": 17.58,
         "direction": "right_to_left"
-      }
-    },
-    {
-      "id": "a1_07_eye_scramble",
-      "type": "eye_scramble",
-      "start_s": 17.32,
-      "end_s": 18.92,
-      "text": "A LONG LONELY DECEMBER",
-      "scramble_dur_s": 0.44,
-      "seed": 3108,
-      "size_rel": 0.03,
-      "plate": "macro_eye_winter",
-      "flickers": [
+      },
+      "camera_keys": [
         {
-          "t": 18.42,
-          "dur_s": 0.034,
-          "gain": 0.08
+          "t_s": 13.22,
+          "target_offset": [
+            -0.04,
+            0.06,
+            0.0
+          ],
+          "yaw_deg": -22.0,
+          "pitch_deg": 5.0,
+          "dist": 2.86,
+          "roll_deg": -4.0,
+          "fov": 42.0
         },
         {
-          "t": 18.7,
-          "dur_s": 0.034,
-          "gain": 0.08
+          "t_s": 14.95,
+          "target_offset": [
+            0.06,
+            -0.06,
+            0.04
+          ],
+          "yaw_deg": 18.0,
+          "pitch_deg": -5.0,
+          "dist": 2.48,
+          "roll_deg": 3.4,
+          "fov": 42.0
+        },
+        {
+          "t_s": 15.52,
+          "target_offset": [
+            0.0,
+            0.04,
+            -2.08
+          ],
+          "yaw_deg": 20.0,
+          "pitch_deg": -8.0,
+          "dist": 2.82,
+          "roll_deg": 3.6,
+          "fov": 42.0
+        },
+        {
+          "t_s": 17.18,
+          "target_offset": [
+            0.0,
+            -0.06,
+            -2.0
+          ],
+          "yaw_deg": -18.0,
+          "pitch_deg": 6.0,
+          "dist": 2.24,
+          "roll_deg": -3.2,
+          "fov": 43.0
         }
-      ],
-      "fade_out_s": 0.14
+      ]
     },
     {
-      "id": "a1_08_dark_breath",
+      "id": "s07_footage2d_macro_eye",
+      "type": "editorial_2d_print",
+      "start_s": 17.32,
+      "end_s": 19.12,
+      "footage_gain": 0.96,
+      "use_eye_tint": true,
+      "fade_in_s": 0.04,
+      "fade_out_s": 0.16,
+      "iris_vignette": 0.2,
+      "gate_weave": 0.18,
+      "lines": [
+        {
+          "text": "A LONG",
+          "swash_indices": [],
+          "font_style": "sans_upper",
+          "size_rel": 0.025,
+          "tracking_extra": 0.22,
+          "align": "left",
+          "x_rel": 0.09,
+          "y_rel": 0.67,
+          "start_s": 17.36,
+          "end_s": 19.1,
+          "reveal_dur_s": 0.2,
+          "fade_in_s": 0.12,
+          "fade_out_s": 0.16,
+          "slide_y_px": 10.0,
+          "max_w_frac": 0.34
+        },
+        {
+          "text": "LoneLy",
+          "swash_indices": [
+            0,
+            4
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.078,
+          "align": "left",
+          "x_rel": 0.09,
+          "y_rel": 0.77,
+          "start_s": 17.52,
+          "end_s": 19.1,
+          "reveal_dur_s": 0.28,
+          "fade_in_s": 0.14,
+          "fade_out_s": 0.16,
+          "slide_y_px": 14.0,
+          "max_w_frac": 0.38
+        },
+        {
+          "text": "DECEMBER",
+          "swash_indices": [],
+          "font_style": "sans_upper",
+          "size_rel": 0.027,
+          "tracking_extra": 0.26,
+          "align": "left",
+          "x_rel": 0.09,
+          "y_rel": 0.875,
+          "start_s": 17.78,
+          "end_s": 19.1,
+          "reveal_dur_s": 0.26,
+          "fade_in_s": 0.14,
+          "fade_out_s": 0.16,
+          "slide_y_px": 12.0,
+          "max_w_frac": 0.36
+        }
+      ],
+      "plate": "macro_eye_winter"
+    },
+    {
+      "id": "s08_void_dark_breath",
       "type": "dark_breath",
-      "start_s": 18.92,
+      "start_s": 19.12,
       "end_s": 19.52
     },
     {
-      "id": "a1_09_scattered_bridge",
-      "type": "scattered_finale",
+      "id": "s09_void3d_bridge_monolith_S",
+      "type": "sculpture_3d",
       "start_s": 19.52,
       "end_s": 22.35,
-      "scramble_start_s": 19.54,
-      "scramble_dur_s": 0.85,
-      "seed": 4012,
+      "z_advance": 4.2,
+      "monoliths": [
+        {
+          "text": "S",
+          "font_style": "monumental",
+          "size_rel": 0.44,
+          "scale": 2.34,
+          "pos_offset": [
+            -1.34,
+            -0.06,
+            -0.38
+          ],
+          "yaw_deg": 28.0,
+          "pitch_deg": -3.0,
+          "roll_deg": -6.0,
+          "depth": 0.24,
+          "face_gain": 0.16,
+          "opacity": 0.78,
+          "start_s": 19.52,
+          "end_s": 22.35,
+          "fade_in_s": 0.22,
+          "fade_out_s": 0.12
+        }
+      ],
       "lines": [
         {
           "text": "I WISH I'D KNOWN",
           "swash_indices": [],
+          "font_style": "sans_upper",
+          "size_rel": 0.032,
+          "tracking_extra": 0.16,
+          "align": "left",
+          "x_rel": 0.29,
+          "y_rel": 0.32,
+          "z_offset": 0.06,
+          "yaw_deg": -6.0,
+          "start_s": 19.54,
+          "end_s": 22.35,
+          "reveal_dur_s": 0.36,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.08,
+          "depth": 0.095,
+          "scramble_seed": 4012
+        },
+        {
+          "text": "that LeSS",
+          "swash_indices": [
+            5
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.106,
+          "align": "left",
+          "x_rel": 0.29,
+          "y_rel": 0.5,
+          "z_offset": 0.22,
+          "yaw_deg": -8.0,
+          "start_s": 20.3,
+          "end_s": 22.35,
+          "reveal_dur_s": 0.3,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.08,
+          "depth": 0.125
+        },
+        {
+          "text": "IS MORE",
+          "swash_indices": [],
           "font_style": "sans_bold",
-          "size_rel": 0.056,
-          "y_rel": 0.468
-        },
-        {
-          "text": "THAT LeSS IS MORE",
-          "swash_indices": [5],
-          "font_style": "sans_swash",
-          "size_rel": 0.058,
-          "y_rel": 0.536
+          "size_rel": 0.06,
+          "tracking_extra": 0.14,
+          "align": "left",
+          "x_rel": 0.29,
+          "y_rel": 0.69,
+          "z_offset": -0.08,
+          "yaw_deg": -6.0,
+          "start_s": 21.24,
+          "end_s": 22.35,
+          "reveal_dur_s": 0.26,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.08,
+          "depth": 0.115
         }
       ],
-      "flickers": [
+      "inversions": [
         {
-          "t": 21.48,
-          "dur_s": 0.034,
-          "gain": 0.08
-        },
-        {
-          "t": 21.74,
-          "dur_s": 0.05,
-          "gain": 0.12
+          "start_s": 22.25,
+          "dur_s": 0.075,
+          "mode": 1
         }
       ],
-      "climax_invert": {
-        "start_s": 22.02,
-        "dur_s": 0.085,
-        "clear_after": false
-      }
+      "camera_keys": [
+        {
+          "t_s": 19.62,
+          "target_offset": [
+            0.02,
+            0.08,
+            0.0
+          ],
+          "yaw_deg": 22.0,
+          "pitch_deg": 8.0,
+          "dist": 2.86,
+          "roll_deg": 3.8,
+          "fov": 42.0
+        },
+        {
+          "t_s": 21.05,
+          "target_offset": [
+            0.04,
+            0.0,
+            0.06
+          ],
+          "yaw_deg": 2.0,
+          "pitch_deg": 0.0,
+          "dist": 2.58,
+          "roll_deg": 0.2,
+          "fov": 42.0
+        },
+        {
+          "t_s": 22.22,
+          "target_offset": [
+            0.06,
+            -0.06,
+            0.1
+          ],
+          "yaw_deg": -18.0,
+          "pitch_deg": -5.0,
+          "dist": 2.34,
+          "roll_deg": -3.4,
+          "fov": 43.0
+        }
+      ]
     },
     {
-      "id": "a2_01_projector_roll_floor",
-      "type": "projector_roll",
+      "id": "s10_footage2d_dark_corridor",
+      "type": "editorial_2d_print",
       "start_s": 22.35,
       "end_s": 25.48,
-      "direction": 1.0,
-      "gate_weave": 0.35,
       "warmth": -0.15,
-      "plate": "empty_hallway_floor",
-      "words": [
+      "footage_gain": 1.18,
+      "iris_vignette": 0.24,
+      "gate_weave": 0.28,
+      "lines": [
         {
           "text": "but I waS",
-          "swash_indices": [8],
+          "swash_indices": [
+            8
+          ],
           "font_style": "serif_swash",
-          "start_s": 22.35,
-          "end_s": 23.22,
-          "size_rel": 0.108,
-          "roll_in_s": 0.14,
-          "roll_out_s": 0.09,
-          "blur_px": 118.0,
-          "wrap_tile": true,
-          "flash_s": 0.034
+          "size_rel": 0.048,
+          "align": "left",
+          "x_rel": 0.065,
+          "y_rel": 0.65,
+          "start_s": 22.38,
+          "end_s": 25.48,
+          "reveal_dur_s": 0.24,
+          "fade_in_s": 0.12,
+          "fade_out_s": 0.14,
+          "slide_y_px": 14.0,
+          "max_w_frac": 0.3
         },
         {
           "text": "PaSSed Out",
-          "swash_indices": [0, 3],
+          "swash_indices": [
+            0,
+            3
+          ],
           "font_style": "serif_swash",
+          "size_rel": 0.068,
+          "align": "left",
+          "x_rel": 0.065,
+          "y_rel": 0.75,
           "start_s": 23.22,
-          "end_s": 24.16,
-          "size_rel": 0.124,
-          "roll_in_s": 0.12,
-          "roll_out_s": 0.09,
-          "blur_px": 132.0,
-          "wrap_tile": false,
-          "invert_mode": 4,
-          "invert_s": 0.05
+          "end_s": 25.48,
+          "reveal_dur_s": 0.28,
+          "fade_in_s": 0.14,
+          "fade_out_s": 0.14,
+          "slide_y_px": 16.0,
+          "max_w_frac": 0.34
         },
         {
           "text": "on the FLoor",
-          "swash_indices": [7, 8],
+          "swash_indices": [
+            7,
+            8
+          ],
           "font_style": "serif_swash",
+          "size_rel": 0.056,
+          "align": "left",
+          "x_rel": 0.065,
+          "y_rel": 0.855,
           "start_s": 24.16,
           "end_s": 25.48,
-          "size_rel": 0.118,
-          "roll_in_s": 0.14,
-          "roll_out_s": 0.12,
-          "blur_px": 122.0,
-          "wrap_tile": true,
-          "flash_s": 0.034
+          "reveal_dur_s": 0.32,
+          "fade_in_s": 0.14,
+          "fade_out_s": 0.14,
+          "slide_y_px": 14.0,
+          "max_w_frac": 0.34
         }
-      ]
+      ],
+      "plate": "empty_hallway_floor"
     },
     {
-      "id": "a2_02_whip_remember",
-      "type": "whip_pan",
+      "id": "s11_void3d_remember_monolith_R",
+      "type": "sculpture_3d",
       "start_s": 25.48,
       "end_s": 28.74,
-      "plate": "winter_streetlight",
-      "words": [
+      "z_advance": 4.4,
+      "monoliths": [
+        {
+          "text": "R",
+          "font_style": "monumental",
+          "size_rel": 0.44,
+          "scale": 2.38,
+          "pos_offset": [
+            1.34,
+            0.04,
+            -0.38
+          ],
+          "yaw_deg": -28.0,
+          "pitch_deg": 4.0,
+          "roll_deg": 5.0,
+          "depth": 0.24,
+          "face_gain": 0.16,
+          "opacity": 0.78,
+          "start_s": 25.48,
+          "end_s": 28.7,
+          "fade_in_s": 0.22,
+          "fade_out_s": 0.14
+        }
+      ],
+      "lines": [
         {
           "text": "That's",
-          "swash_indices": [0],
+          "swash_indices": [
+            0
+          ],
           "font_style": "serif_swash",
+          "size_rel": 0.106,
+          "align": "left",
+          "x_rel": 0.14,
+          "y_rel": 0.31,
+          "z_offset": 0.18,
+          "yaw_deg": 8.0,
           "start_s": 25.48,
-          "end_s": 26.64,
-          "size_rel": 0.126,
-          "whip_in_s": 0.11,
-          "whip_out_s": 0.08,
-          "blur_px": 112.0,
-          "wrap_tile": true,
-          "flash_start_s": 0.034,
-          "flash_end_s": 0.0
+          "end_s": 28.68,
+          "reveal_dur_s": 0.24,
+          "fade_in_s": 0.08,
+          "fade_out_s": 0.12,
+          "depth": 0.12
         },
         {
-          "text": "the LaSt thing",
-          "swash_indices": [4, 6],
-          "font_style": "serif_swash",
+          "text": "THE LAST THING",
+          "swash_indices": [],
+          "font_style": "sans_upper",
+          "size_rel": 0.034,
+          "tracking_extra": 0.2,
+          "align": "left",
+          "x_rel": 0.14,
+          "y_rel": 0.49,
+          "z_offset": -0.06,
+          "yaw_deg": 6.0,
           "start_s": 26.64,
-          "end_s": 27.98,
-          "size_rel": 0.092,
-          "whip_in_s": 0.08,
-          "whip_out_s": 0.08,
-          "blur_px": 96.0,
-          "wrap_tile": false,
-          "flash_start_s": 0.0,
-          "flash_end_s": 0.0
+          "end_s": 28.68,
+          "reveal_dur_s": 0.26,
+          "fade_in_s": 0.08,
+          "fade_out_s": 0.12,
+          "depth": 0.095
         },
         {
           "text": "I reMemBer",
-          "swash_indices": [0, 4, 7],
+          "swash_indices": [
+            0,
+            4,
+            7
+          ],
           "font_style": "serif_swash",
+          "size_rel": 0.094,
+          "max_w_frac": 0.54,
+          "align": "left",
+          "x_rel": 0.14,
+          "y_rel": 0.67,
+          "z_offset": 0.14,
+          "yaw_deg": 8.0,
           "start_s": 27.98,
-          "end_s": 28.74,
-          "size_rel": 0.104,
-          "whip_in_s": 0.08,
-          "whip_out_s": 0.12,
-          "blur_px": 120.0,
-          "wrap_tile": true,
-          "flash_start_s": 0.0,
-          "flash_end_s": 0.034
+          "end_s": 28.68,
+          "reveal_dur_s": 0.26,
+          "fade_in_s": 0.08,
+          "fade_out_s": 0.12,
+          "depth": 0.12
+        }
+      ],
+      "flashes": [
+        {
+          "t": 25.48,
+          "dur_s": 0.034,
+          "strength": 0.85
+        }
+      ],
+      "camera_keys": [
+        {
+          "t_s": 25.58,
+          "target_offset": [
+            -0.08,
+            0.06,
+            0.0
+          ],
+          "yaw_deg": -22.0,
+          "pitch_deg": -6.0,
+          "dist": 2.9,
+          "roll_deg": -4.0,
+          "fov": 42.0
+        },
+        {
+          "t_s": 27.15,
+          "target_offset": [
+            0.0,
+            0.0,
+            0.04
+          ],
+          "yaw_deg": -2.0,
+          "pitch_deg": 0.0,
+          "dist": 2.6,
+          "roll_deg": -0.4,
+          "fov": 42.0
+        },
+        {
+          "t_s": 28.58,
+          "target_offset": [
+            0.06,
+            -0.06,
+            0.08
+          ],
+          "yaw_deg": 18.0,
+          "pitch_deg": 5.0,
+          "dist": 2.38,
+          "roll_deg": 3.2,
+          "fov": 42.5
         }
       ]
     },
     {
-      "id": "a2_03_waterfall_december",
-      "type": "stacked_waterfall",
+      "id": "s12_void3d_climax_cascade",
+      "type": "sculpture_3d",
       "start_s": 28.74,
-      "end_s": 32.55,
-      "warmth": -0.28,
-      "zoom_start": 0.88,
-      "zoom_end": 1.24,
-      "plate": "snow_pines",
+      "end_s": 32.45,
+      "warmth": -0.26,
+      "z_advance": 4.2,
       "lines": [
         {
-          "text": "it's been",
+          "text": "IT'S BEEN",
           "swash_indices": [],
-          "font_style": "serif_swash",
-          "reveal_start_s": 28.78,
-          "reveal_dur_s": 0.3,
-          "size_rel": 0.088,
-          "y_rel": 0.26,
-          "x_offset_rel": -0.01
+          "font_style": "sans_upper",
+          "size_rel": 0.028,
+          "tracking_extra": 0.28,
+          "align": "center",
+          "x_rel": 0.5,
+          "y_rel": 0.24,
+          "z_offset": -0.28,
+          "yaw_deg": -4.0,
+          "start_s": 28.78,
+          "end_s": 32.45,
+          "reveal_dur_s": 0.26,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.06,
+          "depth": 0.095
         },
         {
           "text": "a Long",
-          "swash_indices": [2],
+          "swash_indices": [
+            2
+          ],
           "font_style": "serif_swash",
-          "reveal_start_s": 29.74,
-          "reveal_dur_s": 0.32,
-          "size_rel": 0.098,
-          "y_rel": 0.39,
-          "x_offset_rel": 0.01
+          "size_rel": 0.092,
+          "align": "center",
+          "x_rel": 0.48,
+          "y_rel": 0.38,
+          "z_offset": -0.06,
+          "yaw_deg": 4.0,
+          "start_s": 29.74,
+          "end_s": 32.45,
+          "reveal_dur_s": 0.3,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.06,
+          "depth": 0.115
         },
         {
           "text": "LoneLy",
-          "swash_indices": [0, 4],
+          "swash_indices": [
+            0,
+            4
+          ],
           "font_style": "serif_swash",
-          "reveal_start_s": 30.42,
-          "reveal_dur_s": 0.36,
-          "size_rel": 0.11,
+          "size_rel": 0.106,
+          "align": "center",
+          "x_rel": 0.52,
           "y_rel": 0.53,
-          "x_offset_rel": 0.0
+          "z_offset": 0.14,
+          "yaw_deg": -5.0,
+          "start_s": 30.42,
+          "end_s": 32.45,
+          "reveal_dur_s": 0.34,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.06,
+          "depth": 0.13
         },
         {
           "text": "DeCeMBer",
-          "swash_indices": [0, 4],
+          "swash_indices": [
+            0,
+            4
+          ],
           "font_style": "serif_swash",
-          "reveal_start_s": 30.92,
-          "reveal_dur_s": 0.5,
           "size_rel": 0.116,
-          "y_rel": 0.68,
-          "x_offset_rel": 0.0
+          "max_w_frac": 0.72,
+          "align": "center",
+          "x_rel": 0.5,
+          "y_rel": 0.7,
+          "z_offset": 0.34,
+          "yaw_deg": 4.0,
+          "start_s": 30.92,
+          "end_s": 32.45,
+          "reveal_dur_s": 0.44,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.06,
+          "depth": 0.145
         }
       ],
       "exit_burn": {
-        "start_s": 32.05,
-        "peak_s": 32.3,
-        "end_s": 32.55,
+        "start_s": 32.1,
+        "peak_s": 32.45,
+        "end_s": 32.78,
         "direction": "left_to_right"
-      }
+      },
+      "camera_keys": [
+        {
+          "t_s": 28.88,
+          "target_offset": [
+            0.0,
+            0.12,
+            -0.08
+          ],
+          "yaw_deg": -24.0,
+          "pitch_deg": -10.0,
+          "dist": 3.06,
+          "roll_deg": -4.2,
+          "fov": 42.0
+        },
+        {
+          "t_s": 30.68,
+          "target_offset": [
+            0.0,
+            0.0,
+            0.06
+          ],
+          "yaw_deg": 0.0,
+          "pitch_deg": -2.0,
+          "dist": 2.74,
+          "roll_deg": 0.0,
+          "fov": 42.0
+        },
+        {
+          "t_s": 32.35,
+          "target_offset": [
+            0.0,
+            -0.1,
+            0.24
+          ],
+          "yaw_deg": 22.0,
+          "pitch_deg": 6.0,
+          "dist": 2.42,
+          "roll_deg": 4.0,
+          "fov": 43.0
+        }
+      ]
     },
     {
-      "id": "a6_silver_coda_35s",
-      "type": "silver_coda",
-      "start_s": 32.55,
+      "id": "s13_footage2d_moon_coda",
+      "type": "editorial_2d_print",
+      "start_s": 32.45,
       "end_s": 35.0,
-      "text": "DeCeMBer",
-      "swash_indices": [0, 4],
-      "font_style": "serif_swash",
-      "size_rel": 0.118,
-      "y_rel": 0.46,
-      "warmth": -0.3,
+      "warmth": -0.28,
+      "footage_gain": 0.66,
       "letterbox_start": 0.0,
-      "letterbox_end": 0.115,
-      "seed": 9021,
-      "evap_start_s": 33.15,
-      "evap_dur_s": 1.6,
-      "epilogue": "NECK DEEP  //  DECEMBER",
-      "epilogue_start_s": 32.85,
+      "letterbox_end": 0.095,
+      "iris_vignette": 0.32,
+      "gate_weave": 0.26,
+      "tail_dim": 0.28,
+      "lines": [
+        {
+          "text": "DeCeMBer",
+          "swash_indices": [
+            0,
+            4
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.098,
+          "align": "left",
+          "x_rel": 0.085,
+          "y_rel": 0.705,
+          "start_s": 32.45,
+          "end_s": 35.0,
+          "fade_in_s": 0.16,
+          "fade_out_s": 0.01,
+          "slide_y_px": 10.0,
+          "evap_start_s": 33.3,
+          "evap_dur_s": 1.55,
+          "seed": 9021,
+          "max_w_frac": 0.48
+        },
+        {
+          "text": "NECK DEEP  //  DECEMBER",
+          "swash_indices": [],
+          "font_style": "sans_upper",
+          "size_rel": 0.021,
+          "tracking_extra": 0.28,
+          "align": "left",
+          "x_rel": 0.088,
+          "y_rel": 0.815,
+          "start_s": 32.85,
+          "end_s": 35.0,
+          "reveal_dur_s": 0.65,
+          "fade_in_s": 0.4,
+          "fade_out_s": 0.01,
+          "opacity": 0.78,
+          "slide_y_px": 8.0,
+          "max_w_frac": 0.46
+        }
+      ],
       "plate": "frozen_lake_moon"
     }
   ]

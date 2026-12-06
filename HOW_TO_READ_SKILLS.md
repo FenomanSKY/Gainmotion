@@ -133,10 +133,7 @@ theme to the song's emotion, inspect all 12 preview stills first, then render an
 
 ```text
 /gainmotion:noir-halation-lyric
-Create a 35-second 1440x1080 60fps 35mm darkroom noir halation lyric film using ./my_song.wav
-and the real cinema clips and photographs in ./media/. Use inline calligraphic swashes, cyan-mint
-halation with 1.0-RGB negative inversions, 35mm film burns, vertical projector roll, and a silver
-moonlit coda. Inspect preview stills first, then render and run full QA.
+Create a 35-second 1440x1080 60fps hybrid 2D-on-footage / sculptural 3D-in-void 35mm darkroom noir halation lyric film using ./my_song.wav and 3-4 real cinema clips/photographs in ./media/. Alternate glow-in-the-dark 3D monoliths, a giant hollow 'O' portal fly-through, champagne-rose climax lighting, and cross-segment 35mm film burns in empty obsidian void (>=65%) with strictly flat lower-left negative-space 2D prints on real footage (<=35%). Inspect preview stills first, then render and run full QA.
 ```
 
 ### Category 2 — Preset Edit (`preset-edit`)
