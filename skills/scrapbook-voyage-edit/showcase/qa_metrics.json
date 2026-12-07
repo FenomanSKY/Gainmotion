@@ -1,0 +1,74 @@
+{
+  "title": "Skill #12 Scrapbook Voyage Edit",
+  "video": "scrapbook_voyage_sample.mp4",
+  "all_gates_pass": true,
+  "gates": {
+    "even_resolution": true,
+    "fps_60_cfr": true,
+    "exact_expected_frames": true,
+    "bt709_all3": true,
+    "av_drift_lt_20ms": true,
+    "video_qa_pass": true,
+    "no_black_frames": true,
+    "no_white_blowout": true,
+    "low_near_static": true,
+    "alive_motion": true
+  },
+  "probe": {
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "nb_frames": 2670,
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709",
+    "v_duration_s": 44.5,
+    "a_duration_s": 44.5,
+    "av_drift_ms": 0.0,
+    "audio_codec": "aac",
+    "audio_sr": 44100,
+    "audio_channels": 2,
+    "audio_kbps": 194.0,
+    "size_mb": 24.06
+  },
+  "video_qa": {
+    "duration_s": 44.5,
+    "peak_db": -2.4,
+    "mean_db": -14.3,
+    "loud_part_db": -11.8,
+    "longest_silence_s": 0.05,
+    "silence_start_s": 0.0,
+    "silence_pct": 0.1,
+    "longest_still_s": 0.0,
+    "still_start_s": 0.0,
+    "cut_count": 242,
+    "longest_shot_s": 1.5,
+    "longest_shot_start_s": 2.7,
+    "limits": {
+      "longest_silence_s": 1.0,
+      "longest_still_s": 2.0,
+      "longest_shot_s": 12.0
+    },
+    "failed": []
+  },
+  "motion": {
+    "frames_read": 2670,
+    "mean_luma": 131.36,
+    "min_luma": 56.85,
+    "max_luma": 176.12,
+    "dark_lt10": 0,
+    "white_gt242": 0,
+    "flow30_p50": 1.056,
+    "flow30_p90": 13.979,
+    "pct_active_gt0_5": 82.76,
+    "mean_jerk_30fps": 0.535,
+    "center_near_static_10fps_pct": 0.0
+  },
+  "sheets": {
+    "sheet_2fps": "qa_sheet_2fps.jpg",
+    "strip_10fps": "qa_strip_10fps_transitions.jpg",
+    "ending_proof": "qa_ending_37s_to_44p5s.jpg"
+  }
+}

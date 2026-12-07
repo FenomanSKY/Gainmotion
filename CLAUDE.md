@@ -1,4 +1,4 @@
-<!-- [Modified by Gemini - 2026-12-05] Root Claude Code Instructions for Gainmotion (Motion Text #01–#04, #06, #09, #10, #11 | Preset Edit #05, #07 | Product Launch #08) -->
+<!-- [Modified by Gemini - 2026-12-08] Root Claude Code Instructions for Gainmotion (Motion Text #01–#04, #06, #09, #10, #11 | Preset Edit #05, #07, #12 | Product Launch #08) -->
 # CLAUDE.md — Gainmotion Repository Guide
 
 This file is automatically loaded by **Claude Code** when working inside the `Gainmotion` repository.
@@ -7,7 +7,7 @@ This file is automatically loaded by **Claude Code** when working inside the `Ga
 
 **Gainmotion** is a categorized, numbered collection of **code-driven motion-graphics skills**, **portable rendering engines**, **camera physics playbooks**, and **verified visual showcases** designed for Claude Code and other AI coding agents — split into three clear categories:
 1. **`Motion Text` (`motion-text`)** — Text- and lyric-driven kinetic video engines (`#01–#04`, `#06`, `#09`, `#10`, `#11`).
-2. **`Preset Edit` (`preset-edit`)** — Portrait, footage, and social-UI edit preset engines (`#05`, `#07`).
+2. **`Preset Edit` (`preset-edit`)** — Portrait, footage, scrapbook voyage, and social-UI edit preset engines (`#05`, `#07`, `#12`).
 3. **`Product Launch` (`product-launch`)** — Commercial SaaS, app, and startup launch film engines (`#08+`).
 
 - **Language Policy:** Everything in this repository — code, comments, documentation, manifests, and QA reports — must be written in **English**.
@@ -21,7 +21,7 @@ All first-class skills live under `skills/<skill-slug>/` following the [Agent Sk
 
 | # | Skill Slug | Slash Command | Path | Summary |
 | :-: | :--- | :--- | :--- | :--- |
-| **`00`** | `gainmotion` | `/gainmotion` *(or `/gainmotion:gainmotion`)* | `skills/gainmotion/SKILL.md` | Interactive 3-step studio launcher: (1) pick category & skill (`#01`–`#11`), (2) choose audio/narrative source (song source for Motion Text/Preset Edit, or product story + voiceover for Product Launch), (3) adapt visuals/brand/assets before routing to the target engine |
+| **`00`** | `gainmotion` | `/gainmotion` *(or `/gainmotion:gainmotion`)* | `skills/gainmotion/SKILL.md` | Interactive 3-step studio launcher: (1) pick category & skill (`#01`–`#12`), (2) choose audio/narrative source (keep bundled default song for `#12`, song source for Motion Text/Preset Edit, or product story + voiceover for Product Launch), (3) adapt visuals/brand/assets before routing to the target engine |
 
 ### Category 1 — Motion Text (`motion-text`)
 
@@ -42,6 +42,7 @@ All first-class skills live under `skills/<skill-slug>/` following the [Agent Sk
 | :-: | :--- | :--- | :--- | :--- |
 | **`05`** | `social-ui-edit` | `/gainmotion:social-ui-edit` | `skills/social-ui-edit/SKILL.md` | 60 fps GPU-accelerated OpenGL 3.3 social-UI & portrait preset edit engine (11 phone/editorial templates, 38 frame-sampled transition curves, 2-stage cinema letterbox, GL-scissored 1-tile Library column reels, GLSL page-peel/iris/warmGrade, native JPG/MP4/WebM slots & 4× shutter blur) |
 | **`07`** | `cobalt-paper-pop` | `/gainmotion:cobalt-paper-pop` | `skills/cobalt-paper-pop/SKILL.md` | 60 fps GPU-accelerated OpenGL 3.3 Cobalt Paper-Pop & Y2K Polaroid preset edit engine (5 seamless acts: circular iris 3D Spotify card, kinetic cobalt band + helix + script pill, persistent 3D floating Polaroid gallery + zoom-out showcase, S-curve spline + 3-layer flicker headline, giant dual-line pan + halo-free GPU blue-bar white inversion, fluid PCHIP splines, 4× MSAA & 6× tent shutter) |
+| **`12`** | `scrapbook-voyage-edit` | `/gainmotion:scrapbook-voyage-edit` | `skills/scrapbook-voyage-edit/SKILL.md` | 60 fps 16:9 GPU-accelerated OpenGL 3.3 (`4× MSAA`, adaptive `3×–7×` Float16 shutter) 3D punk-zine scrapbook voyage one-take preset edit engine with **pre-bundled choreographed default soundtrack** (*Somebody To You*, `44.50 s` lossless FLAC + 60 fps RMS): 5 contrasting tactile collage worlds (Desk live-ink letter → Cobalt Sky airplane dive → Deep Indigo Ocean sailboat/lighthouse → Terracotta Sunset pop-up city/balloon & `OH! OH! OH! NOW!` → Golden Velvet 3D cutout stage, hinged `DELIVERED` envelope & `7×` hyper-whip Grand Crane Pull-Out), 8/16 pure non-photo story beats + 6 curated portrait cards + optional cutout PNG, and Layer 7 camera-locked foreground ending lyrics |
 
 ### Category 3 — Product Launch (`product-launch`)
 
@@ -66,7 +67,7 @@ Before generating a video or modifying a skill:
 ## Essential Commands
 
 ```bash
-# Install Python dependencies for any skill (#01–#11)
+# Install Python dependencies for any skill (#01–#12)
 pip install -r skills/motion-text/engine/requirements.txt
 pip install -r skills/vscode-oled-lyric/engine/requirements.txt
 pip install -r skills/poetic-spotlight-lyric/engine/requirements.txt
@@ -78,6 +79,7 @@ pip install -r skills/saas-product-launch/engine/requirements.txt
 pip install -r skills/editorial-loop-lyric/engine/requirements.txt
 pip install -r skills/desktop-atlas-lyric/engine/requirements.txt
 pip install -r skills/noir-halation-lyric/engine/requirements.txt
+pip install -r skills/scrapbook-voyage-edit/engine/requirements.txt
 
 # Run the self-contained unit & genericity test suites
 python skills/motion-text/engine/test_engine.py
@@ -91,8 +93,9 @@ python -I -B skills/saas-product-launch/engine/test_engine.py
 python -I -B skills/editorial-loop-lyric/engine/test_engine.py
 python -I -B skills/desktop-atlas-lyric/engine/test_engine.py
 python -I -B skills/noir-halation-lyric/engine/test_engine.py
+python -I -B skills/scrapbook-voyage-edit/engine/test_engine.py
 
-# Render quick preview stills for Skill #01–#11
+# Render quick preview stills for Skill #01–#12
 python skills/motion-text/engine/render.py --song skills/motion-text/engine/songs/about_you.json --preview 4.9 12.6 22.8 --out ./tmp_previews
 python skills/vscode-oled-lyric/engine/renderer.py --config skills/vscode-oled-lyric/engine/songs/shape_of_my_heart.json --preview-times 2.4,14.8,17.95,20.88,40.5 --preview-dir ./tmp_previews_oled
 python skills/poetic-spotlight-lyric/engine/render.py --song skills/poetic-spotlight-lyric/engine/songs/merry_christmas_poetic.json --preview 2.4 8.4 11.8 17.2 25.6 32.1 --preview-dir ./tmp_previews_poetic
@@ -104,6 +107,7 @@ python -I skills/saas-product-launch/engine/render.py --manifest skills/saas-pro
 python -I -B skills/editorial-loop-lyric/engine/render.py --manifest skills/editorial-loop-lyric/engine/songs/template_editorial_loop.json --previews ./tmp_previews_editorial --previews-only
 python -I -B skills/desktop-atlas-lyric/engine/render.py --manifest skills/desktop-atlas-lyric/engine/songs/template_desktop_atlas.json --previews ./tmp_previews_atlas --previews-only
 python -I -B skills/noir-halation-lyric/engine/render.py --manifest skills/noir-halation-lyric/engine/songs/template_noir_halation.json --out ./tmp_previews_noir/out.mp4 --previews-only --qa-dir ./tmp_previews_noir
+python -I -B skills/scrapbook-voyage-edit/engine/render.py --previews-only --preview-dir ./tmp_previews_voyage
 
 # Render a full 60 fps BT.709 MP4 (Skill #08 example)
 python -I skills/saas-product-launch/engine/render.py --manifest ./my_product_launch.json --output ./output_launch.mp4

@@ -1,8 +1,8 @@
 {
   "name": "gainmotion",
   "displayName": "Gainmotion",
-  "description": "Categorized collection of code-driven Motion Text (#01–#04, #06, #09, #10, #11), Preset Edit (#05, #07), and Product Launch (#08) skills, portable rendering engines, and visual QA tools.",
-  "version": "1.13.0",
+  "description": "Categorized collection of code-driven Motion Text (#01–#04, #06, #09, #10, #11), Preset Edit (#05, #07, #12), and Product Launch (#08) skills, portable rendering engines, and visual QA tools.",
+  "version": "1.14.0",
   "author": {
     "name": "FenomanSKY"
   },
@@ -24,6 +24,7 @@
     "lyric-video",
     "social-ui-edit",
     "cobalt-paper-pop",
+    "scrapbook-voyage-edit",
     "opengl",
     "ffmpeg",
     "python"

@@ -1,0 +1,5 @@
+Pillow>=10
+numpy>=1.26
+opencv-python>=4.8
+moderngl>=5.10,<6
+glcontext>=3,<4

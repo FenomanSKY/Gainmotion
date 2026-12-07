@@ -1,22 +1,23 @@
 ---
 name: gainmotion
-description: Interactive studio launcher and skill router for Gainmotion. Use whenever the user invokes /gainmotion, $gainmotion, or asks to create a motion-graphics, kinetic lyric, 3D kinetic typography sculpture, theatrical 7-act editorial loop lyric, 12-world desktop/vector-atlas/living-broadsheet lyric, 35mm darkroom noir halation real-cinema lyric, social-UI portrait edit, Cobalt Paper-Pop Polaroid preset, or minimalist SaaS product launch commercial video without specifying which Gainmotion skill to use. Follows a mandatory 3-step source-first creation workflow — (1) pick category & skill (#01-#11 across Motion Text, Preset Edit, and Product Launch), (2) choose audio/narrative source (song source for Motion Text/Preset Edit, or product story + voiceover/audio for Product Launch), and (3) adapt visuals/brand/assets to the chosen track or product — before handing off directly to the chosen Gainmotion skill engine.
+description: Interactive studio launcher and skill router for Gainmotion. Use whenever the user invokes /gainmotion, $gainmotion, or asks to create a motion-graphics, kinetic lyric, 3D kinetic typography sculpture, theatrical 7-act editorial loop lyric, 12-world desktop/vector-atlas/living-broadsheet lyric, 35mm darkroom noir halation real-cinema lyric, social-UI portrait edit, Cobalt Paper-Pop Polaroid preset, 3D scrapbook voyage one-take photo-story preset, or minimalist SaaS product launch commercial video without specifying which Gainmotion skill to use. Follows a mandatory 3-step source-first creation workflow — (1) pick category & skill (#01-#12 across Motion Text, Preset Edit, and Product Launch), (2) choose audio/narrative source (bundled default soundtrack for #12 scrapbook-voyage-edit, song source for Motion Text/Preset Edit, or product story + voiceover/audio for Product Launch), and (3) adapt visuals/brand/assets to the chosen track or product — before handing off directly to the chosen Gainmotion skill engine.
 metadata:
   skill_id: "00"
   author: FenomanSKY
-  version: "1.8.0"
+  version: "1.9.0"
   repository: https://github.com/FenomanSKY/Gainmotion
   category: router
 ---
 
-<!-- [Modified by Gemini - 2026-12-05] Gainmotion Interactive Master Router Skill (/gainmotion) — 3 Categories (Motion Text, Preset Edit, Product Launch) + 3-Step Source-First Flow -->
+<!-- [Modified by Gemini - 2026-12-08] Gainmotion Interactive Master Router Skill (/gainmotion) — 3 Categories (Motion Text, Preset Edit #05/#07/#12, Product Launch) + 3-Step Source-First Flow -->
 # Gainmotion Interactive Studio Launcher (`gainmotion`)
 
 This is the single-command interactive entry point (**`/gainmotion`** / **`$gainmotion`**) for the entire **Gainmotion** video production suite. It guides the user through a crisp **3-step creation flow** so every video's visuals, backgrounds, props, colors, typography, and pacing are tailored to the actual song or product rather than locked to a static showcase template:
 
-1. **Step 1 — Pick Category & Skill** (`Motion Text` `#01`–`#04`, `#06`, `#09`, `#10`, `#11` vs `Preset Edit` `#05`, `#07` vs `Product Launch` `#08+`).
+1. **Step 1 — Pick Category & Skill** (`Motion Text` `#01`–`#04`, `#06`, `#09`, `#10`, `#11` vs `Preset Edit` `#05`, `#07`, `#12` vs `Product Launch` `#08+`).
 2. **Step 2 — Choose Audio / Narrative Source**:
-   - *For `Motion Text` & `Preset Edit`:* **Song-First** (**Use my own song** vs **Let AI choose a fitting song**).
+   - *For `#12 scrapbook-voyage-edit`:* **Bundled Default Soundtrack Lock (Recommended)** (*The Vamps ft. Demi Lovato — Somebody To You*, `44.50 s`, pre-synced to all 16 beats so results stay beat-locked out of the box; optional advanced custom audio override with pacing warning).
+   - *For `Motion Text` & other `Preset Edit` (`#05`, `#07`):* **Song-First** (**Use my own song** vs **Let AI choose a fitting song**).
    - *For `Product Launch`:* **Product-First** (**Product story, target tagline, & voiceover/audio source** — User's own VO/music vs AI TTS + procedural ambient bed).
 3. **Step 3 — Adaptive Visual Direction & Asset Selection** (determine assets to use and tailor every visual motif, color role, and UI copy strictly to the chosen song or product).
 
@@ -32,11 +33,11 @@ Use your platform's native multiple-choice UI tool whenever available (`AskUserQ
 
 ### Step 1 — Pick Category & Skill First
 
-*(Scan `references/CATALOG_MAP.md` and sibling `skills/*/SKILL.md` so any newly added `#12+` skills appear automatically.)*
+*(Scan `references/CATALOG_MAP.md` and sibling `skills/*/SKILL.md` so any newly added `#13+` skills appear automatically.)*
 
 #### Question 1A — Pick a Category
 1. **Motion Text (`motion-text`)** — Text- & lyric-focused kinetic videos (VSCode code-poetry, macro OLED coding, poetic literary serif spotlight, interactive 10-scene 3D OS worlds, zero-pause 3D extruded kinetic typography sculptures, auto-theme 7-act theatrical editorial loops, 12-world desktop/vector-atlas/living-broadsheet films, or 35mm darkroom noir halation real-cinema lyric films).
-2. **Preset Edit (`preset-edit`)** — Portrait, footage & viral editorial montage presets (phone/social-UI multi-app montages or Y2K Cobalt Paper-Pop & 3D Polaroid gallery edits).
+2. **Preset Edit (`preset-edit`)** — Portrait, footage & viral editorial montage presets (phone/social-UI multi-app montages, Y2K Cobalt Paper-Pop & 3D Polaroid gallery edits, or 16:9 3D punk-zine scrapbook voyage one-take travel-story presets with bundled default soundtrack).
 3. **Product Launch (`product-launch`)** — Commercial SaaS, app, and startup launch films (minimalist editorial 9-scene launch commercials with interactive UI, tactile browser tabs, 3D phone showcase, and signature brand lockup).
 
 #### Question 1B — Pick the Visual Style / Skill
@@ -53,6 +54,7 @@ Use your platform's native multiple-choice UI tool whenever available (`AskUserQ
 - **If Category = `Preset Edit` (`preset-edit`):**
   1. **`#05 social-ui-edit`** — *Viral Phone/Social-UI & Portrait Montage* (`1440×1080` 4:3 or custom, `60 fps` OpenGL 3.3 GPU): 11 social/editorial templates driven by 38 frame-sampled curves (`T01–T38`), 2-stage cinema letterbox CD-R, GL-scissored 1-tile Library column reels, GLSL page-peel/iris/warmGrade, native JPG/MP4/WebM support & 4× shutter blur.
   2. **`#07 cobalt-paper-pop`** — *Cobalt Paper-Pop & 3D Polaroid Preset Edit* (`1088×1344` portrait or custom, `60 fps` OpenGL 3.3 GPU): fluid damped-extrema PCHIP camera across 5 seamless acts — circular iris + 3D tilted Spotify lyrics card, kinetic cobalt band + crossing double-helix + calligraphy pill, persistent 3D floating Polaroid gallery + multi-card zoom-out showcase, S-curve spline + 3-layer flicker headline, and giant dual-line pan + halo-free white-on-cobalt rewind inversion (`4× MSAA` + `6×` tent shutter).
+  3. **`#12 scrapbook-voyage-edit`** — *3D Punk-Zine Scrapbook Voyage One-Take Preset Edit* (`1920×1080` 16:9, `60 fps` OpenGL 3.3 GPU + `4× MSAA` + adaptive `3×–7×` Float16 shutter, **pre-bundled default soundtrack locked**): 100% continuous one-take journey across 5 contrasting tactile collage worlds (Desk live-ink love letter + origami airplane → Cobalt Sky cloud dive → Deep Indigo Ocean sailboat & lighthouse → Terracotta Sunset pop-up city, balloon & `OH! OH! OH! NOW!` burst → Golden Velvet 3D cutout stage, hinged `DELIVERED` envelope & `7×` hyper-whip Grand Crane Pull-Out with camera-locked foreground ending lyrics) with `8/16` non-photo story beats + `6` portrait cards + optional RGBA cutout.
 
 - **If Category = `Product Launch` (`product-launch`):**
   1. **`#08 saas-product-launch`** — *Minimalist SaaS & App Product Launch Film* (`1920×1080` 16:9, `60 fps` OpenGL 3.3 GPU + 4× MSAA): minimalist 9-scene launch commercial — opening word reveal → sonar radar iris into procedural vector city map → 3 tactile app cards on a live Bezier ribbon → 6 scattered browser tabs → kinetic scale-zoom typography → dark CRT phosphor scanline interlude → 3D-tilted smartphone mockup + 5 orbiting app badges → 3 stacked pastel benefit cards + headline → tactile brand icon & 2-word tagline lockup.
@@ -61,8 +63,9 @@ Use your platform's native multiple-choice UI tool whenever available (`AskUserQ
 
 ### Step 2 — Choose Audio / Narrative Source (Before Visual Mood or Assets!)
 
-#### Path A — For `Motion Text` (`#01`–`#04`, `#06`, `#09`, `#10`, `#11`) & `Preset Edit` (`#05`, `#07`): Choose Song Source
-Do **not** ask about visual mood, background worlds, or media assets until the song is decided. Ask the user how they want to pick the music:
+#### Path A — For `Motion Text` (`#01`–`#04`, `#06`, `#09`, `#10`, `#11`) & `Preset Edit` (`#05`, `#07`, `#12`): Choose Song Source
+- **Special Default-Track Rule for `#12 scrapbook-voyage-edit`:** Offer **Keep Bundled Default Song (*The Vamps ft. Demi Lovato — Somebody To You*, `44.50 s`, pre-choreographed 16 beats)** as **(Recommended)** first so the exact fast-tempo whips, live-ink writing, `OH! OH! OH! NOW!` burst, and camera-locked finale remain 100% synced out of the box. Only override audio if the user explicitly asks for an advanced custom re-timing.
+- For all other `Motion Text` and `Preset Edit` skills, do **not** ask about visual mood, background worlds, or media assets until the song is decided. Ask the user how they want to pick the music:
 
 1. **Use my own song** *(Recommended)* — User provides a local audio file path, a YouTube/TikTok link, or a song title & artist (plus optional timestamp range such as `2:13–end` or `chorus`).
 2. **Let AI choose a fitting song** — Ask if they want a specific mood/genre/language (or let AI propose 2–3 tracks best suited to the chosen skill's visual rhythm and emotional showcase), then wait for the user's pick before downloading or extracting audio.
@@ -83,7 +86,7 @@ Do **not** reuse sample brand copy (e.g., Obsidian or Notion) for a different pr
 
 ### Step 3 — Adaptive Visual Direction & Asset Selection
 
-> **Universal Adaptation Law (All Skills `#01`–`#11+`):**
+> **Universal Adaptation Law (All Skills `#01`–`#12+`):**
 > Every Gainmotion skill MUST adapt its backgrounds, props, color mood, code metaphors, UI copy, icons, symbols, and scene pacing strictly to the **requested song's lyrics/emotion** (for `Motion Text` / `Preset Edit`) or **requested product's identity/value proposition** (for `Product Launch`). Never blindly reuse legacy showcase themes, brands, or static scenes.
 
 Present **one focused intake pass** tailored to the chosen skill **and** the chosen song/product to confirm the **assets to use** and creative options:
@@ -183,6 +186,14 @@ Present **one focused intake pass** tailored to the chosen skill **and** the cho
      - **Zero-Asset Built-In Fallback Plates (`plate`)** — Offline mode using the 15 built-in darkroom matte/procedural plates when no local footage is supplied.
   3. **Darkroom Halation Mood:** Luminous Cyan-Mint Void (`#7CE6F5`) + Champagne-Rose Shift (`warmth: +0.64`) *(Recommended)*, Classic Cyan-Mint Only, or Icy Winter Slate (`warmth: -0.28`).
   4. **Canvas Aspect Ratio:** `4:3` Cinema Academy (`1440×1080`, `60 fps` default) *(Recommended)*, `16:9` (`1920×1080`), `9:16` (`1080×1920`), or `1:1` (`1080×1080`).
+
+#### If `#12 scrapbook-voyage-edit` was selected:
+- **Subject Photos, Optional 3D Cutout & Text Personalization (choice):**
+  1. **Subject Photo Assets (`--photos-dir`):**
+     - **My own 1–6+ Portrait Photos + Optional Transparent Cutout PNG (`*cutout*.png`)** *(Recommended — automatic upper-center portrait cover crop `focus_y=0.25`; transparent cutout pops in 3D in front of giant gold `WANNA BE` at B13 and beside the `DELIVERED` envelope at B16)*
+     - **Built-In Procedural Travel-Poster Fallback (`photos_dir: null`)** *(Zero external photos needed for fast template preview/testing)*
+  2. **Soundtrack Lock:** Keep bundled `engine/audio/somebody_to_you_44p5s.flac` (`44.50 s`, pre-synced 16 beats) *(Recommended — Default Lock)* vs advanced custom audio override.
+  3. **Personalization & Export Preset:** Optional `recipient_label` (`"Dear You,"`), `envelope_to_label` (`"To: Somebody Special"`), `letter_lines`, and `photo_cards` captions; Studio Master (`1920×1080`, `--crf 18`) vs Compact Web (`--crf 23 --maxrate 6000k --bufsize 12000k`).
 
 ---
 

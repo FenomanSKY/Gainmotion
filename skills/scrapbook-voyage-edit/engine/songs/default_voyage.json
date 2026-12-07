@@ -1,0 +1,187 @@
+{
+  "template_version": "2.0.0",
+  "project": {
+    "title": "SCRAPBOOK VOYAGE — FAST-TEMPO ONE-TAKE EDITION",
+    "subtitle": "5-WORLD PUNK-ZINE COLLAGE · 16 RAPID BEATS · 60FPS",
+    "recipient_label": "Dear You,",
+    "envelope_to_label": "To: Somebody Special",
+    "finale_headline": "TO YOU!",
+    "finale_subline": "somebody to you · air mail delivered",
+    "letter_lines": [
+      "I used to run around,",
+      "didn't wanna settle down...",
+      "sending this across the sky!"
+    ],
+    "song_title": "Somebody To You",
+    "artist": "The Vamps ft. Demi Lovato",
+    "default_song_locked": true,
+    "default_song_note": "Pre-choreographed to the bundled 44.50 s chorus/verse cut. Keep this default track for exact 16-beat synchronization; swapping audio alters beat timing and requires re-choreographing beats.",
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "duration_s": 44.5,
+    "num_frames": 2670
+  },
+  "audio": {
+    "wav_path": "../audio/somebody_to_you_44p5s.flac",
+    "features_path": "../audio/voyage_audio_features_60fps.json"
+  },
+  "photos_dir": null,
+  "cutout_file": null,
+  "curated_photos": {},
+  "photo_cards": {
+    "desk_smile": {
+      "caption": "wake each day",
+      "style": "polaroid",
+      "date_mark": "07:00",
+      "accent_hex": "#E63946"
+    },
+    "sky_heart": {
+      "caption": "see your face",
+      "style": "postage_stamp",
+      "date_mark": "AIR 01",
+      "accent_hex": "#2B6CB0"
+    },
+    "sky_glam": {
+      "caption": "your photograph",
+      "style": "magazine_torn",
+      "date_mark": "AIR 02",
+      "accent_hex": "#E63946"
+    },
+    "ocean_wink": {
+      "caption": "look at me now",
+      "style": "magazine_torn",
+      "date_mark": "PIER 9",
+      "accent_hex": "#1D7896"
+    },
+    "city_marquee": {
+      "caption": "keeps shaking",
+      "style": "polaroid",
+      "date_mark": "DUSK",
+      "accent_hex": "#E76F51"
+    },
+    "finale_heart": {
+      "caption": "somebody to you ♥",
+      "style": "postage_stamp",
+      "date_mark": "TO YOU",
+      "accent_hex": "#E63946"
+    }
+  },
+  "stations": [
+    {
+      "idx": 1,
+      "world": "desk",
+      "start_s": 0.0,
+      "end_s": 5.75,
+      "title": "01 / MORNING LETTER",
+      "lyric": "I used to run around, I didn't wanna settle down",
+      "has_photo": false
+    },
+    {
+      "idx": 2,
+      "world": "desk_launch",
+      "start_s": 5.75,
+      "end_s": 11.2,
+      "title": "02 / SEE YOUR FACE",
+      "lyric": "Now I wake each day looking for a way to see your face",
+      "has_photo": true,
+      "photo_key": "desk_smile"
+    },
+    {
+      "idx": 3,
+      "world": "sky_clouds",
+      "start_s": 11.2,
+      "end_s": 14.1,
+      "title": "03 / YOUR PHOTOGRAPH",
+      "lyric": "I've got your photograph",
+      "has_photo": true,
+      "photo_key": "sky_heart"
+    },
+    {
+      "idx": 4,
+      "world": "sky_airplane",
+      "start_s": 14.1,
+      "end_s": 17.0,
+      "title": "04 / MORE THAN THAT",
+      "lyric": "But baby, I need more than that",
+      "has_photo": false
+    },
+    {
+      "idx": 5,
+      "world": "ocean_sail",
+      "start_s": 17.0,
+      "end_s": 21.85,
+      "title": "05 / OCEAN VOYAGE",
+      "lyric": "I need to know your lips, nothing ever mattered more",
+      "has_photo": false
+    },
+    {
+      "idx": 6,
+      "world": "ocean_cove",
+      "start_s": 21.85,
+      "end_s": 24.95,
+      "title": "06 / I'M FALLING",
+      "lyric": "Look at me now, I'm falling",
+      "has_photo": true,
+      "photo_key": "ocean_wink"
+    },
+    {
+      "idx": 7,
+      "world": "harbor_city",
+      "start_s": 24.95,
+      "end_s": 28.0,
+      "title": "07 / SUNLIT CITY",
+      "lyric": "Can't even talk, still stuttering",
+      "has_photo": false
+    },
+    {
+      "idx": 8,
+      "world": "city_balloon",
+      "start_s": 28.0,
+      "end_s": 31.1,
+      "title": "08 / GROUND SHAKING",
+      "lyric": "This ground of mine keeps shaking",
+      "has_photo": true,
+      "photo_key": "city_marquee"
+    },
+    {
+      "idx": 9,
+      "world": "balloon_burst",
+      "start_s": 31.1,
+      "end_s": 33.1,
+      "title": "09 / OH OH NOW!",
+      "lyric": "Oh, oh, oh, now!",
+      "has_photo": false
+    },
+    {
+      "idx": 10,
+      "world": "terrace_chorus",
+      "start_s": 33.1,
+      "end_s": 36.8,
+      "title": "10 / ALL I WANNA BE",
+      "lyric": "All I wanna be, yeah all I ever wanna be",
+      "has_photo": true,
+      "photo_key": "cutout"
+    },
+    {
+      "idx": 11,
+      "world": "terrace_delivery",
+      "start_s": 36.8,
+      "end_s": 40.8,
+      "title": "11 / AIR-MAIL DELIVERED",
+      "lyric": "Is somebody to you · Air-Mail Delivered",
+      "has_photo": true,
+      "photo_key": "finale_heart"
+    },
+    {
+      "idx": 12,
+      "world": "grand_map_pullout",
+      "start_s": 40.8,
+      "end_s": 44.5,
+      "title": "12 / GRAND CRANE PULL-OUT",
+      "lyric": "Is somebody to you! (Camera-Locked Finale)",
+      "has_photo": true,
+      "photo_key": "finale_heart"
+    }
+  ]
+}

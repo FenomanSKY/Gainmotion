@@ -1,4 +1,4 @@
-<!-- [Modified by Gemini - 2026-12-05] Self-Contained Catalog Routing Matrix for Gainmotion Launcher (/gainmotion) — 3 Categories (#01–#11) -->
+<!-- [Modified by Gemini - 2026-12-08] Self-Contained Catalog Routing Matrix for Gainmotion Launcher (/gainmotion) — 3 Categories (#01–#12) -->
 # Gainmotion Catalog & Routing Map (`CATALOG_MAP.md`)
 
 > Self-contained quick-reference matrix used by `skills/gainmotion/SKILL.md` so AI agents can run the **3-Step Creation Workflow** (`Pick Skill → Pick Audio/Narrative Source → Adapt Visuals & Pick Assets`) accurately across all three categories, even when installed standalone.
@@ -7,9 +7,10 @@
 
 ## Universal Workflow Order (All Skills)
 
-1. **Skill First:** Choose Category (`Motion Text`, `Preset Edit`, or `Product Launch`) and Skill (`#01`–`#11+`).
+1. **Skill First:** Choose Category (`Motion Text`, `Preset Edit`, or `Product Launch`) and Skill (`#01`–`#12+`).
 2. **Source Second:**
-   - *Motion Text & Preset Edit:* Choose **User's Own Song** (local file, link, or title + segment) vs **AI-Selected Song** (AI suggests 2–3 fitting tracks for approval), then analyze the lyrics, emotion, imagery, and dynamics.
+   - *`#12 scrapbook-voyage-edit`:* **Keep Bundled Default Song (Recommended)** (*The Vamps ft. Demi Lovato — Somebody To You*, `44.50 s` lossless FLAC + 60 fps RMS pre-choreographed across 16 rapid beats; advanced audio override optional).
+   - *Motion Text & other Preset Edit (`#05`, `#07`):* Choose **User's Own Song** (local file, link, or title + segment) vs **AI-Selected Song** (AI suggests 2–3 fitting tracks for approval), then analyze the lyrics, emotion, imagery, and dynamics.
    - *Product Launch:* Define the **Product Identity & Core Pitch** plus **Voiceover/Music Source** (user's own audio vs AI script + TTS/ambient bed).
 3. **Adaptive Visuals & Assets Third:** Every skill adapts its backgrounds, colors, props, code metaphors, UI text, icons, and scene pacing to the requested song or product, then confirms the assets to use before rendering.
 
@@ -36,6 +37,7 @@
 | :-: | :--- | :--- | :--- | :--- | :--- |
 | **`#05`** | `social-ui-edit` | Viral phone/social-UI portrait montage (iOS SMS, 3D Glass Clock behind cutout, 2-stage Cinema Letterbox CD-R, 4-strip collage, IG 2-up carousel, WhatsApp Dark Status, IG Stories, 3×3 Library isolated 1-tile column reels, full-bleed Color & B&W editorial climax) | `1440×1080` 4:3 (any even dims) · `60 fps` | **OpenGL 3.3 GPU** (`ModernGL`, 38 curves, 4× shutter, JPG/MP4/WebM) | Media asset source (User Photos+Clips / User Photos Only / AI CC-BY solo media), 3D Clock cutout (Yes/No), preset length (Full 2-Cycle 30s / Single-Cycle 15s / Custom), aspect ratio (`4:3`/`1:1`/`9:16`), subject identity & in-app text synced to chosen song |
 | **`#07`** | `cobalt-paper-pop` | Fluid high-key studio paper & royal cobalt Y2K Polaroid preset edit (circular iris + 3D tilted Spotify lyrics card, kinetic cobalt band + crossing double-helix + calligraphy script pill, persistent 3D floating Polaroid gallery + multi-card zoom-out showcase, S-curve spline + 3-layer flicker headline, giant dual-line pan + halo-free white-on-cobalt rewind inversion) | `1088×1344` portrait (any even dims) · `60 fps` | **OpenGL 3.3 GPU** (`ModernGL`, `4× MSAA`, `6×` tent shutter, SDF shaders) | Polaroid mode (4–6 User Portraits full-bleed cover crop / Procedural Cobalt Posters / Template `?` slots), signature cobalt vs song-matched custom accent palette, canvas aspect (`1088×1344`/`9:16`/`1:1`), and 5-act lyric splits synced to chosen song |
+| **`#12`** | `scrapbook-voyage-edit` | 100% continuous one-take 3D punk-zine scrapbook voyage travel-story edit with **bundled default soundtrack** (*Somebody To You*, `44.50 s`): 5 contrasting collage worlds (Desk live-ink letter & origami airplane → Cobalt Sky `-10°` cloud dive → Deep Indigo Ocean sailboat, lighthouse beam & `-11°` gravity drop → Terracotta Sunset pop-up city, hot-air balloon & `OH! OH! OH! NOW!` burst → Golden Velvet 3D cutout stage, hinged `DELIVERED` envelope & `7×` hyper-whip Grand Crane Pull-Out with camera-locked foreground ending lyrics) and `8/16` non-photo story beats | `1920×1080` 16:9 (any even dims) · `60 fps` | **OpenGL 3.3 GPU** (`ModernGL`, `4× MSAA`, adaptive `3×–7×` Float16 shutter, `C¹` PCHIP) | **Bundled default song lock (Recommended)**, `1–6+` User Portraits + optional transparent `*cutout*.png` (or built-in procedural travel-poster fallback), plus optional `recipient_label` / `envelope_to_label` / `letter_lines` / card caption customization |
 
 ---
 
@@ -47,6 +49,6 @@
 
 ---
 
-## Dynamic Discovery for Future Skills (`#12+`)
+## Dynamic Discovery for Future Skills (`#13+`)
 
-Whenever running inside a cloned Gainmotion repository or full plugin installation, also check `skills/*/SKILL.md` for any newer skills beyond `#11` and group them automatically under their `metadata.category` (`motion-text`, `preset-edit`, or `product-launch`) before displaying Step 1 of the picker.
+Whenever running inside a cloned Gainmotion repository or full plugin installation, also check `skills/*/SKILL.md` for any newer skills beyond `#12` and group them automatically under their `metadata.category` (`motion-text`, `preset-edit`, or `product-launch`) before displaying Step 1 of the picker.

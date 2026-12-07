@@ -1,12 +1,12 @@
 {
   "name": "gainmotion",
   "displayName": "Gainmotion",
-  "version": "1.13.0",
-  "description": "Categorized collection of code-driven Motion Text (#01–#04, #06, #09, #10, #11), Preset Edit (#05, #07), and Product Launch (#08) skills with an interactive /gainmotion launcher (#00), portable rendering engines, and visual QA tools.",
+  "version": "1.14.0",
+  "description": "Categorized collection of code-driven Motion Text (#01–#04, #06, #09, #10, #11), Preset Edit (#05, #07, #12), and Product Launch (#08) skills with an interactive /gainmotion launcher (#00), portable rendering engines, and visual QA tools.",
   "suggestedPrompts": [
     "Launch the interactive /gainmotion studio picker so I can choose my video category and edit style.",
     "Use Gainmotion Motion Text (#01–#04, #06, #09, #10, #11) to create a 60 fps kinetic lyric, 3D typography sculpture, 7-act editorial loop, 12-world desktop-atlas, or 35mm darkroom noir halation lyric video.",
-    "Use Gainmotion Preset Edit (#05 social-ui-edit, #07 cobalt-paper-pop) to create a 60 fps portrait montage preset.",
+    "Use Gainmotion Preset Edit (#05 social-ui-edit, #07 cobalt-paper-pop, #12 scrapbook-voyage-edit) to create a 60 fps portrait or 3D scrapbook voyage photo-story preset.",
     "Use Gainmotion Product Launch (#08 saas-product-launch) to create a 60 fps minimalist 9-scene SaaS product launch commercial."
   ],
   "category": "Creative Tools",
@@ -28,6 +28,7 @@
     "kinetic-3d-sculpture",
     "social-ui-edit",
     "cobalt-paper-pop",
+    "scrapbook-voyage-edit",
     "opengl",
     "ffmpeg",
     "python"

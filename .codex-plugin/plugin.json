@@ -1,6 +1,6 @@
 {
   "name": "gainmotion",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "description": "Categorized collection of code-driven Motion Text, Preset Edit, and Product Launch skills, portable video engines, and visual QA playbooks for AI coding agents.",
   "author": {
     "name": "FenomanSKY",
@@ -26,6 +26,7 @@
     "noir-halation-lyric",
     "social-ui-edit",
     "cobalt-paper-pop",
+    "scrapbook-voyage-edit",
     "polaroid-edit",
     "opengl",
     "video-generation",
@@ -37,7 +38,7 @@
   "interface": {
     "displayName": "Gainmotion",
     "shortDescription": "Code-driven Motion Text, Preset Edit, and Product Launch video skills, engines, and QA workflows for AI agents",
-    "longDescription": "Install Gainmotion to unlock categorized, portable video production skills — Category 1 Motion Text (#01 motion-text, #02 vscode-oled-lyric, #03 poetic-spotlight-lyric, #04 os-world-lyric, #06 kinetic-3d-sculpture, #09 editorial-loop-lyric, #10 desktop-atlas-lyric, #11 noir-halation-lyric), Category 2 Preset Edit (#05 social-ui-edit, #07 cobalt-paper-pop), and Category 3 Product Launch (#08 saas-product-launch) — complete with OpenGL 3.3 and CPU engines, 35mm darkroom noir halation & real-cinema panchromatic grading, auto-theme 6-world code-only procedural loops, 12-world desktop/vector-atlas/living-broadsheet engines, 38 frame-sampled curves, fluid PCHIP 3D Polaroid galleries, minimalist 9-scene SaaS launch commercials, zero-pause C² camera physics, and automated visual QA.",
+    "longDescription": "Install Gainmotion to unlock categorized, portable video production skills — Category 1 Motion Text (#01 motion-text, #02 vscode-oled-lyric, #03 poetic-spotlight-lyric, #04 os-world-lyric, #06 kinetic-3d-sculpture, #09 editorial-loop-lyric, #10 desktop-atlas-lyric, #11 noir-halation-lyric), Category 2 Preset Edit (#05 social-ui-edit, #07 cobalt-paper-pop, #12 scrapbook-voyage-edit), and Category 3 Product Launch (#08 saas-product-launch) — complete with OpenGL 3.3 and CPU engines, 5-world 3D punk-zine scrapbook voyage presets with bundled soundtrack, 35mm darkroom noir halation & real-cinema panchromatic grading, auto-theme 6-world code-only procedural loops, 12-world desktop/vector-atlas/living-broadsheet engines, 38 frame-sampled curves, fluid PCHIP 3D Polaroid galleries, minimalist 9-scene SaaS launch commercials, zero-pause C² camera physics, and automated visual QA.",
     "developerName": "FenomanSKY",
     "category": "Creative Tools",
     "capabilities": [
@@ -57,7 +58,8 @@
       "Use the saas-product-launch skill to create a 60 fps minimalist 9-scene 16:9 SaaS product launch commercial from my brand manifest, logo, and voiceover.",
       "Use the editorial-loop-lyric skill to create a 60 fps seamless 7-act theatrical editorial kinetic lyric loop with automatic lyric-driven theme & 6 code-only concept worlds.",
       "Use the desktop-atlas-lyric skill to create a 60 fps 12-scene multi-world desktop OS, vector cartographic atlas, and living broadsheet lyric video with OpenGL 3.3 and PCHIP splines.",
-      "Use the noir-halation-lyric skill to create a 60 fps hybrid 2D-on-footage / sculptural 3D-in-void 35mm darkroom noir halation lyric film with 3D monoliths, hollow 'O' portal fly-throughs, glow-in-the-dark cyan & champagne-rose halation, and tidy negative-space 2D prints on real cinema footage."
+      "Use the noir-halation-lyric skill to create a 60 fps hybrid 2D-on-footage / sculptural 3D-in-void 35mm darkroom noir halation lyric film with 3D monoliths, hollow 'O' portal fly-throughs, glow-in-the-dark cyan & champagne-rose halation, and tidy negative-space 2D prints on real cinema footage.",
+      "Use the scrapbook-voyage-edit skill to create a 60 fps 16:9 one-take 3D punk-zine scrapbook voyage photo-story edit with its bundled default soundtrack across 5 tactile collage worlds (love letter desk, cobalt sky airplane, ocean sailboat/lighthouse, sunset pop-up city & golden velvet 3D cutout finale) from my 6 portraits."
     ],
     "websiteURL": "https://github.com/FenomanSKY/Gainmotion"
   }
